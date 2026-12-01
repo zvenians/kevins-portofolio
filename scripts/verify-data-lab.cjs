@@ -7,7 +7,7 @@ const widths=[320,360,390,430,600,740,768,899,1024,1050,1440,1920];
 const near=(a,b,tolerance=2)=>Math.abs(a-b)<=tolerance;
 (async()=>{
  await fs.mkdir(output,{recursive:true});
- const browser=await chromium.launch({channel:'chrome'});
+ const browser=await chromium.launch({channel:'chrome',executablePath:process.env.CHROME_BIN});
  const results=[];
  try{
   for(const width of widths){

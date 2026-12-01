@@ -8,30 +8,22 @@ const mobile=read('vercel-site/public/atelier/mobile-ui.css');
 const words=read('vercel-site/public/atelier/words.js');
 const render=read('vercel-site/lib/index-page.ts');
 describe('2026 cinematic completion contract',()=>{
- it('fits the entire name by resetting the legacy oversized em shorthand',()=>{
-  expect(css).toContain('#content .hero h1 em{');
-  expect(css).toContain('font:inherit');
-  expect(css).toContain('15cqw');
-  expect(css).toContain('container-type:inline-size');
-  expect(css).toContain('overflow-y:visible');
-  expect(render).toContain('class="hero-text"');
-  expect(render).toContain('<h1>Kevin<br><em>Simatupang.</em></h1>');
- });
+ it('renders the full surname on the server before animation',()=>{
+    expect(render).toContain('<span>Simatupang</span>');
+    expect(css).toContain('grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)');
+    expect(css).toContain('font-size:clamp(48px,12vw,82px)');
+  });
  it('keeps About broad and localized',()=>{
   const profile=words.split('\n').find(line=>line.trim().startsWith('profile:'));
   expect(profile).toBeDefined();
   expect(profile).not.toContain('Galilea');
   expect(profile!.split('|')).toHaveLength(4);
  });
- it('uses a single showcase interpolation path, offscreen autoplay and touch without scroll hijacking',()=>{
-  const folio=js.slice(js.indexOf('function mountProjectFolio()'),js.indexOf('function mountEditorialReveals()'));
-  expect(folio).toMatch(/show\(0\);\r?\n  resume\(\);/);
-  expect(folio).not.toContain('motion.animate(card, values');
-  expect(folio).toContain("folio.addEventListener('touchstart', touchStart, {passive:true})");
-  expect(folio).toContain("folio.addEventListener('touchend', touchEnd, {passive:true})");
-  expect(js).toContain('aria-live="off"');
-  expect(css).toContain('touch-action:pan-y');
- });
+ it('keeps touch scrolling native and cleans up listeners',()=>{
+    expect(js).toContain('Math.abs(dx)>Math.abs(dy)*1.3');
+    expect(css).toContain('touch-action:pan-y');
+    expect(js).toContain('controller.abort(); modes?.revert()');
+  });
  it('makes technical visualizations represent demo categories rather than fabricated business KPIs',()=>{
   expect(js).toContain('lab-signal');
   expect(js).toContain('project.technologies || []');
@@ -39,9 +31,9 @@ describe('2026 cinematic completion contract',()=>{
   expect(css).toContain('grid-auto-flow:row');
   expect(css).not.toContain('grid-auto-flow:dense');
  });
- it('adds contextual atmospheric light, page transition and scroll-driven workflow progress',()=>{
-  expect(js).toContain('dataset.atmosphere');
-  expect(css).toContain('@view-transition{navigation:auto}');
+ it('provides page transition and scroll-driven workflow progress',()=>{
+  expect(read('vercel-site/public/atelier/navigation.js')).toContain('sessionStorage.setItem(marker');
+  expect(read('vercel-site/public/atelier/navigation.js')).toContain('arrival.animate');
   expect(css).toContain('--process-progress');
   expect(js).toContain('ScrollTrigger.create({trigger:process');
   expect(mobile).not.toContain('-webkit-box-reflect:below');

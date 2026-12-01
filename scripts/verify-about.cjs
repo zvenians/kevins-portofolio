@@ -5,7 +5,7 @@ const base=process.env.FOLIO_BASE_URL||'http://localhost:3000';
 const output=process.env.FOLIO_OUTPUT||'artifacts/atelier';
 (async()=>{
  await fs.mkdir(output,{recursive:true});
- const browser=await chromium.launch({channel:'chrome'});
+ const browser=await chromium.launch({channel:'chrome',executablePath:process.env.CHROME_BIN});
  const results=[];
  try {
   for(const width of [320,360,375,390,393,412,430,600,740,768,1024,1280,1440,1920]){

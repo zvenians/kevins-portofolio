@@ -1,31 +1,41 @@
 import fallback from '../generated/fallback.json';
 
 export const GAS_URL = 'https://script.google.com/macros/s/AKfycbzEszzwReW4V9uZCKTPvh6XEEAZzy1T-0L_JxliPaFDtliuIzO99PUx0qP-ufcXCO442w/exec';
-export type Project = { slug: string; name: string; title: string; summary: string; category: string; status: string; visibility: string; technologies: string[]; disciplines: string[]; evidence: string[]; visual: string; challenge: string; approach: string; implementation: string; outcome: string; tradeoff: string; featured?: boolean; order?: number; repositoryUrl?: string; liveUrl?: string; coverUrl?: string; mediaId?: string; revision?: string };
-export type Content = { projects: Project[]; resume: null | { name: string; uploadedAt: string }; settings: Record<string, string>; version?: string; contentSource?: 'live' | 'snapshot' };
-
-const editorialNames: Record<string,string> = {
-  'galilea-web-portal':'Sistem Informasi Ibadah & Jemaat',
-  'galilea-digital-archive':'Sistem Arsip Digital Jemaat',
-  'majelis-galilea':'Sistem Administrasi Majelis',
-  'naomi-rouli':'Pesan Interaktif untuk Pasangan',
-  'atlas-logistics-command-center':'Logistics Command Center',
-  'digital-wedding-invitation':'Undangan Pernikahan Digital'
-};
-const editorialProject = (p: Project): Project => editorialNames[p.slug] ? { ...p, name: editorialNames[p.slug] } : p;
+export type Project = { slug: string; publication?: string; shot?: string; featureOrder?: number; name: string; title: string; summary: string; category: string; status: string; visibility: string; technologies: string[]; disciplines: string[]; evidence: string[]; visual: string; challenge: string; approach: string; implementation: string; outcome: string; tradeoff: string; featured?: boolean; order?: number; repositoryUrl?: string; liveUrl?: string; coverUrl?: string; mediaId?: string; revision?: string };
+export type Content = { projects: Project[]; resume: null | { name: string; uploadedAt: string }; settings: Record<string, string>; version?: string; suppressed?: string[]; contentSource?: 'live' | 'snapshot' };
 
 // Browser-local exhibits ship with the frontend even if the owner Sheet has
 // not been synchronized yet. A published owner record of the same slug wins.
 
-function withBundledProjects(content: Content): Content {
+export function withBundledProjects(content: Content): Content {
   const fallbackProjects = (fallback as Content).projects;
   const fallbackBySlug = new Map(fallbackProjects.map(project => [project.slug, project]));
-  const remoteProjects = content.projects.filter(p => p.visibility === 'public').map(project => ({ ...fallbackBySlug.get(project.slug), ...project } as Project));
-  const remoteSlugs = new Set(remoteProjects.map(p => p.slug));
-  const bundledProjects = fallbackProjects.filter(
-    p => p.visibility === 'public' && (['Interactive Demo', 'Portfolio Project'].includes(p.status) || p.slug === 'bunayya-school') && !remoteSlugs.has(p.slug)
-  );
-  return { ...content, projects: [...remoteProjects, ...bundledProjects].map(p => p.status === 'Interactive Demo' && ['wedding','manga','attendance','booking','commerce','archive'].includes(p.visual) ? { ...p, category: 'Websites' } : p).map(editorialProject).sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)) };
+  const repoId = (value?: string) => value?.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)\/?$/i)?.[1].replace(/\.git$/i,'').toLowerCase();
+  const approved = new Map(fallbackProjects.filter(p => p.repositoryUrl).map(p => [repoId(p.repositoryUrl), p.repositoryUrl]));
+  const blocked = new Set(content.suppressed || []);
+  const blockedRepos = new Set(fallbackProjects.filter(p => blocked.has(p.slug)).map(p => repoId(p.repositoryUrl)).filter(Boolean));
+  const seenSlugs = new Set<string>();
+  const seenRepos = new Set<string>();
+  const candidates = [...content.projects, ...fallbackProjects.filter(p => p.publication === 'curated')];
+  const published: Project[] = [];
+  for (const record of candidates) {
+    if (record.visibility !== 'public') {
+      blocked.add(record.slug);
+      const repo = repoId(record.repositoryUrl || fallbackBySlug.get(record.slug)?.repositoryUrl);
+      if (repo) blockedRepos.add(repo);
+    }
+  }
+  for (const record of candidates) {
+    const seed = fallbackBySlug.get(record.slug);
+    const item = {...seed,...record,shot:seed?.shot,featureOrder:seed?.featureOrder};
+    const id = repoId(item.repositoryUrl);
+    const repo = id && approved.get(id) || '';
+    if (blocked.has(item.slug) || seenSlugs.has(item.slug) || (repo && (seenRepos.has(repo) || blockedRepos.has(id)))) continue;
+    seenSlugs.add(item.slug);
+    if (repo) seenRepos.add(repo);
+    published.push({...item,repositoryUrl:repo});
+  }
+  return { ...content, projects: published.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)) };
 }
 
 let cached: Content | null = null;

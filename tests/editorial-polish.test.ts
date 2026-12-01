@@ -5,28 +5,20 @@ const css=readFileSync('vercel-site/public/atelier/experience.css','utf8');
 const js=readFileSync('vercel-site/public/atelier/index.js','utf8');
 
 describe('issue 28 cinematic editorial polish',()=>{
-  it('enlarges the desktop showcase while retaining a conservative mobile stack',()=>{
-    expect(css).toContain('width:clamp(560px,41.25vw,594px)');
-    expect(css).toContain('height:clamp(290px,21.32vw,307px)');
-    expect(css).toContain('height:clamp(680px,50vw,720px)');
-    expect(css).toContain('width:82%');
-    expect(css).toContain('height:clamp(190px,32vw,230px)');
+  it('adapts cover sizing to the viewport',()=>{
+    expect(css).toContain('width:min(62%,83vh)');
+    expect(css).toContain('.cover {width:85%}');
   });
 
-  it('derives stack positions from rendered stage, card and status dimensions',()=>{
-    const folio=js.slice(js.indexOf('function mountProjectFolio()'),js.indexOf('function mountEditorialReveals()'));
-    expect(folio).toContain('const cardHeight=cards[0].offsetHeight');
-    expect(folio).toContain('status.offsetHeight-statusGap-cardHeight-geometryBuffer');
-    expect(folio).toContain('const positions=[activeY');
-    expect(folio).not.toContain("folio.clientHeight * [.50,.385,.285,.19,.105,.045]");
-    expect(folio).toContain('1100');
+  it('projects horizontal position from fractional scroll progress',()=>{
+    expect(js).toContain('draw(self.progress*(cards.length-1))');
+    expect(js).toContain('const d = i-position');
+    expect(js).toContain('rotateY(');
   });
 
-  it('keeps the active editorial identity genuine, compact and synchronized',()=>{
-    expect(js).toContain('data-name="${esc(p.name)}"');
-    expect(js).toContain("(p.technologies || []).slice(0,2)");
-    expect(js).toContain("identity.querySelector('strong').textContent=current.dataset.name");
-    expect(css).toContain('--folio-status-gap:24px');
+  it('ties the footer and progress to the active record',()=>{
+    expect(js).toContain("stage.querySelector('progress').value = position");
+    expect(js).toContain("stage.querySelector('strong').textContent = card.dataset.title");
   });
 
   it('preserves the fixed Data Lab row contract',()=>{

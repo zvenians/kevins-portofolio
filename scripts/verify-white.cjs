@@ -5,7 +5,7 @@ const base=process.env.FOLIO_BASE_URL || 'http://localhost:3001';
 const authHeaders=process.env.VERCEL_OIDC_TOKEN?{'x-vercel-trusted-oidc-idp-token':process.env.VERCEL_OIDC_TOKEN}:{};
 const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
 (async()=>{
- const browser=await chromium.launch({channel:'chrome'});
+ const browser=await chromium.launch({channel:'chrome',executablePath:process.env.CHROME_BIN});
  const report={pages:[],errors:[],performance:null};
  await fs.mkdir(output,{recursive:true});
  try {
@@ -20,11 +20,11 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
     await page.waitForTimeout(500);
     const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,background:getComputedStyle(document.documentElement).backgroundColor}));
     assert.equal(geometry.overflow,false,`${route} ${width} overflow`);
-    assert.equal(geometry.background,'rgb(248, 248, 246)');
+    assert.equal(geometry.background,'rgb(255, 255, 255)');
     if(route==='/'){
-      assert.equal(await page.locator('.visitor-greeting').count(),1);
+      assert.equal(await page.locator('.intro-copy h1').count(),1);
       assert.equal(await page.locator('.data-lab-card').count(),6);
-      assert.equal(await page.locator('.project-folio .showpiece').count(),7);
+      assert.ok(await page.locator('.cover').count()>1);
       assert.equal(await page.locator('.skill-chip').count()>20,true);
       const theatreGeometry=await page.evaluate(()=>{
        const tabs=document.querySelector('#studio .demo-tabs').getBoundingClientRect();
@@ -44,27 +44,16 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
       await page.locator('.skill-close').click();
       assert.equal(await page.locator('.skill-popover').isVisible(),false);
       if(width===390){
-       await page.locator('.dock-trigger').click();
-       assert.equal(await page.locator('#site-dock nav a').first().isVisible(),true);
-       await page.locator('#site-dock nav a').first().focus();
-       await page.keyboard.press('Shift+Tab');
-       const active=await page.evaluate(()=>({isClose:document.activeElement?.classList.contains('dock-close'),markup:document.activeElement?.outerHTML}));
-       assert.equal(active.isClose,true,active.markup);
-       await page.locator('.dock-close').click();
+       await page.locator('[data-menu]').click();
+       assert.equal(await page.locator('#panel nav a').first().isVisible(),true);
+       await page.keyboard.press('Escape');
+       assert.equal(await page.locator('#panel').isVisible(),false);
       }
       if(width===1440){
-       const dockWidth=await page.locator('#site-dock .dock-inner').evaluate(element=>element.getBoundingClientRect().width);
-       assert.ok(dockWidth<=70,`desktop dock expanded to ${dockWidth}px`);
-       const workRoute=page.locator('#site-dock .dock-route[href="/work"]');
-       await workRoute.hover();
-       await page.waitForTimeout(300);
-       assert.equal(await workRoute.locator('b').evaluate(element=>getComputedStyle(element).opacity),'1');
-       await workRoute.click({noWaitAfter:true});
-       assert.equal(await workRoute.evaluate(element=>element.classList.contains('is-departing')),true);
-       await page.waitForURL('**/work',{timeout:5000});
-       assert.equal(await page.locator('#site-dock .dock-route[href="/work"][aria-current="page"]').count(),1);
-       await page.waitForTimeout(600);
-       await page.goto(base,{waitUntil:'domcontentloaded'});
+       await page.locator('#bar nav a[href="/work"]').click();
+       await page.waitForURL('**/work');
+       await page.locator('#bar nav a[aria-current="page"]').waitFor();
+       await page.goto(base);
       }
       assert.equal(await page.locator('[data-folio-motion]').count(),0);
     }

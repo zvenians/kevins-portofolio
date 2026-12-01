@@ -1,0 +1,112 @@
+[
+  {
+    "id": "web-manga",
+    "name": "KOMA / Manga reader",
+    "slug": "koma-manga-reader"
+  },
+  {
+    "id": "classic",
+    "name": "The Vow / Wedding invitation",
+    "slug": "wedding-invitation-demo"
+  },
+  {
+    "id": "attendance",
+    "name": "Presence / Attendance",
+    "slug": "presence-attendance-demo"
+  },
+  {
+    "id": "web-commerce",
+    "name": "SERA / Product studio",
+    "slug": "sera-goods-commerce-demo"
+  },
+  {
+    "id": "web-booking",
+    "name": "Ruang / Service desk",
+    "slug": "ruang-temu-booking-demo"
+  },
+  {
+    "id": "web-archive",
+    "name": "Archive / Document browser",
+    "slug": "archive-browser-demo"
+  },
+  {
+    "id": "corporate",
+    "name": "Signal / Presentation studio",
+    "slug": "morph-presentation-studio"
+  },
+  {
+    "id": "geometric",
+    "name": "Form / Identity studio",
+    "slug": "identity-mark-studio"
+  },
+  {
+    "id": "operations",
+    "name": "Decision / Procurement",
+    "slug": "operations-decision-workbench"
+  },
+  {
+    "id": "researchtools",
+    "name": "Method / Research toolkit",
+    "slug": "research-practice-toolkit"
+  },
+  {
+    "id": "fieldcompanion",
+    "name": "Field / Asset companion",
+    "slug": "asset-field-companion"
+  },
+  {
+    "id": "dataprep",
+    "name": "Data / Preparation studio",
+    "slug": "research-data-preparation-studio"
+  },
+  {
+    "id": "documents",
+    "name": "Paper / Document automation",
+    "slug": "document-automation-studio"
+  },
+  {
+    "id": "commerceops",
+    "name": "SERA / Operations",
+    "slug": "sera-commerce-operations-console"
+  },
+  {
+    "id": "qualityroom",
+    "name": "Quality / Evidence room",
+    "slug": "quality-evidence-room"
+  },
+  {
+    "id": "scopebuilder",
+    "name": "Brief / Scope builder",
+    "slug": "project-brief-scope-builder"
+  },
+  {
+    "id": "reconcile",
+    "name": "Ledger / Reconciliation",
+    "lab": 0
+  },
+  {
+    "id": "validate",
+    "name": "Field / Validation",
+    "lab": 1
+  },
+  {
+    "id": "budget",
+    "name": "Balance / Budget",
+    "lab": 2
+  },
+  {
+    "id": "maintenance",
+    "name": "Service / Maintenance",
+    "lab": 3
+  },
+  {
+    "id": "schedule",
+    "name": "Roster / Scheduling",
+    "lab": 4
+  },
+  {
+    "id": "cleanup",
+    "name": "Tidy / Data cleanup",
+    "lab": 5
+  }
+]
