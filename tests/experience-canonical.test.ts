@@ -32,63 +32,29 @@ describe('public portfolio visual source of truth', () => {
     }
   });
 
-  it('keeps selected work centered and free of opaque navy chrome', () => {
-    expect(visual).toContain('left:50%!important');
-    expect(visual).toContain('width:min(100%,1120px)!important');
-    expect(visual).toContain('background:transparent!important');
-    expect(visual).toContain('transform:perspective(1100px) translate3d(-50%');
-    expect(visual).not.toContain('background:linear-gradient(180deg,#e9e6e1,#d7d2cc)');
-    expect(visual).not.toContain('conic-gradient(var(--ring-color)');
-    expect(visual).not.toContain('dock-pin');
-    expect(visual).not.toContain('dock-trigger-rings');
-    expect(visual).not.toContain('is-pinned');
-    expect(interaction).not.toContain('dock-pin');
-    expect(interaction).not.toContain('ring-orange');
-    expect(interaction).not.toContain('dock-trigger-rings');
-    expect(interaction).not.toContain('setDesktopDock');
-    expect(interaction).toContain('CSS owns dock expansion');
-    expect(visual).toContain('transition:width .48s');
-    expect(interaction).not.toContain("folio.addEventListener('mousedown'");
-    expect(interaction).not.toContain("folio.addEventListener('mousemove'");
-    expect(interaction).not.toContain("folio.addEventListener('mouseup'");
-    expect(interaction).toContain("mountScene($('.scene canvas'))");
-    expect(interaction).toContain('mountChoreography()');
+  it('centers the active cover and preserves image proportions',()=>{
+    expect(visual).toContain('.covers {display:grid;place-items:center');
+    expect(visual).toContain('object-fit:contain');
+    expect(interaction).not.toContain('mountDock()');
   });
 
-  it('uses fast but accessible motion without accelerating the skill conveyor', () => {
-    expect(interaction).toContain('setTimeout(() => { show(active + 1); resume(); }, 1100)');
-    expect(interaction).toContain('setTimeout(() => { show(demoIndex + 1); schedule(); }, 2400)');
-    expect(visual).toContain('animation-duration:1.1s');
+  it('keeps folio progress independent of the theatre timer',()=>{
+    const folio=interaction.slice(interaction.indexOf('function mountProjectFolio()'),interaction.indexOf('function mountEditorialReveals()'));
+    expect(folio).not.toContain('setTimeout');
+    expect(interaction).toContain('show(demoIndex + 1)');
     expect(responsive).toContain('52s + var(--rail) * 7s');
-    expect(interaction).toMatch(/show\(0\);\r?\n  resume\(\);/);
-    const folio = interaction.slice(interaction.indexOf('function mountProjectFolio()'), interaction.indexOf('function mountDemoTheatre()'));
-    expect(folio).not.toContain('IntersectionObserver');
-    expect(folio).not.toContain('hovering');
-    expect(folio).not.toContain('document.hidden');
-    expect(interaction).not.toContain('id="motion"');
-    expect(interaction).not.toContain("read('reduced'");
-    expect(visual).not.toContain('data-motion=reduced');
   });
 
-  it('retains one active dock state and no unreachable motion-mode branches', () => {
-    const words = file('vercel-site/public/atelier/words.js');
-    const scene = file('vercel-site/public/atelier/scene.js');
-    const choreography = file('vercel-site/public/atelier/choreography.js');
-    const direction = file('design.md');
-    expect(words).not.toContain('pinNavigation:');
-    expect(scene).toContain('export function mountScene(canvas) {');
-    expect(choreography).toContain('export function mountChoreography() {');
-    expect(scene).not.toMatch(/\breduced\b/);
-    expect(choreography).not.toMatch(/\breduced\b/);
-    expect(direction).toContain('44px collapsed, 196px expanded');
-    for (const oldToken of ['--glass-ink','--glass-paper','--glass-warm','--glass-border','--silver','--steel']) {
-      expect(visual).not.toContain(oldToken);
-    }
+  it('provides a single smooth scroll clock with reduced-motion support',()=>{
+    const motion=file('vercel-site/public/atelier/choreography.js');
+    expect(motion).toContain('autoRaf:false');
+    expect(motion).toContain('gsap.ticker.remove(tick)');
+    expect(motion).toContain('prefers-reduced-motion');
   });
 
   it('keeps first-visit preferences and one current design brief', () => {
     const direction = file('design.md');
-    expect(direction).toContain('Cinematic Liquid Glass Editorial');
+    expect(direction).toContain('White Editorial — Cinematic Engineering Portfolio');
     expect(direction).toContain('experience.css');
     expect(visual).toContain('#panel.prefs');
     expect(existsSync(resolve(process.cwd(), 'docs/quality-lock/SHOWCASE_VIDEO_LOCK.md'))).toBe(true);

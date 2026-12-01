@@ -1,6 +1,6 @@
 # Public portfolio release gate
 
-**Current work:** Cinematic Liquid Glass Editorial, 14 November 2026
+**Current work:** White Editorial — Cinematic Engineering Portfolio
 **Target:** `portfolio-kevins.vercel.app`
 **State:** UNDER VERIFICATION. A successful commit or preview deployment is not evidence of full production acceptance.
 
@@ -20,17 +20,7 @@ npm run lint
 
 The CI workflow must show passing source and browser checks against the **latest commit**, not only earlier merged work.
 
-Browser checks: 320, 360, 375, 390, 393, 412, 430, 768, 1440 and 1920px; project center error < 4px; active card right bound within viewport; no document-level horizontal overflow; six valid work routes, loaded real preview images, autoplay from initial render (even before scrolling), hover/focus continuity, manual keyboard/drag controls, no retired motion-mode checkbox, functional demo tabs, responsive form interaction, and visible dock navigation.
-
-## Active visual contract
-
-- Only `vercel-site/public/atelier/experience.css` defines the public cinematic visual edition. `index.css` and `mobile-ui.css` remain functional foundations; other CSS files are limited to their distinct application features.
-- No legacy v43/v44 stylesheet import, legacy design-lock fan, or previous colored icon dock.
-- Active work cards are geometrically centered. Liquid glass surfaces cannot obscure screenshots or text.
-- Work autoplay is 1,100ms; demo autoplay is 2,400ms; skill track remains purposefully slow.
-- Desktop collapsible dock and touch drawer must both work.
-- First-visit preferences dialogue must remain accessible, responsive and dismissible.
-- No retired on-site motion checkbox/storage/alternate-state rules. Showcase starts at mount; no intersection/hover/focus pause gate. Keep visual pacing non-flashing and keyboard interactions usable.
+Verify centered project imagery, responsive navigation, reduced motion, project controls, deep links, form validation and publication eligibility across mobile, tablet and desktop.
 
 ## Contact delivery configuration
 

@@ -1,7 +1,7 @@
 import { icon } from './icons.js';
 import { aboutPage } from './about.js';
 import { locales, names, translate } from './words.js';
-import { mountScene } from './scene.js';
+
 import { mountChoreography } from './choreography.js';
 import { novaPage } from './nova.js';
 import { caseStudy } from './cases.js';
@@ -10,6 +10,7 @@ import { academicPage, mountAcademic } from './academic.js';
 const {
   section,
   projects,
+  labs,
   resume,
   email
 } = JSON.parse(document.querySelector('#payload').textContent);
@@ -37,80 +38,8 @@ function save(key, value) {
 let language = read('language', 'en');
 if (!locales.includes(language)) language = 'en';
 const t = key => translate(key, language);
-// Ambient lighting follows browser-local time; no network calls or reflow.
-const hour = new Date().getHours();
-document.documentElement.dataset.atmosphere = hour < 11 && hour >= 5 ? 'morning' : hour >= 16 && hour < 19 ? 'dusk' : hour >= 19 || hour < 5 ? 'night' : 'day';
-const greetings = {
-  en: ['Good morning', 'Good afternoon', 'Good evening', 'Good night'],
-  id: ['Selamat pagi', 'Selamat siang', 'Selamat sore', 'Selamat malam'],
-  fr: ['Bonjour', 'Bon après-midi', 'Bonsoir', 'Bonne soirée'],
-  es: ['Buenos días', 'Buenas tardes', 'Buenas tardes', 'Buenas noches']
-};
-function visitorGreeting() {
-  const hour = new Date().getHours(); // Browser-local time zone, not the server's clock.
-  const period = hour >= 5 && hour < 11 ? 0 : hour >= 11 && hour < 15 ? 1 : hour >= 15 && hour < 19 ? 2 : 3;
-  return greetings[language][period];
-}
 const categories = ['work', 'demos', 'capabilities', 'about', 'contact'];
-const nav = () => categories.map(id => `<a href="/${id}" ${section === id ? 'aria-current="page"' : ''}>${t(id)}</a>`).join('');
-const dockPrimary = [['home','/','home'],['work','/work','layers'],['demos','/demos','play']];
-const dockMore = [['dataLab','/#data-lab','data'],['capabilities','/#skills','code'],['academicSupport','/academic-support','academic'],['contact','/contact','mail']];
-function mountDock() {
-  let dock = document.querySelector('#site-dock');
-  if (!dock) { dock = document.createElement('aside'); dock.id = 'site-dock'; document.body.append(dock); }
-  const route = ([key,url,glyph], secondary = false) => `<a class="dock-route ${secondary?'dock-secondary':''}" href="${url}" aria-label="${t(key)}" ${section === key || (!section && key === 'home') ? 'aria-current="page"' : ''}><span class="dock-ring" aria-hidden="true">${icon(glyph)}</span><b>${t(key)}</b></a>`;
-  dock.innerHTML = `<button class="dock-trigger" type="button" aria-label="${t('openNavigation')}" aria-expanded="false">${icon('menu')}</button><div class="dock-inner"><nav aria-label="${t('openNavigation')}">${dockPrimary.map(item=>route(item)).join('')}<span class="dock-more">${dockMore.map(item=>route(item,true)).join('')}</span></nav><button class="dock-settings" type="button" data-settings aria-label="${t('prefs')}"><span class="dock-ring" aria-hidden="true">${icon('settings')}</span><b>${t('prefs')}</b></button><button class="dock-close" type="button" aria-label="${t('closeNavigation')}">×</button></div>`;
-  const trigger = dock.querySelector('.dock-trigger');
-  const routes = [...dock.querySelectorAll('.dock-route')];
-  // CSS owns dock expansion; Motion only owns per-icon micro-interactions.
-  const motion = window.Motion;
-  const bubbleStops = routes.concat(dock.querySelector('.dock-settings')).filter(Boolean).map(item => {
-    const ring = item.querySelector('.dock-ring');
-    const enter = () => motion?.animate?.(ring,{scale:1.17},{duration:.28,ease:[.22,1,.36,1]});
-    const leave = () => motion?.animate?.(ring,{scale:1},{duration:.24,ease:'easeOut'});
-    item.addEventListener('pointerenter',enter); item.addEventListener('pointerleave',leave);
-    item.addEventListener('focus',enter); item.addEventListener('blur',leave);
-    return () => { item.removeEventListener('pointerenter',enter); item.removeEventListener('pointerleave',leave); item.removeEventListener('focus',enter); item.removeEventListener('blur',leave); };
-  });
-  const currentLocation = `${location.pathname}${location.hash}`;
-  routes.forEach(route => route.removeAttribute('aria-current'));
-  const currentRoute = routes.find(route => {
-    const target = new URL(route.href, location.href);
-    const targetLocation = `${target.pathname}${target.hash}`;
-    return location.hash ? targetLocation === currentLocation : !target.hash && target.pathname === location.pathname;
-  });
-  currentRoute?.setAttribute('aria-current', 'page');
-  if (currentRoute) {
-    currentRoute.classList.add('is-arriving');
-    currentRoute.addEventListener('animationend', () => currentRoute.classList.remove('is-arriving'), {once:true});
-  }
-  routes.forEach(route => route.addEventListener('click', event => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const target = new URL(route.href, location.href);
-    if (target.origin !== location.origin) return;
-    event.preventDefault();
-    routes.forEach(item => item.removeAttribute('aria-current'));
-    route.setAttribute('aria-current', 'page');
-    route.classList.add('is-departing');
-    setTimeout(() => location.assign(target.href), 300);
-  }));
-  const mobile = () => matchMedia('(max-width:899px)').matches;
-  const setOpen = (open, restore = false) => { dock.classList.toggle('is-open',open); trigger.setAttribute('aria-expanded',String(open)); document.body.classList.toggle('dock-open',open && mobile()); if (open && mobile()) dock.querySelector('nav a').focus(); else if (!open && restore && mobile()) trigger.focus(); };
-  trigger.onclick = () => setOpen(!dock.classList.contains('is-open'));
-  dock.querySelector('.dock-close').onclick = () => setOpen(false, true);
-  dock.onkeydown = e => {
-    if (e.key === 'Escape') setOpen(false, true);
-    if (e.key === 'Tab' && dock.classList.contains('is-open')) {
-      const links = [...dock.querySelectorAll('.dock-inner a,.dock-inner button')].filter(el => getComputedStyle(el).display !== 'none');
-      const first = links[0], last = links.at(-1);
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  };
-  return () => {
-    bubbleStops.forEach(stop => stop());
-  };
-}
+const nav = () => [...categories,'resume','academic-support'].map(id => `<a href="/${id}" ${section.split('/')[0] === id ? 'aria-current="page"' : ''}>${t(id==='academic-support'?'academicSupport':id==='resume'?'resumeTitle':id)}</a>`).join('');
 const flagship = [
   ['KOMA Manga Reader', 'creative', '/work/koma-manga-reader', 'web-manga'],
   ['Daun & Bara', 'restaurant', '/edisi/resto.html', 'showcase/dining'],
@@ -127,31 +56,47 @@ function projectRow(p, i) {
   return `<a class="project-row" href="/work/${encodeURIComponent(p.slug)}"><small>${String(i + 1).padStart(2, '0')}</small><span><strong>${esc(p.name)}</strong><small>${(p.technologies || []).slice(0, 3).map(esc).join(' / ')}</small></span><b aria-hidden="true">${icon('outward')}</b></a>`;
 }
 function picks() {
-  const slugs = ['atlas-logistics-command-center','digital-wedding-invitation','galilea-web-portal','galilea-digital-archive','majelis-galilea','naomi-rouli','bunayya-school'];
-  const selected = slugs.map(slug => projects.find(p => p.slug === slug)).filter(Boolean);
-  const cover = p => p.slug === 'digital-wedding-invitation'
-    ? '/project-shots/wedding-demo-live.png'
-    : p.slug === 'bunayya-school' ? '/project-shots/bunayya-school.png' : `/project-shots/${encodeURIComponent(p.slug)}.webp`;
-  const cards = selected.map((p, i) => {
-    const technologies=(p.technologies || []).slice(0,2).join(' · ');
-    return `<a class="showpiece" style="--folio-index:${i}" href="/work/${encodeURIComponent(p.slug)}" aria-label="${esc(p.name)}" data-name="${esc(p.name)}" data-category="${esc(p.category || t('project'))}" data-tech="${esc(technologies)}" draggable="false"><div class="shot"><span class="shot-fallback">${esc(p.name)}</span><img src="${cover(p)}" alt="${esc(p.name)} project interface" width="1200" height="745" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async" draggable="false"></div><span class="folio-copy"><small>${esc(p.category || t('project'))}</small><b>${esc(p.name)}</b><span>${esc(p.summary || '')}</span><strong>${t('view')} ${icon('outward')}</strong></span></a>`;
-  }).join('');
-  const first=selected[0];
-  return `<div class="folio-shell"><div class="folio-tools"><p>${t('folioNote')}</p></div><div class="showcase project-folio" tabindex="0" aria-label="${t('work')}" aria-roledescription="carousel"><div class="folio-cycle">${cards}</div><div class="folio-status"><span class="folio-identity"><small>${esc(first?.category || t('project'))}</small><strong>${esc(first?.name || '')}</strong><span>${esc((first?.technologies || []).slice(0,2).join(' · '))}</span></span><span class="folio-meter"><output aria-live="off" aria-label="Project position">01 / 06</output><span class="folio-progress" aria-hidden="true"><i></i></span><small>AUTO / DRAG</small></span></div></div></div>`;
+  const selected = projects.filter(p => p.shot && Number.isInteger(p.featureOrder)).sort((a,b) => a.featureOrder - b.featureOrder);
+  if (!selected.length) return '';
+  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
 }
 const dataLabSlugs = ['operations-decision-workbench','research-data-preparation-studio','research-practice-toolkit','asset-field-companion','document-automation-studio','sera-commerce-operations-console'];
 function dataLab() {
   const entries = dataLabSlugs.map(slug => projects.find(project => project.slug === slug)).filter(Boolean);
   return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span><div class="lab-signal" aria-hidden="true"><svg viewBox="0 0 180 48" preserveAspectRatio="none"><path class="lab-baseline" d="M0 45 H180"/><path class="lab-trace" d="${['M2 37 L30 29 L48 34 L67 13 L92 20 L111 11 L142 17 L178 5','M2 35 L27 30 L49 13 L67 22 L84 16 L101 25 L125 10 L178 8','M2 38 L27 36 L50 24 L70 31 L98 13 L117 17 L153 7 L178 12','M2 36 L31 20 L57 27 L88 15 L116 26 L146 11 L178 8','M2 29 L30 25 L54 16 L77 28 L97 18 L129 12 L151 16 L178 5','M2 39 L36 31 L60 28 L81 15 L110 19 L135 8 L157 11 L178 5'][index]}"/></svg><span class="lab-metadata">MODULE / 0${index+1} <i>${esc((project.technologies || []).slice(0,2).join(' · '))}</i></span></div></a>`).join('')}</div><a class="more" href="/demos">${t('legacy')}</a>`;
 }
+function labDirectory() {
+  return `<section class="lab-directory"><h2>Data workspaces</h2><nav>${labs.map(({name,lab:i})=>`<a href="/studio?lab=${i}#lab">${esc(name)} ↗</a>`).join('')}</nav><a href="/studio?legacy=1#open-lab">Architecture Lab ↗</a></section>`;
+}
 function brands() {
   return `<div class="brands product-gallery demo-theatre" data-demo-theatre><div class="demo-tabs" role="tablist" aria-label="${t('demos')}">${flagship.map(([name,kind],i)=>`<button type="button" role="tab" id="demo-tab-${i}" aria-controls="demo-panel-${i}" aria-selected="${i===demoIndex}" tabindex="${i===demoIndex?0:-1}" data-demo-tab="${i}"><span>0${i+1}</span><strong>${name}</strong><small>${t(kind)}</small></button>`).join('')}</div><div class="demo-stage">${flagship.map(([name,kind,url,image],i)=>`<article class="demo-panel" role="tabpanel" tabindex="0" id="demo-panel-${i}" aria-labelledby="demo-tab-${i}" ${i===demoIndex?'':'hidden'}><a class="brand brand-${kind}" href="${url}"><figure><img loading="lazy" width="940" height="645" src="/demo-shots/${image}.webp" alt=""></figure><div><small>0${i+1} / ${t(kind)}</small><h3>${name}</h3><span>${t('open')} ${icon('outward')}</span></div></a></article>`).join('')}<div class="demo-controls"><button type="button" data-demo-prev aria-label="${t('previousDemo')}">←</button><output>${String(demoIndex+1).padStart(2,'0')} / ${String(flagship.length).padStart(2,'0')}</output><button type="button" data-demo-next aria-label="${t('nextDemo')}">→</button></div></div></div>`;
 }
-function heading(id, num) {
-  return `<div class="heading"><small>${num} / KS</small><h2>${t(id)}</h2></div>`;
+function heading(id) {
+  return `<div class="heading"><h2>${t(id)}</h2></div>`;
+}
+function catalog() {
+  const fields = [['category','Category'],['technologies','Technology'],['status','Status']];
+  return `<form id="catalog"><label>Search <input type="search" name="query"></label>${fields.map(([key,label])=>`<label>${label}<select name="${key}"><option value="">All</option>${[...new Set(projects.flatMap(p=>p[key]||[]))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}<label>View<select name="view"><option>Grid</option><option>List</option></select></label><button type="reset">Clear filters</button></form><output id="count"></output><div id="catalog-results"></div>`;
+}
+function mountCatalog() {
+  const form=$('#catalog');
+  if (!form) return;
+  function update() {
+    const f=new FormData(form);
+    const rows=projects.filter(p=>[p.name,p.summary,p.slug,...(p.technologies || [])].join(' ').toLowerCase().includes(f.get('query').trim().toLowerCase()) && ['category','technologies','status'].every(k=>!f.get(k)||[p[k]].flat().includes(f.get(k))));
+    $('#count').textContent=rows.length+' projects';
+    $('#catalog-results').dataset.view=f.get('view');
+    const item = f.get('view')==='List' ? projectRow : p=>`<a class="catalog-entry" href="/work/${encodeURIComponent(p.slug)}">${p.shot?`<img loading="lazy" src="${esc(p.shot)}" width="480" height="300" alt="">`:''}<small>${esc(p.category)}</small><strong>${esc(p.name)}</strong><p>${esc(p.summary)}</p></a>`;
+    $('#catalog-results').innerHTML=rows.map(item).join('')||'<p>No matching projects.</p>';
+  }
+  form.oninput=update;
+  form.onreset=()=>requestAnimationFrame(update);
+  form.onsubmit=e=>e.preventDefault();
+  update();
 }
 function home() {
-  return `<section class="hero"><div class="scene"><canvas aria-hidden="true"></canvas><small>FIG. 01 &nbsp; / &nbsp; ${t('film')}</small></div><div class="hero-text"><small>CODE / CRAFT / MOTION</small><small class="visitor-greeting">${visitorGreeting()}</small><h1>Kevin<br><em>Simatupang.</em></h1><strong class="hero-role">${t('creativeProgrammer')}</strong><p>${t('hero')}</p><div class="actions"><a class="solid" href="#work">${t('explore')}</a><a href="/demos">${t('demos')}</a></div><a class="hero-academic" href="/academic-support">${t('heroAcademic')}</a></div></section><div class="axis"><small>KS / PORTFOLIO</small><small>${t('location')}</small></div><section class="block" id="work">${heading('work', '01')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos', '02')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab', '03')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities', '04')}${skillsSummary()}</section>`;
+  const featured = projects.find(p => p.featureOrder === 0);
+  return `<section class="intro"><div class="intro-copy"><p>${t('creativeProgrammer')} · Balikpapan</p><h1><span>Kevin</span><span>Simatupang</span></h1><p>${t('hero')}</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/resume">${t('resumeTitle')}</a><a href="/contact">${t('contact')}</a></div></div>${featured ? `<figure><a href="/work/${encodeURIComponent(featured.slug)}"><img fetchpriority="high" src="${esc(featured.shot)}" width="1440" height="900" alt="${esc(featured.name)}"></a><figcaption>${esc(featured.name)}</figcaption></figure>` : ''}</section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section>`;
 }
 function skillsSummary() {
   const groups = [
@@ -184,125 +129,74 @@ function mountSkills() {
   return () => { document.removeEventListener('keydown',key); document.removeEventListener('pointerdown',outside); };
 }
 function mountProjectFolio() {
-  const folio = document.querySelector('.showcase.project-folio');
-  if (!folio) return () => {};
-  const cards = [...folio.querySelectorAll('.showpiece')];
-  const progress = folio.querySelector('.folio-progress i');
-  const identity = folio.querySelector('.folio-identity');
-  let active = 0, timer, start = null, dragged = false;
-  // Only CSS interpolates the stack transform; Motion does not also animate the variables.
-  const show = index => {
-    const next = (index + cards.length) % cards.length;
-    const stageHeight=folio.clientHeight;
-    const cardHeight=cards[0].offsetHeight;
-    const status=folio.querySelector('.folio-status');
-    const style=getComputedStyle(folio);
-    const footerBottom=parseFloat(style.getPropertyValue('--folio-footer-bottom')) || 18;
-    const statusGap=parseFloat(style.getPropertyValue('--folio-status-gap')) || 24;
-    // Keep the measured gap above its visual minimum after sub-pixel transforms
-    // and borders are rounded by the browser at responsive breakpoints.
-    const geometryBuffer=2;
-    const activeY=Math.max(42,stageHeight-footerBottom-status.offsetHeight-statusGap-cardHeight-geometryBuffer);
-    const rearY=Math.max(24,activeY-cardHeight*.9);
-    const depthStep=(activeY-rearY)/4;
-    const positions=[activeY,activeY-depthStep,activeY-depthStep*2,activeY-depthStep*3,rearY,Math.max(0,rearY-depthStep)];
-    if (next !== active) {
-      const incoming = cards[next];
-      incoming.style.setProperty('transition', 'none', 'important');
-      incoming.style.setProperty('--stack-y', `${Math.min(stageHeight-cardHeight,activeY+cardHeight*.5)}px`);
-      incoming.style.setProperty('--stack-scale', '1.06');
-      incoming.style.setProperty('--stack-opacity', '0');
-      incoming.style.setProperty('--stack-tilt', '-2deg');
-      void incoming.offsetHeight;
-      incoming.style.removeProperty('transition');
-    }
-    active = (index + cards.length) % cards.length;
-    cards.forEach((card, i) => {
-      const distance = (active - i + cards.length) % cards.length;
-      const offset = Math.min(distance,5);
-      card.style.setProperty('--stack-offset', offset);
-      const values = {
-        '--stack-y': `${positions[offset]}px`,
-        '--stack-scale': [1,.91,.83,.76,.70,.52][offset],
-        '--stack-tilt': `${Math.min(offset * .7, 2.8)}deg`,
-        '--stack-brightness': [1,.94,.87,.80,.73,.64][offset],
-        '--stack-shadow-y': `${Math.max(14,32-offset*4)}px`,
-        '--stack-shadow-alpha': Math.max(.08,.2-offset*.026)
-      };
-      card.style.setProperty('--stack-opacity', distance >= 5 ? '0' : '1');
-      Object.entries(values).forEach(([name,value]) => card.style.setProperty(name,String(value)));
-      card.style.zIndex = String(cards.length - offset);
-      const current = offset === 0;
-      card.dataset.active = String(current);
-      card.classList.toggle('is-active', current);
-      card.setAttribute('aria-hidden', String(!current));
-      card.tabIndex = current ? 0 : -1;
+  const stage = document.querySelector('.coverflow');
+  if (!stage) return () => {};
+  const cards = [...stage.querySelectorAll('.cover')];
+  const controller = new AbortController();
+  const on = (el,type,fn) => el.addEventListener(type,fn,{signal:controller.signal,passive:type.startsWith('touch')});
+  let active = -1, trigger;
+  const picker = stage.querySelector('select');
+  function draw(position) {
+    cards.forEach((card,i) => {
+      const d = i-position, distance = Math.abs(d);
+      card.style.transform = `translateX(${d*75}%) translateZ(${-distance*110}px) rotateY(${Math.max(-36,Math.min(36,-d*32))}deg) scale(${1-Math.min(distance,2)*.12})`;
+      card.style.zIndex = String(100-Math.round(distance*10));
+      card.style.opacity = String(Math.max(0,1-Math.max(0,distance-1)));
+      card.inert = i !== Math.round(position);
     });
-    const current=cards[active];
-    identity.querySelector('small').textContent=current.dataset.category;
-    identity.querySelector('strong').textContent=current.dataset.name;
-    identity.querySelector('span').textContent=current.dataset.tech;
-    folio.querySelector('output').textContent = `${String(active + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
-    progress.classList.remove('is-running');
-    void progress.offsetWidth;
-    progress.classList.add('is-running');
-  };
-  const pause = () => clearTimeout(timer);
-  const resume = () => { pause(); timer = setTimeout(() => { show(active + 1); resume(); }, 1100); };
-  const down = e => { if (start || (e.pointerType === 'mouse' && e.button !== 0)) return; start = {x:e.clientX,y:e.clientY}; dragged = false; folio.classList.add('is-dragging'); if (e.pointerId !== undefined && e.pointerType !== 'touch') folio.setPointerCapture(e.pointerId); };
-  const move = e => { if (!start) return; const delta=e.clientY-start.y; if (Math.abs(delta)>8) { dragged=true; if (e.pointerType !== 'touch') folio.style.setProperty('--gesture-y', `${Math.max(-35,Math.min(35,delta))}px`); } };
-  const up = e => { if (!start) return; const delta=e.clientY-start.y, horizontal=e.clientX-start.x; start=null; folio.classList.remove('is-dragging'); folio.style.setProperty('--gesture-y','0px'); if (e.pointerId !== undefined && folio.hasPointerCapture(e.pointerId)) folio.releasePointerCapture(e.pointerId); if (e.type !== 'pointercancel' && Math.abs(delta)>45 && Math.abs(delta)>Math.abs(horizontal)) show(active + (delta<0?1:-1)); resume(); };
-    const keydown = event => { if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return; event.preventDefault(); show(active + (['ArrowRight','ArrowUp'].includes(event.key) ? 1 : -1)); resume(); };
-  const activate = event => {
-    const card = event.target.closest('.showpiece.is-active');
-    if (!card || event.defaultPrevented || dragged || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault(); folio.classList.add('is-revealing');
-    setTimeout(() => location.assign(card.href), 260);
-  };
-  // On Android, horizontal swipe changes cards; vertical gestures remain native page scrolling.
-  let touchOrigin = null;
-  const touchStart = e => { const touch=e.touches[0]; if(touch) touchOrigin={x:touch.clientX,y:touch.clientY}; };
-  const touchEnd = e => {
-    if(!touchOrigin) return;
-    const touch=e.changedTouches[0]; if(!touch){touchOrigin=null;return;}
-    const dx=touch.clientX-touchOrigin.x, dy=touch.clientY-touchOrigin.y;
-    touchOrigin=null;
-    if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.3){dragged=true;show(active+(dx<0?1:-1));resume();}
-  };
-  show(0);
-  resume();
-    folio.addEventListener('pointerdown', down);
-  folio.addEventListener('pointermove', move);
-  folio.addEventListener('pointerup', up);
-  folio.addEventListener('pointercancel', up);
-  folio.addEventListener('touchstart', touchStart, {passive:true});
-  folio.addEventListener('touchend', touchEnd, {passive:true});
-  folio.addEventListener('touchcancel', () => {touchOrigin=null;}, {passive:true});
-  folio.addEventListener('dragstart', event => event.preventDefault());
-  folio.addEventListener('keydown', keydown);
-  folio.addEventListener('click', activate);
-    folio.addEventListener('click', e => { if (dragged) { e.preventDefault(); dragged=false; } }, true);
-  const imageError = event => {
-    if (event.target instanceof HTMLImageElement && event.target.closest('.showpiece')) {
-      event.target.closest('.shot')?.classList.add('is-unavailable');
-    }
-  };
-  folio.addEventListener('error', imageError, true);
-  const resize = () => show(active);
-  window.addEventListener('resize', resize);
-  return () => { pause(); window.removeEventListener('resize', resize); folio.removeEventListener('error', imageError, true); folio.removeEventListener('touchstart',touchStart); folio.removeEventListener('touchend',touchEnd); };
+    stage.querySelector('progress').value = position;
+    if (active === Math.round(position)) return;
+    active = Math.round(position);
+    const card = cards[active];
+    stage.querySelector('[data-step="-1"]').disabled = active === 0;
+    stage.querySelector('[data-step="1"]').disabled = active === cards.length-1;
+    picker.selectedIndex = active;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) stage.querySelector('.cover-footer > div')?.animate?.([{clipPath:'inset(0 0 45% 0)'},{clipPath:'inset(0)'}],{duration:180});
+    stage.querySelector('strong').textContent = card.dataset.title;
+    stage.querySelector('p').textContent = card.dataset.tech;
+    stage.querySelector('output').textContent = `${active+1} / ${cards.length}`;
+    stage.querySelector('[data-case-link]').href = card.href;
+    const live = stage.querySelector('[data-live-link]');
+    live.hidden = !/^https:\/\//.test(card.dataset.live);
+    if (!live.hidden) live.href = card.dataset.live;
+  }
+  function select(index) {
+    const n = Math.max(0,Math.min(cards.length-1,index));
+    if (trigger && window.lenis) window.lenis.scrollTo(trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),{immediate:true});
+    else if (trigger) window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),behavior:'instant'});
+    draw(n);
+  }
+  draw(0);
+  const modes = window.gsap?.matchMedia();
+  modes?.add('(min-width: 900px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)', () => {
+    if (!window.ScrollTrigger || cards.length < 2) return;
+    trigger = ScrollTrigger.create({trigger:stage,start:'top 4%',end:()=>'+='+cards.length*innerHeight*.33,pin:true,invalidateOnRefresh:true,onUpdate:self=>draw(self.progress*(cards.length-1))});
+    return () => {trigger = null;};
+  });
+  on(stage,'keydown',event=>{
+    if (event.target===picker || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    select(active+(event.key==='ArrowRight'?1:-1));
+  });
+  on(picker,'change',()=>select(picker.selectedIndex));
+  stage.querySelectorAll('[data-step]').forEach(b=>on(b,'click',()=>select(active+Number(b.dataset.step))));
+  let origin;
+  on(stage,'touchstart',e=>{origin=e.touches[0];});
+  on(stage,'touchcancel',()=>{origin=null;});
+  on(stage,'touchend',e=>{
+    if (!origin) return;
+    const dx=e.changedTouches[0].clientX-origin.clientX, dy=e.changedTouches[0].clientY-origin.clientY;
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3) select(active-Math.sign(dx));
+    origin=null;
+  });
+  return () => {controller.abort(); modes?.revert();};
 }
 function mountEditorialReveals() {
   const gsap = window.gsap;
   const ScrollTrigger = window.ScrollTrigger;
-  if (!gsap || !ScrollTrigger) return () => {};
+  if (!gsap || !ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
   gsap.registerPlugin(ScrollTrigger);
   const contexts = [];
-  const hero = document.querySelector('.hero-text');
-  if(hero){
-    const layers=hero.querySelectorAll(':scope > small,:scope > h1,:scope > strong,:scope > p,:scope > .actions,:scope > .hero-academic');
-    contexts.push(gsap.fromTo(layers,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.78,stagger:.065,ease:'power3.out',clearProps:'transform,opacity,visibility'}));
-  }
   const process = document.querySelector('.process ol');
   if(process){
     const timeline=ScrollTrigger.create({trigger:process,start:'top 86%',end:'bottom 30%',onUpdate:self=>process.style.setProperty('--process-progress',self.progress.toFixed(3))});
@@ -322,14 +216,16 @@ function mountDemoTheatre() {
   const theatre = $('[data-demo-theatre]');
   if (!theatre) return () => {};
   const tabs = [...theatre.querySelectorAll('[data-demo-tab]')], panels = [...theatre.querySelectorAll('.demo-panel')];
+  const listeners = new AbortController();
+  const listen = (node,type,handler,capture=false) => node.addEventListener(type,handler,{capture,signal:listeners.signal});
   const stage = theatre.querySelector('.demo-stage');
-  stage?.addEventListener('pointermove', event => {
+  listen(stage,'pointermove', event => {
     if (event.pointerType !== 'mouse' || !matchMedia('(hover:hover)').matches) return;
     const rect = stage.getBoundingClientRect();
     stage.style.setProperty('--demo-rotate-y', (((event.clientX - rect.left) / rect.width) - .5) * 4 + 'deg');
     stage.style.setProperty('--demo-rotate-x', (.5 - ((event.clientY - rect.top) / rect.height)) * 3 + 'deg');
   });
-  stage?.addEventListener('pointerleave', () => { stage.style.removeProperty('--demo-rotate-y'); stage.style.removeProperty('--demo-rotate-x'); });
+  listen(stage,'pointerleave', () => { stage.style.removeProperty('--demo-rotate-y'); stage.style.removeProperty('--demo-rotate-x'); });
 
   let timer, touchStart = 0, pointerStart = null, pointerMoved = false, visible = false;
   const stop = () => { clearTimeout(timer); timer = 0; };
@@ -351,7 +247,7 @@ function mountDemoTheatre() {
     }
     theatre.querySelector('output').textContent = `${String(demoIndex + 1).padStart(2,'0')} / ${String(tabs.length).padStart(2,'0')}`;
   };
-  const schedule = () => { stop(); if (visible && !document.hidden) timer = setTimeout(() => { show(demoIndex + 1); schedule(); }, 2400); };
+  const schedule = () => { stop(); if (visible && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(() => { show(demoIndex + 1); schedule(); }, 2400); };
   tabs.forEach((tab, i) => {
     tab.onclick = () => { show(i); schedule(); };
     tab.onkeydown = event => {
@@ -377,15 +273,16 @@ function mountDemoTheatre() {
     const distance = event.clientX - touchStart; touchStart = 0;
     if (Math.abs(distance) > 45) { show(demoIndex + (distance < 0 ? 1 : -1)); schedule(); }
   };
-  theatre.addEventListener('pointermove', event => { if (pointerStart === null || event.pointerType !== 'mouse') return; const distance = event.clientX - pointerStart; if (Math.abs(distance) <= 6) return; if (!stage.hasPointerCapture(event.pointerId)) stage.setPointerCapture(event.pointerId); stage.classList.add('is-dragging'); stage.style.setProperty('--demo-drag', `${Math.max(-80, Math.min(80, distance))}px`); });
-  theatre.addEventListener('pointercancel', () => { pointerStart = null; stage.classList.remove('is-dragging'); stage.style.removeProperty('--demo-drag'); });
-  theatre.addEventListener('click', event => { if (pointerMoved) { event.preventDefault(); pointerMoved = false; } }, true);
+  listen(theatre,'pointermove', event => { if (pointerStart === null || event.pointerType !== 'mouse') return; const distance = event.clientX - pointerStart; if (Math.abs(distance) <= 6) return; if (!stage.hasPointerCapture(event.pointerId)) stage.setPointerCapture(event.pointerId); stage.classList.add('is-dragging'); stage.style.setProperty('--demo-drag', `${Math.max(-80, Math.min(80, distance))}px`); });
+  listen(theatre,'pointercancel', () => { pointerStart = null; stage.classList.remove('is-dragging'); stage.style.removeProperty('--demo-drag'); });
+  listen(theatre,'click', event => { if (pointerMoved) { event.preventDefault(); pointerMoved = false; } }, true);
   const observer = new IntersectionObserver(entries => {
     visible = entries.some(entry => entry.isIntersecting && entry.intersectionRatio > .18);
     visible ? schedule() : stop();
   }, {threshold:[0,.18,.5]});
   observer.observe(theatre);
-  return () => { stop(); observer.disconnect(); };
+  document.addEventListener('visibilitychange',schedule,{signal:listeners.signal});
+  return () => { stop(); listeners.abort(); observer.disconnect(); };
 }
 let step = 0,
   brief = {};
@@ -405,16 +302,16 @@ function render() {
   document.documentElement.lang = language;
   $('.skip').textContent = t('skip');
   
-  $('#bar').innerHTML = `<a href="/" class="wordmark">ks<span>.</span></a><nav>${nav()}</nav><div><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
-  const disposeDock = mountDock();
+  $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
+
   $('#foot').innerHTML = `<a class="wordmark" href="/">ks<span>.</span></a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button>`;
   let body;
   switch (section) {
     case 'work':
-      body = picks() + projects.filter(p => ['Concept','Historical Prototype'].includes(p.status)).map(projectRow).join('');
+      body = catalog();
       break;
     case 'demos':
-      body = brands() + `<div id="library">${heading('legacy', '02')}<input id="search" type="search" aria-label="${t('search')}" placeholder="${t('search')}"><div id="results"></div></div>`;
+      body = brands() + labDirectory() + `<div id="library">${heading('legacy')}<input id="search" type="search" aria-label="${t('search')}" placeholder="${t('search')}"><div id="results"></div></div>`;
       break;
     case 'about':
       body = aboutPage(language, projects, t, esc);
@@ -443,19 +340,20 @@ function render() {
   $('#content').innerHTML = categories.includes(section) ? `<section class="block sub"><small>Kevin Simatupang / ${t('edition')}</small><h1>${t(section)}</h1>${body}</section>` : body;
   if (!section) {
     const notes = t('processNotes').split(' · ');
-    $('#content').insertAdjacentHTML('beforeend', `<section class="block process">${heading('process', '05')}<ol>${t('phases').split(' · ').map((phase, i) => `<li><small>0${i + 1}</small><h3>${phase}</h3><p>${notes[i]}</p></li>`).join('')}</ol></section><section class="block closing"><small>${t('edition')} / Balikpapan</small><h2>${t('contact')}</h2><div class="actions"><a class="solid" href="/contact">${t('contact')}</a><a href="/about">${t('about')}</a></div></section>`);
+    $('#content').insertAdjacentHTML('beforeend', `<section class="block process">${heading('process')}<ol>${t('phases').split(' · ').map((phase, i) => `<li><small>0${i + 1}</small><h3>${phase}</h3><p>${notes[i]}</p></li>`).join('')}</ol></section><section class="block closing"><small>${t('edition')} / Balikpapan</small><h2>${t('contact')}</h2><div class="actions"><a class="solid" href="/contact">${t('contact')}</a><a href="/about">${t('about')}</a></div></section>`);
   }
-  if(!section) $('.closing').insertAdjacentHTML('beforebegin', `<section class="block bio-chapter">${heading('about','06')}<p>${t('profile')}</p><a class="more" href="/about">${t('about')}</a></section>`);
+  if(!section) $('.closing').insertAdjacentHTML('beforebegin', `<section class="block bio-chapter">${heading('about')}<p>${t('profile')}</p><a class="more" href="/about">${t('about')}</a></section>`);
   if(!section) $('.closing').insertAdjacentHTML('beforeend',inquiry());
   if(section==='nova' || section.startsWith('nova/')) $('#bar nav').innerHTML=`<a href="/demos">← ${t('demos')}</a>`;
-  const disposeScene = mountScene($('.scene canvas'));
+
+  mountCatalog();
   const disposeCamera = mountChoreography();
   const disposeAcademic = mountAcademic(language,email);
   const disposeFolio = mountProjectFolio();
   const disposeSkills = mountSkills();
   const disposeDemos = mountDemoTheatre();
   const disposeReveals = mountEditorialReveals();
-  dispose = () => { disposeScene?.(); disposeCamera(); disposeAcademic?.(); disposeDemos(); disposeFolio(); disposeSkills(); disposeDock(); disposeReveals(); };
+  dispose = () => { disposeCamera(); disposeAcademic?.(); disposeDemos(); disposeFolio(); disposeSkills(); disposeReveals(); };
   document.querySelectorAll('a[href="/edisi/skill.html"]').forEach(a => a.href = '/capabilities');
   if (section === 'demos') {
     document.querySelectorAll('.demo-panel').forEach((panel, i) => {
@@ -472,6 +370,7 @@ function render() {
     $('#search').insertAdjacentHTML('beforebegin', `<div class="library-filters" role="group" aria-label="${t('libraryFilter')}">${['all','appsGroup','excelData','researchGroup','creative'].map(key=>`<button data-library="${key}" aria-pressed="${libraryGroup===key}">${t(key)}</button>`).join('')}</div>`);
     const search = () => {
       const q = $('#search').value.toLowerCase();
+      document.querySelectorAll('.lab-directory nav a').forEach(link=>link.hidden=!(libraryGroup==='all'||libraryGroup==='excelData')||!link.textContent.toLowerCase().includes(q));
       const types={appsGroup:['booking','commerce','commerceops','scopebuilder','fieldcompanion','attendance','archive','qualityroom'],excelData:['operations','dataprep','documents'],researchGroup:['researchtools'],creative:['morphslides','logostudio','wedding','manga']};
       const rows = demos.filter(p => [p.name, ...p.technologies].join(' ').toLowerCase().includes(q) && (libraryGroup==='all'||types[libraryGroup]?.includes(p.visual))).sort((a,b)=>Number(b.slug==='koma-manga-reader')-Number(a.slug==='koma-manga-reader'));
       const groups=[
@@ -563,6 +462,7 @@ function openPanel(mode) {
     panel.append(visual);
     const media = ['/project-shots/galilea-web-portal.webp', '/edisi/hidangan.webp', '/demo-shots/operations.webp', '/project-shots/naomi-rouli.webp', '/demo-shots/scopebuilder.webp'];
     const update = i => {
+      if (!media[i]) { visual.replaceChildren(); return; }
       visual.innerHTML = `<img src="${media[i]}" alt=""><figcaption>0${i + 1} / ${t(categories[i])}</figcaption>`;
     };
     panel.querySelectorAll('nav a').forEach((a, i) => {
@@ -576,6 +476,7 @@ function openPanel(mode) {
     };
   }
   if (!panel.open) panel.showModal();
+  if (mode==='menu' && !matchMedia('(prefers-reduced-motion: reduce)').matches) panel.animate([{clipPath:'inset(0 0 100% 0)'},{clipPath:'inset(0)'}],{duration:270,easing:'ease-out'});
   if ($('#locale')) $('#locale').onchange = e => {
     language = e.target.value;
     save('language', language);
@@ -597,10 +498,3 @@ if (section === 'nova') window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0);
 });
 render();
-if (!section && read('visited','') !== 'yes') {
-  const welcome=document.createElement('aside');
-  welcome.className='welcome-note';
-  welcome.innerHTML=`<button data-settings>${t('welcome')} · EN / ID / FR / ES</button><button aria-label="${t('close')}">×</button>`;
-  document.body.append(welcome);
-  welcome.addEventListener('click',()=>{welcome.remove();save('visited','yes');});
-}

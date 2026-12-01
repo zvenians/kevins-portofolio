@@ -27,3 +27,7 @@ These images support the portfolio's case-study presentation. They do not certif
 ---
 
 [Back to portfolio documentation](../../../README.md)
+
+`bunayya-viewport.webp` shows the top 1440 × 900 viewport of the full-page capture in `bunayya-school.png`.
+
+The Symphony of Faith image was captured from the project-konser event page with demo mode enabled and a local demo database. The Home Care image shows the stand-alone fictional preview supplied in the home-care repository.

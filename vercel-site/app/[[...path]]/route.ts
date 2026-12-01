@@ -1,3 +1,4 @@
+import demoRoutes from '../../generated/demo-routes.json';
 import { NextRequest } from 'next/server';
 import { publicContent, GAS_URL, escapeHtml } from '../../lib/content';
 import { template } from '../../generated/template';
@@ -8,13 +9,23 @@ export const runtime = 'nodejs';
 export async function GET(request: NextRequest, context: { params: Promise<{ path?: string[] }> }) {
   const { path = [] } = await context.params;
   const section = path.join('/');
-  if ((['', 'work', 'demos', 'capabilities', 'about', 'contact', 'nova', 'resume', 'academic-support', '404'].includes(section) || (path[0] === 'nova' && path.length >= 2 && path.length <= 3)) && !['lab','template','legacy'].some(key=>request.nextUrl.searchParams.has(key))) {
+  const query = request.nextUrl.searchParams;
+  if ((section === 'studio' || section === 'demos') && query.has('template') && !query.has('lab')) {
+    const entry = demoRoutes.find(route => route.id === query.get('template'));
+    if (entry) {
+      const params = new URLSearchParams(query);
+      if (entry.lab !== undefined) params.set('lab', String(entry.lab));
+      const location = entry.slug ? `/work/${encodeURIComponent(entry.slug)}?${params}` : `/studio?${params}#lab`;
+      return new Response(null,{status:307,headers:{location}});
+    }
+  }
+  if ((['', 'work', 'demos', 'capabilities', 'about', 'contact', 'nova', 'resume', 'academic-support', '404'].includes(section) || (path[0] === 'nova' && path.length >= 2 && path.length <= 3)) && !['lab','template','legacy','launch'].some(key=>request.nextUrl.searchParams.has(key))) {
     const content = await publicContent();
     return new Response(renderIndex(section, content), { headers: { 'content-type': 'text/html; charset=utf-8' } });
   }
-  if (path.length === 2 && path[0] === 'projects') return new Response(null, { status: 308, headers: { location: `/work/${encodeURIComponent(path[1])}` } });
-  if (section === 'studio') return new Response(null, { status: 308, headers: { location: '/demos#library' } });
-  const studioPage = path.length === 1 && path[0] === 'studio';
+  if (path.length === 2 && path[0] === 'projects') return new Response(null, { status: 308, headers: { location: `/work/${encodeURIComponent(path[1])}${request.nextUrl.search}` } });
+  if (section === 'studio' && !['lab','template','launch','legacy'].some(key => request.nextUrl.searchParams.has(key))) return new Response(null, { status: 308, headers: { location: '/demos#library' } });
+  const studioPage = section === 'studio' || section === 'demos';
   if (!studioPage && path.length && (path.length !== 2 || path[0] !== 'work')) return new Response(renderIndex('404', await publicContent()), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
   const content = await publicContent();
   const project = !studioPage && path.length ? content.projects.find(p => p.slug === path[1]) : null;
@@ -26,12 +37,11 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pat
   const description = studioPage ? 'Explore interactive restaurant, travel and home care websites alongside data tools, identity studies and presentations.' : project?.summary || 'Kevin Simatupang is a full-stack developer in Balikpapan working across web systems, operational data, workflow automation, and interface design.';
   const canonical = new URL(request.nextUrl.pathname, 'https://portfolio-kevins.vercel.app').toString();
   const previewIds: Record<string,string> = { manga:'web-manga',wedding:'classic',attendance:'attendance',commerce:'web-commerce',booking:'web-booking',archive:'web-archive',morphslides:'corporate',logostudio:'geometric',operations:'operations',researchtools:'researchtools',dataprep:'dataprep',fieldcompanion:'fieldcompanion',documents:'documents',commerceops:'commerceops',qualityroom:'qualityroom',scopebuilder:'scopebuilder' };
-  const projectShots: Record<string,string> = { 'digital-wedding-invitation':'/project-shots/wedding-demo-live.png' }; // Direct capture from the wedding-demo project.
-  const screenshot = projectShots[project?.slug || ''] || (project && ['Real Project','Portfolio Project'].includes(project.status) && ['galilea-web-portal','galilea-digital-archive','majelis-galilea','naomi-rouli','atlas-logistics-command-center'].includes(project.slug) ? '/project-shots/'+project.slug+'.webp' : project?.status === 'Interactive Demo' && previewIds[project.visual] ? '/demo-shots/'+previewIds[project.visual]+'.webp' : '/og');
+  const screenshot = project?.shot || (project?.status === 'Interactive Demo' && previewIds[project.visual] ? '/demo-shots/'+previewIds[project.visual]+'.webp' : '/og');
   const socialImage = new URL(screenshot, 'https://portfolio-kevins.vercel.app');
   socialImage.searchParams.set('title', project?.name || 'Kevin Simatupang');
   socialImage.searchParams.set('label', project ? `${project.status} / ${project.category}` : 'WEB SYSTEMS / OPERATIONAL DATA / INTERFACE DESIGN');
-  const bootstrap = JSON.stringify({ ...content, projects: content.projects.map(p=>({...p,repositoryUrl:''})), appUrl: GAS_URL, admin: false, projectSlug: project?.slug || '', studioPage })
+  const bootstrap = JSON.stringify({ settings:content.settings,resume:content.resume,projects:content.projects, appUrl: GAS_URL, admin: false, projectSlug: project?.slug || '', studioPage })
     .replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
   const preview = project ? `<article><h1>${escapeHtml(project.name)}</h1><p>${escapeHtml(description)}</p><p>${escapeHtml(project.challenge)}</p><p>${escapeHtml(project.approach)}</p><p>${escapeHtml(project.implementation)}</p><p>${escapeHtml(project.outcome)}</p></article>`
     : `<section><h1>Kevin Simatupang</h1><p>Full-stack developer working across web systems, operational data, automation, and interface design in Balikpapan, Indonesia.</p><h2>Selected real work</h2>${content.projects.filter(p => ['Real Project','Portfolio Project'].includes(p.status)).map(p => `<article><h3><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></h3><p>${escapeHtml(p.summary)}</p></article>`).join('')}</section>`;
@@ -42,6 +52,6 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pat
     .replace('/*BOOTSTRAP*/', `window.INDEX_HOSTED=true;window.INDEX_BOOTSTRAP=${bootstrap};`);
   const liveApp = project && request.nextUrl.searchParams.has('launch');
   const page = liveApp ? html.replace('</head>', '<link rel="stylesheet" href="/atelier/workbench.css"><script type="module" src="/atelier/workbench.js"></script></head>').replace('<body>', '<body class="atelier-workbench"><nav class="apprail" data-kind="'+escapeHtml(project.visual)+'"><a href="/demos">← Studio</a><strong>'+escapeHtml(project.name)+'</strong><a href="/work/'+encodeURIComponent(project.slug)+'">Portfolio ↗</a></nav>') : html;
-  const withMarks = page.replace('</head>', '<link rel="stylesheet" href="/atelier/legacy-marks.css"><script type="module" src="/atelier/legacy-marks.js"></script></head>');
+  const withMarks = page.replace('</head>', '<link rel="stylesheet" href="/atelier/legacy-marks.css"><script type="module" src="/atelier/navigation.js"></script><script type="module" src="/atelier/legacy-marks.js"></script></head>');
   return new Response(withMarks, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, s-maxage=60, stale-while-revalidate=300', 'x-content-type-options': 'nosniff' } });
 }

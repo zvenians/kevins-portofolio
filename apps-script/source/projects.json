@@ -40,7 +40,9 @@
     "visibility": "public",
     "updatedAt": "2026-10-22",
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea",
-    "revision": "21a5dd238279f61a48eebcaad59729ccb2da66c8"
+    "revision": "21a5dd238279f61a48eebcaad59729ccb2da66c8",
+    "publication": "owner",
+    "shot": "/project-shots/galilea-web-portal.webp"
   },
   {
     "slug": "galilea-digital-archive",
@@ -81,7 +83,10 @@
     "visibility": "public",
     "updatedAt": "2026-10-22",
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive",
-    "revision": "9a4b68ee28fa13775ad958048b3b412af3d918c9"
+    "revision": "9a4b68ee28fa13775ad958048b3b412af3d918c9",
+    "publication": "owner",
+    "shot": "/project-shots/galilea-digital-archive.webp",
+    "featureOrder": 2
   },
   {
     "slug": "majelis-galilea",
@@ -122,7 +127,10 @@
     "updatedAt": "2026-10-22",
     "repositoryUrl": "https://github.com/zvenians/majelis-galilea",
     "revision": "748021b9211b0ac2edc45c7fa15d13b5a4235f70",
-    "coverUrl": "https://portfolio-kevins.vercel.app/project-shots/majelis-galilea.webp"
+    "coverUrl": "https://portfolio-kevins.vercel.app/project-shots/majelis-galilea.webp",
+    "publication": "owner",
+    "shot": "/project-shots/majelis-galilea.webp",
+    "featureOrder": 3
   },
   {
     "slug": "naomi-rouli",
@@ -161,7 +169,9 @@
     "updatedAt": "2026-10-22",
     "repositoryUrl": "https://github.com/zvenians/naomirouli",
     "revision": "486fea3ead595309b8fc1a97d573aa3ec334ec97",
-    "coverUrl": "https://portfolio-kevins.vercel.app/project-shots/naomi-rouli.webp"
+    "coverUrl": "https://portfolio-kevins.vercel.app/project-shots/naomi-rouli.webp",
+    "publication": "owner",
+    "shot": "/project-shots/naomi-rouli.webp"
   },
   {
     "slug": "zvenians-exploration",
@@ -199,7 +209,8 @@
     "visibility": "public",
     "updatedAt": "2026-10-22",
     "repositoryUrl": "https://github.com/zvenians/zvenians.github.io",
-    "revision": "726ef582d4ec955929c58701bcf2cf318a29ce9e"
+    "revision": "726ef582d4ec955929c58701bcf2cf318a29ce9e",
+    "publication": "owner"
   },
   {
     "slug": "galilea-origins",
@@ -229,7 +240,8 @@
     "visibility": "public",
     "updatedAt": "2026-10-22",
     "repositoryUrl": "https://github.com/zvenians/galilea",
-    "revision": "b3b1f0a586aefc29fe7b4c2718dd27f0d67ee188"
+    "revision": "b3b1f0a586aefc29fe7b4c2718dd27f0d67ee188",
+    "publication": "owner"
   },
   {
     "slug": "ruang-temu-booking-demo",
@@ -265,7 +277,8 @@
     "featured": true,
     "order": 6,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "sera-goods-commerce-demo",
@@ -304,7 +317,8 @@
     "featured": true,
     "order": 7,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "operations-decision-workbench",
@@ -342,7 +356,8 @@
     "featured": true,
     "order": 8,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "research-practice-toolkit",
@@ -382,7 +397,8 @@
     "featured": true,
     "order": 9,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "asset-field-companion",
@@ -419,7 +435,8 @@
     "featured": true,
     "order": 10,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "research-data-preparation-studio",
@@ -456,7 +473,8 @@
     "featured": true,
     "order": 11,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "document-automation-studio",
@@ -493,7 +511,8 @@
     "featured": true,
     "order": 12,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "sera-commerce-operations-console",
@@ -530,7 +549,8 @@
     "featured": true,
     "order": 13,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "quality-evidence-room",
@@ -567,7 +587,8 @@
     "featured": false,
     "order": 14,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "slug": "project-brief-scope-builder",
@@ -604,7 +625,8 @@
     "featured": false,
     "order": 15,
     "visibility": "public",
-    "updatedAt": "2026-10-23"
+    "updatedAt": "2026-10-23",
+    "publication": "curated"
   },
   {
     "id": "morph-presentation-studio",
@@ -640,7 +662,8 @@
       "Three connected scenes",
       "Reduced-motion support",
       "SVG still export"
-    ]
+    ],
+    "publication": "curated"
   },
   {
     "id": "identity-mark-studio",
@@ -675,7 +698,8 @@
       "Small-size preview",
       "Three design directions",
       "SVG download"
-    ]
+    ],
+    "publication": "curated"
   },
   {
     "id": "wedding-invitation-demo",
@@ -711,7 +735,8 @@
       "Live content controls",
       "Accessible RSVP validation",
       "No public guest data storage"
-    ]
+    ],
+    "publication": "curated"
   },
   {
     "id": "koma-manga-reader",
@@ -747,7 +772,8 @@
       "CSS 3D front-and-back page turn",
       "Adaptive single page and two-page spreads",
       "Local bookmark and chapter controls"
-    ]
+    ],
+    "publication": "curated"
   },
   {
     "id": "presence-attendance-demo",
@@ -781,7 +807,8 @@
       "Validated attendance transitions",
       "Live summary and filters",
       "Exportable fictional ledger"
-    ]
+    ],
+    "publication": "curated"
   },
   {
     "id": "archive-browser-demo",
@@ -815,7 +842,8 @@
       "Searchable sample records",
       "Folder navigation",
       "Local sample preview"
-    ]
+    ],
+    "publication": "curated"
   },
   {
     "id": "atlas-logistics-command-center",
@@ -855,7 +883,10 @@
       "MapLibre geographic context",
       "Overview, free, follow, and chase cameras",
       "Public repository and deployment"
-    ]
+    ],
+    "publication": "curated",
+    "shot": "/project-shots/atlas-logistics-command-center.webp",
+    "featureOrder": 1
   },
   {
     "id": "digital-wedding-invitation",
@@ -883,7 +914,7 @@
     "visibility": "public",
     "updatedAt": "2026-11-11",
     "liveUrl": "https://wedding-demo-kevins.vercel.app/",
-    "repositoryUrl": "https://github.com/zvenians/wedding-demo",
+    "repositoryUrl": "",
     "challenge": "A digital invitation must feel personal and ceremonial while keeping essential event information easy to read on a phone.",
     "approach": "Use editorial pacing, warm type, restrained motion, and cultural references to turn a practical invitation into a guided story.",
     "implementation": "Next.js, React, TypeScript, Tailwind CSS, and Motion power the responsive scenes. Email entry, verification, RSVP, and wishes are clearly presented as simulated portfolio flows.",
@@ -894,31 +925,187 @@
       "Editorial and Javanese-inspired visual system",
       "Simulated email and RSVP flow",
       "Public repository and deployment"
-    ]
-  }
-  ,{
-    "id":"bunayya-school",
-    "slug":"bunayya-school",
-    "name":"Bunayya — Sekolah Islam Terpadu",
-    "title":"A clear introduction to school life.",
-    "summary":"A bilingual school website with separate school-unit pages, admissions information and downloadable brochures.",
-    "category":"Websites",
-    "disciplines":["Website Design","Responsive Development"],
-    "technologies":["HTML","CSS","JavaScript","Vercel"],
-    "status":"Real Project",
-    "visual":"portal",
-    "featured":true,
-    "order":24,
-    "visibility":"public",
-    "updatedAt":"2026-11-17",
-    "coverUrl":"/project-shots/bunayya-school.png",
-    "repositoryUrl":"https://github.com/zvenians/Bunayya",
-    "liveUrl":"https://bunayya-eight.vercel.app",
-    "challenge":"Help families navigate school-unit information and admissions materials on mobile and desktop.",
-    "approach":"Separate school-unit pages and organize bilingual information around admissions and school activities.",
-    "implementation":"Static HTML, CSS and JavaScript with structured content files, brochure downloads and browser tests.",
-    "outcome":"The public repository provides the school website, admissions calculator and downloadable brochure resources.",
-    "tradeoff":"The website is a static information service; it does not provide a student database or authenticated school administration.",
-    "evidence":["index.html","bunayya-i.html","bunayya-ii.html","tests/site.spec.mjs"]
+    ],
+    "publication": "curated",
+    "shot": "/project-shots/wedding-demo-live.png"
+  },
+  {
+    "id": "bunayya-school",
+    "slug": "bunayya-school",
+    "name": "Bunayya — Sekolah Islam Terpadu",
+    "title": "A clear introduction to school life.",
+    "summary": "A bilingual school website with separate school-unit pages, admissions information and downloadable brochures.",
+    "category": "Websites",
+    "disciplines": [
+      "Website Design",
+      "Responsive Development"
+    ],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vercel"
+    ],
+    "status": "Real Project",
+    "visual": "portal",
+    "featured": true,
+    "order": 24,
+    "visibility": "public",
+    "updatedAt": "2026-11-17",
+    "coverUrl": "/project-shots/bunayya-school.png",
+    "repositoryUrl": "https://github.com/zvenians/Bunayya",
+    "liveUrl": "https://bunayya-eight.vercel.app",
+    "challenge": "Help families navigate school-unit information and admissions materials on mobile and desktop.",
+    "approach": "Separate school-unit pages and organize bilingual information around admissions and school activities.",
+    "implementation": "Static HTML, CSS and JavaScript with structured content files, brochure downloads and browser tests.",
+    "outcome": "The public repository provides the school website, admissions calculator and downloadable brochure resources.",
+    "tradeoff": "The website is a static information service; it does not provide a student database or authenticated school administration.",
+    "evidence": [
+      "index.html",
+      "bunayya-i.html",
+      "bunayya-ii.html",
+      "tests/site.spec.mjs"
+    ],
+    "publication": "curated",
+    "shot": "/project-shots/bunayya-viewport.webp",
+    "featureOrder": 4
+  },
+  {
+    "slug": "asset-wbl",
+    "name": "WBL Asset Management",
+    "title": "WBL Asset Management",
+    "summary": "Public project entry for Asset WBL.",
+    "status": "Repository",
+    "category": "Repository Index",
+    "technologies": [],
+    "disciplines": [],
+    "evidence": [],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/asset-wbl",
+    "challenge": "",
+    "approach": "",
+    "implementation": "The public repository currently contains a single HTML landing page.",
+    "outcome": "",
+    "tradeoff": ""
+  },
+  {
+    "slug": "project-konser",
+    "name": "Symphony of Faith",
+    "title": "Symphony of Faith",
+    "summary": "Hybrid charity concert platform covering venue tickets, livestreaming and donations.",
+    "status": "Portfolio Project",
+    "category": "Web Engineering",
+    "technologies": [
+      "Next.js",
+      "PostgreSQL",
+      "TypeScript"
+    ],
+    "disciplines": [],
+    "evidence": [],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/project-konser",
+    "challenge": "Handle venue attendance and livestream access for a hybrid charity concert.",
+    "approach": "Keep reservations, payment review and ticket issuance as distinct steps.",
+    "implementation": "The server checks available stock before creating a reservation. A finance review precedes ticket issuance. Demo records use a separate PostgreSQL database.",
+    "outcome": "The concert page and ticket picker run with simulated data. The capture shows the local demo edition.",
+    "tradeoff": "",
+    "shot": "/project-shots/symphony-of-faith.webp",
+    "liveUrl": "https://symphonyoffaith.vercel.app",
+    "featureOrder": 0
+  },
+  {
+    "slug": "home-care",
+    "name": "Home Care",
+    "title": "Home Care",
+    "summary": "Home care project repository.",
+    "status": "Interactive Prototype",
+    "category": "Web Engineering",
+    "technologies": [
+      "Laravel",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "disciplines": [],
+    "evidence": [],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/home-care",
+    "challenge": "Show how a customer selects a home visit and reviews a service order.",
+    "approach": "Separate the customer booking experience from the administrator workspace.",
+    "implementation": "The Laravel project includes a stand-alone browser preview. Simulated orders persist in local storage and produce printable receipts.",
+    "outcome": "The public preview uses fictional services, prices and staff profiles.",
+    "tradeoff": "",
+    "shot": "/project-shots/home-care.webp",
+    "liveUrl": "https://home-care-zvenians.vercel.app",
+    "featureOrder": 5
+  },
+  {
+    "slug": "project-skripsi",
+    "name": "UNAI Facility Reservations",
+    "title": "UNAI Facility Reservations",
+    "summary": "Facility reservation demo with a Laravel backend and a Vue sandbox.",
+    "status": "Repository",
+    "category": "Repository Index",
+    "technologies": [
+      "Laravel",
+      "Vue",
+      "Vite"
+    ],
+    "disciplines": [],
+    "evidence": [],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/project-skripsi",
+    "challenge": "",
+    "approach": "",
+    "implementation": "The published repository includes a facility reservation backend and an interactive Vue sandbox.",
+    "outcome": "",
+    "tradeoff": ""
+  },
+  {
+    "slug": "zvenians",
+    "name": "GitHub Profile",
+    "title": "GitHub Profile",
+    "summary": "Public profile repository for Kevin Simatupang.",
+    "status": "Repository",
+    "category": "Repository Index",
+    "technologies": [],
+    "disciplines": [],
+    "evidence": [],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/zvenians",
+    "challenge": "",
+    "approach": "",
+    "implementation": "",
+    "outcome": "",
+    "tradeoff": ""
+  },
+  {
+    "slug": "kevins-portofolio",
+    "name": "Portfolio & Demo Studio",
+    "title": "Portfolio & Demo Studio",
+    "summary": "Public portfolio, published case studies and interactive demonstration workspaces.",
+    "status": "Repository",
+    "category": "Repository Index",
+    "technologies": [],
+    "disciplines": [],
+    "evidence": [],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/kevins-portofolio",
+    "challenge": "",
+    "approach": "",
+    "implementation": "",
+    "outcome": "",
+    "tradeoff": ""
   }
 ]
