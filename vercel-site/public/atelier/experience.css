@@ -49,8 +49,9 @@
 .catalog-entry strong {font-size:1.28rem;line-height:1.15;letter-spacing:-.035em}
 .catalog-entry p {margin:0;color:var(--muted);line-height:1.5}
 #catalog-results .project-row {min-width:0}
-@media(min-width:1024px){#bar [data-menu]{display:none}}
-@media(max-width:1023px){#bar nav{display:none}#bar [data-menu]{display:inline-flex}}
+@media(min-width:1280px){#bar [data-menu]{display:none}}
+@media(max-width:1279px){#bar nav{display:none}#bar [data-menu]{display:inline-flex;align-items:center}}
+@media(max-width:360px){#bar{gap:8px}#bar .wordmark{font-size:15px;white-space:nowrap}}
 @media(max-width:760px){
  .intro {grid-template-columns:1fr;padding-block:42px;gap:24px}
  .intro h1 {font-size:clamp(48px,12vw,82px)}
