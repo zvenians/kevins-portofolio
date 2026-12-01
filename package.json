@@ -41,6 +41,7 @@
     "@grpc/grpc-js": "1.14.7",
     "jwks-rsa": "3.1.0",
     "jose": "4.15.5",
-    "minimatch": "11.0.7"
+    "minimatch": "11.0.7",
+    "websocket-driver": "0.8.3"
   }
 }
