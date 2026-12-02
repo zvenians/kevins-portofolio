@@ -68,7 +68,7 @@ function picks() {
     const published = realProjects(projects);
     return published.length ? published.map(projectRow).join('') : '<p>'+t('workUnavailable')+'</p>';
   }
-  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-repo="${esc(p.repositoryUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a> <a data-repo-link>GitHub ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
+  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-summary="${esc(p.summary)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-repo="${esc(p.repositoryUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p class="cover-summary"></p><small class="cover-stack"></small><div class="cover-links"><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a> <a data-repo-link>GitHub ↗</a></div></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
 }
 const dataLabSlugs = ['operations-decision-workbench','research-data-preparation-studio','research-practice-toolkit','asset-field-companion','document-automation-studio','sera-commerce-operations-console'];
 function dataLab() {
@@ -160,7 +160,8 @@ function mountProjectFolio() {
     metadataTween?.kill();
     if (!reducedMotion.matches) metadataTween=window.gsap?.fromTo(metadata,{clipPath:'inset(0 0 35% 0)'},{clipPath:'inset(0)',duration:.22,clearProps:'clipPath'});
     stage.querySelector('strong').textContent = card.dataset.title;
-    stage.querySelector('p').textContent = [card.dataset.status, card.dataset.tech].filter(Boolean).join(' · ');
+    stage.querySelector('.cover-summary').textContent = card.dataset.summary;
+    stage.querySelector('.cover-stack').textContent = card.dataset.tech;
     stage.querySelector('output').textContent = `${active+1} / ${cards.length}`;
     stage.querySelector('[data-case-link]').href = card.href;
     const live = stage.querySelector('[data-live-link]');
