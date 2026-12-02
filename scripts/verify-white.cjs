@@ -25,24 +25,11 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
       assert.equal(await page.locator('.intro-copy h1').count(),1);
       assert.equal(await page.locator('.data-lab-card').count(),6);
       assert.ok(await page.locator('.cover').count()>1);
-      assert.equal(await page.locator('.skill-chip').count()>20,true);
-      const theatreGeometry=await page.evaluate(()=>{
-       const tabs=document.querySelector('#studio .demo-tabs').getBoundingClientRect();
-       const stage=document.querySelector('#studio .demo-stage').getBoundingClientRect();
-       const theatre=document.querySelector('#studio .demo-theatre').getBoundingClientRect();
-       return {tabs:{x:tabs.x,y:tabs.y,width:tabs.width,height:tabs.height,bottom:tabs.bottom},stage:{x:stage.x,y:stage.y,width:stage.width,height:stage.height},theatreHeight:theatre.height};
-      });
-      if(width>=900){
-       assert.ok(Math.abs(theatreGeometry.tabs.y-theatreGeometry.stage.y)<2,`desktop theatre rows split at ${width}`);
-       assert.ok(theatreGeometry.theatreHeight<760,`desktop theatre too tall at ${width}`);
-      }else{
-       assert.ok(theatreGeometry.stage.y>=theatreGeometry.tabs.bottom-2,`mobile stage overlaps tabs at ${width}`);
-       assert.ok(theatreGeometry.theatreHeight<760,`mobile theatre too tall at ${width}`);
-      }
-      await page.locator('.skill-chip').first().click({force:true});
-      assert.equal(await page.locator('.skill-popover').isVisible(),true);
-      await page.locator('.skill-close').click();
-      assert.equal(await page.locator('.skill-popover').isVisible(),false);
+      await page.locator('[data-domain="1"]').click();
+      assert.equal(await page.locator('[data-domain="1"]').getAttribute('aria-selected'),'true');
+      await page.locator('.toolkit-grid button').first().click();
+      assert.ok(await page.locator('.toolkit-evidence h4').textContent());
+      assert.equal(await page.locator('.skill-track').count(),0);
       if(width===390){
        await page.locator('[data-menu]').click();
        assert.equal(await page.locator('#panel nav a').first().isVisible(),true);
@@ -72,18 +59,18 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
    }
    if(width===1440) {
     await page.goto(base,{waitUntil:'domcontentloaded'});
-    report.performance=await page.evaluate(()=>new Promise(resolve=>{
-     const intervals=[];let previous=performance.now();const start=previous;
-     function frame(now){intervals.push(now-previous);previous=now;if(now-start<6000)requestAnimationFrame(frame);else{intervals.sort((a,b)=>a-b);resolve({sampleMs:now-start,frames:intervals.length,p95FrameMs:intervals[Math.floor(intervals.length*.95)],framesOver50ms:intervals.filter(x=>x>50).length});}}
-     requestAnimationFrame(frame);
-    }));
+    await page.waitForTimeout(1000);
+    await page.evaluate(()=>{window.scrollFrames=[];window.scrollTasks=[];window.measureScroll=true;let prev;const frame=t=>{if(prev)scrollFrames.push(t-prev);prev=t;if(measureScroll)requestAnimationFrame(frame)};requestAnimationFrame(frame);new PerformanceObserver(l=>scrollTasks.push(...l.getEntries().map(x=>x.duration))).observe({type:'longtask',buffered:false});});
+    for(const delta of [500,650,800,900,900,900,900,-900,-900,-900]){await page.mouse.wheel(0,delta);await page.waitForTimeout(500);}
+    report.performance=await page.evaluate(()=>{measureScroll=false;const a=scrollFrames.sort((a,b)=>a-b);return{frames:a.length,p50FrameMs:a[Math.floor(a.length*.5)],p95FrameMs:a[Math.floor(a.length*.95)],framesOver32ms:a.filter(x=>x>32).length,framesOver50ms:a.filter(x=>x>50).length,longTasks:scrollTasks,lenisActive:!!window.lenis};});
+
    }
    await context.close();
   }
   assert.deepEqual(report.errors,[]);
   // The Linux CI runner is software-rendered. Guard severe regressions here;
   // 60 FPS and Core Web Vitals still require physical-device measurements.
-  assert.ok(report.performance?.p95FrameMs<180,`render p95 regression: ${report.performance?.p95FrameMs}ms`);
+  assert.ok(report.performance?.p95FrameMs<50,`render p95 regression: ${report.performance?.p95FrameMs}ms`);
   const response=await fetch(base,{headers:authHeaders});const html=await response.text();
   assert.ok(html.includes('<title>Kevin Simatupang — Creative Programmer</title>'));
   assert.equal((html.match(/property="og:image"/g)||[]).length,1);

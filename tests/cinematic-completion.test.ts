@@ -10,7 +10,7 @@ const render=read('vercel-site/lib/index-page.ts');
 describe('2026 cinematic completion contract',()=>{
  it('renders the full surname on the server before animation',()=>{
     expect(render).toContain('<span>Simatupang</span>');
-    expect(css).toContain('grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)');
+    expect(css).toContain('transform-style:preserve-3d');
     expect(css).toContain('font-size:clamp(48px,12vw,82px)');
   });
  it('keeps About broad and localized',()=>{
@@ -25,8 +25,8 @@ describe('2026 cinematic completion contract',()=>{
     expect(js).toContain('controller.abort(); modes?.revert()');
   });
  it('makes technical visualizations represent demo categories rather than fabricated business KPIs',()=>{
-  expect(js).toContain('lab-signal');
-  expect(js).toContain('project.technologies || []');
+  expect(js).not.toContain('lab-signal');
+  expect(js).toContain('project.summary');
   expect(css).toContain('.lab-trace');
   expect(css).toContain('grid-auto-flow:row');
   expect(css).not.toContain('grid-auto-flow:dense');

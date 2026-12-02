@@ -15,10 +15,10 @@ addEventListener('pageshow', event => { if (event.persisted) reset(); });
 try {
   const next = JSON.parse(sessionStorage.getItem(marker));
   sessionStorage.removeItem(marker);
-  if (motion.matches && next?.href === location.href && Date.now()-next.time<10000) {
+  if (motion.matches && next?.href && new URL(next.href).pathname.replace(/\/$/,'') === location.pathname.replace(/\/$/,'') && Date.now()-next.time<10000) {
     const arrival=panel();
-    arrival.animate([{clipPath:'inset(0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:290,easing:'ease-out'}).finished.finally(()=>arrival.remove());
-    if (next.media) requestAnimationFrame(()=>{
+    arrival.animate([{clipPath:'inset(0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:360,easing:'ease-out'}).finished.finally(()=>arrival.remove());
+    if (next.media) setTimeout(()=>{
       const image=document.querySelector('.case-shot img');
       if (!image || image.currentSrc!==next.media.src) return;
       const target=image.getBoundingClientRect();
@@ -28,7 +28,7 @@ try {
         {transformOrigin:'top left',transform:`translate(${from.x-target.x}px,${from.y-target.y}px) scale(${from.width/target.width},${from.height/target.height})`},
         {transformOrigin:'top left',transform:'none'}
       ],{duration:480,easing:'cubic-bezier(.2,.7,.2,1)'});
-    });
+    },180);
     const heading=document.querySelector('main h1');
     heading?.animate([{transform:'translateY(.25em)'},{transform:'none'}],{duration:360});
   }
@@ -42,6 +42,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   if (curtain) return;
   link.closest('dialog[open]')?.close();
+  document.querySelector('main')?.animate([{opacity:1,transform:'none'},{opacity:.6,transform:'translateY(-24px) scale(.985)'}],{duration:280,fill:'forwards'});
   curtain=panel();
   const workspace=next.searchParams.has('launch') || next.searchParams.has('lab');
   const box=link.getBoundingClientRect();
@@ -56,6 +57,6 @@ document.addEventListener('click', event => {
     location.assign(next.href);
     setTimeout(reset,1500);
   }
-  setTimeout(navigate,400);
-  curtain.animate([{clipPath:start},{clipPath:'inset(0)'}],{duration:210,fill:'both',easing:'ease-in'}).finished.then(navigate);
+  setTimeout(navigate,650);
+  curtain.animate([{clipPath:start},{clipPath:'inset(0)'}],{duration:320,fill:'both',easing:'ease-in'}).finished.then(navigate);
 });

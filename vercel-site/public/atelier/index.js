@@ -1,3 +1,5 @@
+import {serviceExplorer} from './practice-services.js';
+import {toolkitMarkup,mountToolkit} from './toolkit.js';
 import { icon } from './icons.js';
 import { aboutPage } from './about.js';
 import { locales, names, translate } from './words.js';
@@ -53,7 +55,7 @@ const demos = projects.filter(p => p.status === 'Interactive Demo');
 const publicCV = '/resume/Kevin-Oloan-Simatupang-CV.pdf';
 let demoIndex = 0;
 function projectRow(p, i) {
-  return `<a class="project-row" href="/work/${encodeURIComponent(p.slug)}"><small>${String(i + 1).padStart(2, '0')}</small><span><strong>${esc(p.name)}</strong><small>${(p.technologies || []).slice(0, 3).map(esc).join(' / ')}</small></span><b aria-hidden="true">${icon('outward')}</b></a>`;
+  return `<a class="project-row" href="/work/${encodeURIComponent(p.slug)}"><small>${String(i + 1).padStart(2, '0')}</small>${p.shot?`<img class="row-preview" src="${esc(p.shot)}" loading="lazy" width="320" height="200" alt="">`:""}<span><strong>${esc(p.name)}</strong><small>${(p.technologies || []).slice(0, 3).map(esc).join(' / ')}</small></span><b aria-hidden="true">${icon('outward')}</b></a>`;
 }
 function picks() {
   const selected = projects.filter(p => p.shot && Number.isInteger(p.featureOrder)).sort((a,b) => a.featureOrder - b.featureOrder);
@@ -63,7 +65,7 @@ function picks() {
 const dataLabSlugs = ['operations-decision-workbench','research-data-preparation-studio','research-practice-toolkit','asset-field-companion','document-automation-studio','sera-commerce-operations-console'];
 function dataLab() {
   const entries = dataLabSlugs.map(slug => projects.find(project => project.slug === slug)).filter(Boolean);
-  return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span><div class="lab-signal" aria-hidden="true"><svg viewBox="0 0 180 48" preserveAspectRatio="none"><path class="lab-baseline" d="M0 45 H180"/><path class="lab-trace" d="${['M2 37 L30 29 L48 34 L67 13 L92 20 L111 11 L142 17 L178 5','M2 35 L27 30 L49 13 L67 22 L84 16 L101 25 L125 10 L178 8','M2 38 L27 36 L50 24 L70 31 L98 13 L117 17 L153 7 L178 12','M2 36 L31 20 L57 27 L88 15 L116 26 L146 11 L178 8','M2 29 L30 25 L54 16 L77 28 L97 18 L129 12 L151 16 L178 5','M2 39 L36 31 L60 28 L81 15 L110 19 L135 8 L157 11 L178 5'][index]}"/></svg><span class="lab-metadata">MODULE / 0${index+1} <i>${esc((project.technologies || []).slice(0,2).join(' · '))}</i></span></div></a>`).join('')}</div><a class="more" href="/demos">${t('legacy')}</a>`;
+  return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span></a>`).join('')}</div><a class="more" href="/demos">${t('legacy')}</a>`;
 }
 function labDirectory() {
   return `<section class="lab-directory"><h2>Data workspaces</h2><nav>${labs.map(({name,lab:i})=>`<a href="/studio?lab=${i}#lab">${esc(name)} ↗</a>`).join('')}</nav><a href="/studio?legacy=1#open-lab">Architecture Lab ↗</a></section>`;
@@ -76,7 +78,7 @@ function heading(id) {
 }
 function catalog() {
   const fields = [['category','Category'],['technologies','Technology'],['status','Status']];
-  return `<form id="catalog"><label>Search <input type="search" name="query"></label>${fields.map(([key,label])=>`<label>${label}<select name="${key}"><option value="">All</option>${[...new Set(projects.flatMap(p=>p[key]||[]))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}<label>View<select name="view"><option>Grid</option><option>List</option></select></label><button type="reset">Clear filters</button></form><output id="count"></output><div id="catalog-results"></div>`;
+  return `<form id="catalog"><label>Search <input type="search" name="query"></label>${fields.map(([key,label])=>`<label>${label}<select name="${key}"><option value="">All</option>${[...new Set(projects.flatMap(p=>p[key]||[]))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}<label>View<select name="view"><option>Grid</option><option>List</option></select></label><label>Sort<select name="sort"><option value="default">Curated order</option><option value="name">Project name</option></select></label><button type="reset">Clear filters</button></form><output id="count"></output><div id="catalog-results"></div>`;
 }
 function mountCatalog() {
   const form=$('#catalog');
@@ -84,6 +86,7 @@ function mountCatalog() {
   function update() {
     const f=new FormData(form);
     const rows=projects.filter(p=>[p.name,p.summary,p.slug,...(p.technologies || [])].join(' ').toLowerCase().includes(f.get('query').trim().toLowerCase()) && ['category','technologies','status'].every(k=>!f.get(k)||[p[k]].flat().includes(f.get(k))));
+    if(f.get('sort')==='name') rows.sort((a,b)=>a.name.localeCompare(b.name));
     $('#count').textContent=rows.length+' projects';
     $('#catalog-results').dataset.view=f.get('view');
     const item = f.get('view')==='List' ? projectRow : p=>`<a class="catalog-entry" href="/work/${encodeURIComponent(p.slug)}">${p.shot?`<img loading="lazy" src="${esc(p.shot)}" width="480" height="300" alt="">`:''}<small>${esc(p.category)}</small><strong>${esc(p.name)}</strong><p>${esc(p.summary)}</p></a>`;
@@ -95,39 +98,11 @@ function mountCatalog() {
   update();
 }
 function home() {
-  const featured = projects.find(p => p.featureOrder === 0);
-  return `<section class="intro"><div class="intro-copy"><p>${t('creativeProgrammer')} · Balikpapan</p><h1><span>Kevin</span><span>Simatupang</span></h1><p>${t('hero')}</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/resume">${t('resumeTitle')}</a><a href="/contact">${t('contact')}</a></div></div>${featured ? `<figure><a href="/work/${encodeURIComponent(featured.slug)}"><img fetchpriority="high" src="${esc(featured.shot)}" width="1440" height="900" alt="${esc(featured.name)}"></a><figcaption>${esc(featured.name)}</figcaption></figure>` : ''}</section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section>`;
+ const selected=projects.filter(p=>p.shot&&Number.isInteger(p.featureOrder)).sort((a,b)=>a.featureOrder-b.featureOrder);
+ return `<section class="intro spatial-hero"><div class="hero-backdrop" aria-hidden="true"><span>INDEPENDENT PRACTICE</span><span>01 / BALIKPAPAN</span></div><div class="intro-copy"><p>${t('creativeProgrammer')} · Full-stack development</p><h1><span>Kevin</span><span><em>Simatupang</em></span></h1><p class="hero-statement">Software engineering.<br>Digital products. Human experiences.</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/contact">${t('contact')}</a><a href="/resume">${t('resumeTitle')}</a></div></div><div class="hero-space">${selected.slice(0,3).map((p,i)=>`<figure class="hero-plane plane-${i}"><a href="/work/${encodeURIComponent(p.slug)}"><img src="${esc(p.shot)}" width="1200" height="745" alt="${esc(p.name)}"></a><figcaption>0${i+1} / ${esc(p.name)}</figcaption></figure>`).join('')}</div><small class="hero-cue">SCROLL TO EXPLORE / ↓</small></section><section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
-function skillsSummary() {
-  const groups = [
-    ['skillLanguages', [['JavaScript','javascript'],['TypeScript','typescript'],['Python','python'],['Java','java'],['C','c'],['C++','cpp'],['C#','csharp'],['Go','go'],['Rust','rust'],['PHP','php'],['Kotlin','kotlin'],['Swift','swift'],['Ruby','ruby']]],
-    ['skillFrameworks', [['React','react'],['Next.js','nextjs'],['Vue.js','vuejs'],['Angular','angular'],['Svelte','svelte'],['Node.js','nodejs'],['Express','express'],['Django','django'],['Flask','flask'],['Laravel','laravel'],['Spring','spring']]],
-    ['skillData', [['PostgreSQL','postgresql'],['MySQL','mysql'],['MongoDB','mongodb'],['Redis','redis'],['SQLite','sqlite'],['Firebase','firebase']]],
-    ['skillDelivery', [['HTML5','html5'],['CSS3','css3'],['Git','git'],['Docker','docker'],['Linux','linux'],['GitHub Actions','githubactions'],['Figma','figma'],['Bash','bash']]]
-  ];
-  const chip = ([name,logo], category, duplicate = false) => `<li>${duplicate ? `<span class="skill-copy"><img loading="lazy" width="24" height="24" src="/edisi/logos/${logo}.svg" alt=""><span>${name}</span></span>` : `<button type="button" class="skill-chip" data-skill="${esc(name)}" data-category="${esc(t(category))}" aria-label="${esc(name)}: ${esc(t(category))}"><img loading="lazy" width="24" height="24" src="/edisi/logos/${logo}.svg" alt=""><span>${name}</span></button>`}</li>`;
-  return `<div class="skill-intro"><div><small>${t('selectedStrengths')}</small><h3><em>${t('craft')}</em><br>${t('verifiable')}</h3><p>${t('skillMotionNote')}</p></div><div class="skill-lattice" aria-hidden="true"></div></div><div class="skill-rails">${groups.map(([label,items],i)=>{const content=items.map(item=>chip(item,label)).join('');const copy=items.map(item=>chip(item,label,true)).join('');return `<div class="skill-rail" style="--rail:${i}"><strong>${t(label)}</strong><div class="skill-window"><div class="skill-track"><ul>${content}</ul><ul aria-hidden="true">${copy}</ul></div></div></div>`}).join('')}</div><div class="skill-popover" hidden role="dialog" aria-label="${t('skillDetails')}"><button type="button" class="skill-close" aria-label="${t('close')}">×</button><div class="skill-detail"></div></div><a class="more" href="/capabilities">${t('catalog')} ${icon('outward')}</a>`;
-}
-function mountSkills() {
-  const root = document.querySelector('#skills');
-  if (!root) return () => {};
-  const pop = root.querySelector('.skill-popover');
-  let selected;
-  const close = () => { pop.hidden=true; root.classList.remove('skill-reading'); selected?.focus(); };
-  root.querySelectorAll('.skill-chip').forEach(button => button.onclick = () => {
-    selected=button;
-    button.classList.remove('is-bouncing'); void button.offsetWidth; button.classList.add('is-bouncing');
-    const name=button.dataset.skill, category=button.dataset.category;
-    const matches=projects.filter(p => p.visibility !== 'draft' && (p.technologies || []).some(tech => tech.toLowerCase() === name.toLowerCase())).slice(0,3);
-    pop.querySelector('.skill-detail').innerHTML=`<small>${esc(category)}</small><h3>${esc(name)}</h3>${matches.length ? matches.map(p=>`<a href="/work/${encodeURIComponent(p.slug)}">${esc(p.name)} ${icon('outward')}</a>`).join('') : `<p>${t('noSkillProject')}</p>`}`;
-    pop.hidden=false; root.classList.add('skill-reading'); pop.querySelector('.skill-close').focus();
-  });
-  pop.querySelector('.skill-close').onclick=close;
-  const key = e => { if (e.key==='Escape' && !pop.hidden) close(); };
-  const outside = e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.skill-chip')) close(); };
-  document.addEventListener('keydown',key); document.addEventListener('pointerdown',outside);
-  return () => { document.removeEventListener('keydown',key); document.removeEventListener('pointerdown',outside); };
-}
+function skillsSummary() { return toolkitMarkup(); }
+function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc); }
 function mountProjectFolio() {
   const stage = document.querySelector('.coverflow');
   if (!stage) return () => {};
@@ -145,8 +120,9 @@ function mountProjectFolio() {
       card.inert = i !== Math.round(position);
     });
     stage.querySelector('progress').value = position;
-    if (active === Math.round(position)) return;
-    active = Math.round(position);
+    const next = Math.round(position);
+    if (active === next || (active >= 0 && Math.abs(position-active)<.58)) return;
+    active = next;
     const card = cards[active];
     stage.querySelector('[data-step="-1"]').disabled = active === 0;
     stage.querySelector('[data-step="1"]').disabled = active === cards.length-1;
@@ -162,15 +138,15 @@ function mountProjectFolio() {
   }
   function select(index) {
     const n = Math.max(0,Math.min(cards.length-1,index));
-    if (trigger && window.lenis) window.lenis.scrollTo(trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),{immediate:true});
-    else if (trigger) window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),behavior:'instant'});
+    if (trigger && window.lenis) window.lenis.scrollTo(trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),{duration:.7});
+    else if (trigger) window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),behavior:'smooth'});
     draw(n);
   }
   draw(0);
   const modes = window.gsap?.matchMedia();
   modes?.add('(min-width: 900px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)', () => {
     if (!window.ScrollTrigger || cards.length < 2) return;
-    trigger = ScrollTrigger.create({trigger:stage,start:'top 4%',end:()=>'+='+cards.length*innerHeight*.33,pin:true,invalidateOnRefresh:true,onUpdate:self=>draw(self.progress*(cards.length-1))});
+    trigger = ScrollTrigger.create({trigger:stage,start:'top 4%',end:()=>'+='+Math.min(1600,innerHeight*1.6),pin:true,invalidateOnRefresh:true,onUpdate:self=>draw(self.progress*(cards.length-1))});
     return () => {trigger = null;};
   });
   on(stage,'keydown',event=>{
@@ -247,7 +223,7 @@ function mountDemoTheatre() {
     }
     theatre.querySelector('output').textContent = `${String(demoIndex + 1).padStart(2,'0')} / ${String(tabs.length).padStart(2,'0')}`;
   };
-  const schedule = () => { stop(); if (visible && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(() => { show(demoIndex + 1); schedule(); }, 2400); };
+  const schedule = () => stop();
   tabs.forEach((tab, i) => {
     tab.onclick = () => { show(i); schedule(); };
     tab.onkeydown = event => {
@@ -304,7 +280,7 @@ function render() {
   
   $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
 
-  $('#foot').innerHTML = `<a class="wordmark" href="/">ks<span>.</span></a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button>`;
+  $('#foot').innerHTML = `<a class="wordmark" href="/">Kevin<br><em>Simatupang.</em></a><nav>${nav()}</nav><div class="footer-links"><a href="mailto:${esc(email)}">Email ↗</a><a href="https://github.com/zvenians">GitHub ↗</a><a href="/resume">Resume ↗</a><a href="#content">Back to top ↑</a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button></div>`;
   let body;
   switch (section) {
     case 'work':

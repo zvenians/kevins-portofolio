@@ -42,7 +42,8 @@ describe('public portfolio visual source of truth', () => {
     const folio=interaction.slice(interaction.indexOf('function mountProjectFolio()'),interaction.indexOf('function mountEditorialReveals()'));
     expect(folio).not.toContain('setTimeout');
     expect(interaction).toContain('show(demoIndex + 1)');
-    expect(responsive).toContain('52s + var(--rail) * 7s');
+    expect(interaction).toContain('const schedule = () => stop()');
+    expect(interaction).not.toContain('function mountSkills() {\n  const root');
   });
 
   it('provides a single smooth scroll clock with reduced-motion support',()=>{

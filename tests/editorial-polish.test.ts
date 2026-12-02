@@ -6,7 +6,7 @@ const js=readFileSync('vercel-site/public/atelier/index.js','utf8');
 
 describe('issue 28 cinematic editorial polish',()=>{
   it('adapts cover sizing to the viewport',()=>{
-    expect(css).toContain('width:min(62%,83vh)');
+    expect(css).toContain('width:min(76%,1100px)');
     expect(css).toContain('.cover {width:85%}');
   });
 

@@ -8,12 +8,9 @@
 #bar button .ui-icon { margin-inline-start:3px; }
 
 .nova-edition {
-  --ink:#21301d;
-  --rule:#aeb8a2;
   color-scheme:light;
   padding:0 clamp(20px,6vw,104px) 32px;
-  background:#f0f1e9;
-  color:var(--ink);
+  color:var(--ink); --ink:#23193f;--rule:#a297ba;background:#ded7fa;
 }
 .closing .flow {margin-top:24px;text-align:left;}
 .closing #inquiry {background:#f8f8f5;color:#1d1b21;padding:clamp(18px,3vw,40px);--fg:#212028;--bg:#f8f8f5;--muted:#47434d;}
@@ -136,14 +133,13 @@ html .skill-mark,html .catalogue i { animation:skill-float 3s ease-in-out var(--
 /* Avoid duplicating the animated WebGL surface through -webkit-box-reflect. */
 .welcome-note { position:fixed; right:16px; bottom:max(16px,env(safe-area-inset-bottom)); z-index:12; display:flex; background:#25252c;color:#fff;border:1px solid #82828e;border-radius:12px;box-shadow:0 5px 24px #0006; }
 .welcome-note button { background:transparent;color:inherit;padding:8px 12px; min-height:44px; }
-#skills,.bio-chapter,.sub:has(#capability-map) { background:#f8f8f5;color:#171820;--fg:#171820;--muted:#454751;--line:#a9a9a4;--surface:#ecece8; color-scheme:light; }
+#skills,.bio-chapter,.sub:has(#capability-map) { background:#fff;color:#181818;--fg:#171820;--muted:#454751;--line:#a9a9a4;--surface:#ecece8; color-scheme:light; }
 #skills .skill-wall { grid-template-columns:repeat(2,minmax(0,1fr)); }
 #skills .skill-plate,.skill-proof,#directory.catalogue>div { color:#1d1d24; background:#ecece8; border-color:#cecec9; box-shadow:0 2px 0 #c5c5c0; }
 #skills .skill-plate small,.skill-proof a,#directory.catalogue i,#directory.catalogue small {color:#454651;}
 .skill-proof { align-self:start; }
 .cap-tools :is(input,select) { background:#fff;color:#222; }
 .bio-chapter p {max-width:36ch;font:clamp(24px,3vw,46px)/1.22 Georgia,serif;}
-.nova-edition { --ink:#23193f;--rule:#a297ba;background:#ded7fa; }
 .nova-edition .plate-0,.brand-nova {background:#b6a4eb;} .plate-0 svg {color:#35294f;} .plate-0 figcaption {background:#e1d8fd;color:#21142e;}
 @media(min-width:801px) {
  .brands {display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:minmax(320px,auto);gap:16px; }
@@ -167,14 +163,8 @@ html .skill-mark,html .catalogue i { animation:skill-float 3s ease-in-out var(--
 html #studio .brand,html #skills .skill-plate,html .bio-chapter p {transform:translate3d(0,var(--camera-y,0px),0);}
 html #studio>div .brand:nth-child(even) {transform:translate3d(0,var(--camera-y-reverse,0px),0);}
 @media(max-width:800px){html #studio .brand{transform:translate3d(0,var(--camera-y,0px),0);}}
-#skills .skill-intro {display:grid;grid-template-columns:1fr minmax(180px,35%);gap:24px;align-items:center;min-height:220px;margin:0 0 24px;overflow:hidden;}
-#skills .skill-intro h3 {font-size:clamp(38px,5vw,72px);line-height:.99;margin:8px 0 18px;}
-#skills .skill-intro h3 em {font-weight:400;}
-#skills .skill-intro p {max-width:43ch;font-size:clamp(14px,1.3vw,18px);line-height:1.5;color:#4b4c51;}
-#skills .skill-lattice {width:100%;height:210px;opacity:.7;transform:perspective(460px) rotateX(58deg) rotateZ(-24deg) translate3d(0,var(--camera-y,0px),0);background-image:radial-gradient(circle,#626478 1px,transparent 1.7px);background-size:15px 15px;mask-image:radial-gradient(ellipse at center,#000 12%,transparent 76%);}
-html #skills .skill-lattice {animation:lattice-drift 8s ease-in-out infinite alternate;}
 @keyframes lattice-drift {to {background-position:15px -15px;transform:perspective(460px) rotateX(48deg) rotateZ(-18deg) translate3d(0,var(--camera-y,0px),0);}}
-@media(max-width:800px){#skills .skill-intro{grid-template-columns:1fr;min-height:0;margin-bottom:28px}#skills .skill-lattice{height:70px;opacity:.4;margin-top:-8px}#skills .skill-intro h3{font-size:clamp(35px,9vw,58px)}}
+@media(max-width:800px){}
 .study[data-case] .case-chapters {display:flex;gap:0;overflow:auto;margin:clamp(28px,4vw,64px) 0 16px;border-block:1px solid currentColor;scrollbar-width:thin;}
 .study[data-case] .case-chapters a {display:flex;align-items:center;flex:none;padding:16px clamp(12px,2vw,28px);min-height:52px;border-right:1px solid currentColor;font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap;}
 .study[data-case] .case-chapters a:first-child {padding-left:0;}
@@ -226,8 +216,8 @@ html .missing-orbit {animation:missing-orbit 14s ease-in-out infinite alternate;
 @media(max-width:760px){.resume-current{box-shadow:7px 7px 0 #d9dcd0;margin-right:7px}.resume-file a.solid{width:100%;justify-content:center}}
 
 /* Public folio uses experience.css. The theatre and skill rails remain separate interaction patterns. */
-.skill-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px}
-.demo-controls button{min-height:44px;border:1px solid var(--line);border-radius:999px;color:inherit;cursor:pointer}
+.skill-tools{display:flex;align-items:center;gap:18px;margin:0 0 22px;justify-content:flex-end;margin-top:-10px}
+.demo-controls button{min-height:44px;border:1px solid var(--line);border-radius:999px;color:inherit;cursor:pointer;width:44px;padding:0}
 .brands.product-gallery.demo-theatre{display:grid;grid-template-columns:minmax(205px,.38fr) minmax(0,1.62fr);gap:0;border-block:1px solid var(--line);touch-action:pan-y}
 .demo-theatre>.demo-tabs{display:flex;flex-direction:column;border-right:1px solid var(--line)}
 .demo-tabs button{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;min-height:74px;padding:13px 15px;border-bottom:1px solid var(--line);text-align:left;color:var(--muted)}
@@ -242,22 +232,11 @@ html .missing-orbit {animation:missing-orbit 14s ease-in-out infinite alternate;
 .demo-stage .brand{min-height:clamp(350px,40vw,560px)}
 .demo-stage .brand figure{min-height:250px}
 .demo-controls{display:flex;align-items:center;gap:9px;margin-top:18px}
-.demo-controls button{width:44px;padding:0}
 .demo-controls output{min-width:62px;text-align:center;font:12px ui-monospace,monospace;color:var(--muted)}
 @keyframes demo-slide{from{opacity:.25;transform:translateX(calc(var(--demo-direction,1) * 30px))}to{opacity:1;transform:none}}
 html .demo-panel:not([hidden]){animation:demo-slide .26s cubic-bezier(.22,1,.36,1) both}
 .demo-panel .brief-case{margin-top:16px}
-.skill-tools{justify-content:flex-end;margin-top:-10px}
-.skill-rails{border-top:1px solid var(--line)}
-.skill-rail{display:grid;grid-template-columns:minmax(170px,.34fr) minmax(0,1.66fr);align-items:center;min-height:88px;border-bottom:1px solid var(--line)}
-.skill-rail>strong{padding:16px 20px 16px 0;font:600 12px/1.3 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}
-.skill-window{overflow:hidden;border-left:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.skill-track{display:flex;width:max-content;will-change:transform}
-.skill-track ul{display:flex;align-items:center;gap:11px;list-style:none;margin:0;padding:15px 6px}
-.skill-track li{display:flex;align-items:center;min-height:46px;border:1px solid #b7b8b3;border-radius:999px;background:#ecece8;color:#1c1d24;box-shadow:0 3px 0 #c7c7c2;white-space:nowrap}
-.skill-track img{width:23px;height:23px;object-fit:contain}
 @keyframes skill-conveyor{to{transform:translateX(-50%)}}
-html .skill-track{animation:skill-conveyor calc(52s + var(--rail) * 7s) linear infinite}
 @media(max-width:800px){
  .brands.product-gallery.demo-theatre{grid-template-columns:1fr}
  .demo-theatre>.demo-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-right:0;border-bottom:1px solid var(--line)}
@@ -267,9 +246,6 @@ html .skill-track{animation:skill-conveyor calc(52s + var(--rail) * 7s) linear i
  .demo-tabs button small{display:none}
  .demo-theatre>.demo-stage{padding:16px 0 22px}
  .demo-stage .brand{min-height:330px}
- .skill-rail{grid-template-columns:1fr}
- .skill-rail>strong{padding:15px 0 7px}
- .skill-window{width:calc(100% + var(--pad) * 2);margin-inline:calc(var(--pad) * -1);border-left:0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 }
 @media(hover:hover){
  .demo-stage{perspective:1200px}
@@ -279,3 +255,29 @@ html .skill-track{animation:skill-conveyor calc(52s + var(--rail) * 7s) linear i
 .demo-stage.is-dragging{cursor:grabbing}
 .demo-stage.is-dragging .demo-panel{transform:translate3d(var(--demo-drag,0px),0,0);transition:transform .08s linear;pointer-events:none}
 .case-shot:has(img[src*="wedding-demo-live"]) img{object-position:50% 25%;width:100%;max-height:600px;object-fit:contain}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
+}
