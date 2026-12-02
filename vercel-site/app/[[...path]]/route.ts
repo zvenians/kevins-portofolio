@@ -19,7 +19,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ pat
       return new Response(null,{status:307,headers:{location}});
     }
   }
-  if ((['', 'work', 'demos', 'capabilities', 'about', 'contact', 'nova', 'resume', 'academic-support', '404'].includes(section) || (path[0] === 'nova' && path.length >= 2 && path.length <= 3)) && !['lab','template','legacy','launch'].some(key=>request.nextUrl.searchParams.has(key))) {
+  if ((['', 'work', 'demos', 'capabilities', 'about', 'services', 'contact', 'nova', 'resume', 'academic-support', '404'].includes(section) || (path[0] === 'nova' && path.length >= 2 && path.length <= 3)) && !['lab','template','legacy','launch'].some(key=>request.nextUrl.searchParams.has(key))) {
     const content = await publicContent();
     return new Response(renderIndex(section, content), { headers: { 'content-type': 'text/html; charset=utf-8' } });
   }

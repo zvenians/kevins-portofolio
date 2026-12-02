@@ -9,12 +9,12 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
  const report={pages:[],errors:[],performance:null};
  await fs.mkdir(output,{recursive:true});
  try {
-  for(const [width,height] of [[390,844],[768,1024],[1440,900],[1920,1080]]) {
+  for(const [width,height] of [[320,568],[375,812],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]]) {
    const context=await browser.newContext({viewport:{width,height},reducedMotion:'no-preference',extraHTTPHeaders:authHeaders});
    await context.addInitScript(()=>localStorage.setItem('atelier.visited','yes'));
    const page=await context.newPage();
    page.on('pageerror',e=>report.errors.push(`${page.url()}: ${String(e)}`));
-   for(const route of ['/','/work','/demos','/capabilities','/about','/contact','/resume','/academic-support']) {
+   for(const route of ['/','/work','/demos','/capabilities','/about','/services','/contact','/resume','/academic-support','/work/atlas-logistics-command-center']) {
     const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200);
     await page.waitForTimeout(500);
@@ -54,15 +54,59 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
       assert.equal(await page.locator('.academic-review').isVisible(),true);
       assert.equal(await page.locator('.academic-review a[href^="mailto:"]').count(),1);
     }
-    await page.screenshot({path:`${output}/${width}-${route.slice(1)||'home'}.png`,fullPage:true});
+    if(route==='/demos'){
+      assert.equal(await page.locator('.lab-directory nav a img').count(),6);
+      await page.locator('#search').fill('KOMA');
+      assert.equal(await page.locator('#results .demo-entry').count(),1);
+      assert.equal(await page.locator('#results .demo-entry a.more').getAttribute('href'),'/work/koma-manga-reader?launch=1');
+      await page.locator('#search').clear();
+    }
+    if(width===390 || width===1440) await page.screenshot({path:`${output}/${width}-${route.slice(1).replaceAll('/','-')||'home'}.png`,fullPage:true});
     report.pages.push({route,width,...geometry});
    }
    if(width===1440) {
     await page.goto(base,{waitUntil:'domcontentloaded'});
     await page.waitForTimeout(1000);
-    await page.evaluate(()=>{window.scrollFrames=[];window.scrollTasks=[];window.measureScroll=true;let prev;const frame=t=>{if(prev)scrollFrames.push(t-prev);prev=t;if(measureScroll)requestAnimationFrame(frame)};requestAnimationFrame(frame);new PerformanceObserver(l=>scrollTasks.push(...l.getEntries().map(x=>x.duration))).observe({type:'longtask',buffered:false});});
-    for(const delta of [500,650,800,900,900,900,900,-900,-900,-900]){await page.mouse.wheel(0,delta);await page.waitForTimeout(500);}
-    report.performance=await page.evaluate(()=>{measureScroll=false;const a=scrollFrames.sort((a,b)=>a-b);return{frames:a.length,p50FrameMs:a[Math.floor(a.length*.5)],p95FrameMs:a[Math.floor(a.length*.95)],framesOver32ms:a.filter(x=>x>32).length,framesOver50ms:a.filter(x=>x>50).length,longTasks:scrollTasks,lenisActive:!!window.lenis};});
+    assert.ok(await page.evaluate(()=>window.lenis && document.documentElement.classList.contains('lenis')));
+    await page.evaluate(()=>{
+      const samples={frames:[],longTasks:[],longAnimationFrames:[],layoutShifts:[],activeAnimations:0};
+      const observers=Object.entries({longtask:'longTasks','long-animation-frame':'longAnimationFrames','layout-shift':'layoutShifts'})
+        .filter(([kind])=>PerformanceObserver.supportedEntryTypes.includes(kind)).map(([kind,key])=>{
+          const capture=entries=>samples[key].push(...entries.filter(e=>!e.hadRecentInput).map(e=>kind==='layout-shift'?e.value:e.duration));
+          const observer=new PerformanceObserver(list=>capture(list.getEntries()));
+          observer.observe({type:kind});
+          return ()=>{capture(observer.takeRecords());observer.disconnect();};
+        });
+      let frameId, previous, previousY=scrollY;
+      const frame=time=>{
+        const y=scrollY;
+        if(previous && y!==previousY) samples.frames.push(time-previous);
+        previous=time;previousY=y;
+        frameId=requestAnimationFrame(frame);
+      };
+      frameId=requestAnimationFrame(frame);
+      window.finishScrollBenchmark=()=>{
+        cancelAnimationFrame(frameId);
+        observers.forEach(stop=>stop());
+        samples.activeAnimations=document.getAnimations().filter(a=>a.playState==='running').length;
+        samples.heapBytes=performance.memory?.usedJSHeapSize ?? null;
+        return samples;
+      };
+    });
+    await page.mouse.move(1240,500);
+    await page.mouse.wheel(0,560);
+    await page.waitForFunction(()=>scrollY>0 && scrollY<555);
+    await page.waitForFunction(()=>scrollY>=555);
+    const toolkitTop=await page.locator('#skills').evaluate(el=>el.getBoundingClientRect().top+scrollY);
+    const steps=Math.ceil(toolkitTop/560);
+    for(let i=0;i<steps;i++){await page.mouse.wheel(0,560);await page.waitForTimeout(240);}
+    await page.waitForFunction(y=>scrollY>=y-100,toolkitTop);
+    for(let i=0;i<=steps;i++){await page.mouse.wheel(0,-560);await page.waitForTimeout(220);}
+    await page.waitForFunction(()=>scrollY<10);
+    const {frames,...signals}=await page.evaluate(()=>window.finishScrollBenchmark());
+    frames.sort((a,b)=>a-b);
+    assert.ok(frames.length>60,'Expected active wheel frames');
+    report.performance={environment:process.platform,frames:frames.length,p50FrameMs:frames[Math.floor(frames.length*.5)],p95FrameMs:frames[Math.floor(frames.length*.95)],framesOver32ms:frames.filter(x=>x>32).length,framesOver50ms:frames.filter(x=>x>50).length,...signals};
 
    }
    await context.close();

@@ -16,7 +16,9 @@ const {
   projects,
   labs,
   resume,
-  email
+  email,
+  whatsapp,
+  linkedin
 } = JSON.parse(document.querySelector('#payload').textContent);
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -42,7 +44,7 @@ function save(key, value) {
 let language = read('language', 'en');
 if (!locales.includes(language)) language = 'en';
 const t = key => translate(key, language);
-const categories = ['work', 'demos', 'capabilities', 'about', 'contact'];
+const categories = ['work', 'demos', 'capabilities', 'about', 'services', 'contact'];
 const nav = () => [...categories,'resume','academic-support'].map(id => `<a href="/${id}" ${section.split('/')[0] === id ? 'aria-current="page"' : ''}>${t(id==='academic-support'?'academicSupport':id==='resume'?'resumeTitle':id)}</a>`).join('');
 const flagship = [
   ['KOMA Manga Reader', 'creative', '/work/koma-manga-reader', 'web-manga'],
@@ -62,7 +64,7 @@ function projectRow(p, i) {
 function picks() {
   const selected = projects.filter(p => p.shot && Number.isInteger(p.featureOrder)).sort((a,b) => a.featureOrder - b.featureOrder);
   if (!selected.length) return '';
-  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
+  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-repo="${esc(p.repositoryUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a> <a data-repo-link>GitHub ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
 }
 const dataLabSlugs = ['operations-decision-workbench','research-data-preparation-studio','research-practice-toolkit','asset-field-companion','document-automation-studio','sera-commerce-operations-console'];
 function dataLab() {
@@ -70,7 +72,23 @@ function dataLab() {
   return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span></a>`).join('')}</div><a class="more" href="/demos">${t('legacy')}</a>`;
 }
 function labDirectory() {
-  return `<section class="lab-directory"><h2>Data workspaces</h2><nav>${labs.map(({name,lab:i})=>`<a href="/studio?lab=${i}#lab">${esc(name)} ↗</a>`).join('')}</nav><a href="/studio?legacy=1#open-lab">Architecture Lab ↗</a></section>`;
+  const captures = ['reconcile','validate','budget','maintenance','schedule','cleanup'];
+  return `<section class="lab-directory"><h2>Data workspaces</h2><nav aria-label="Data workspaces">${labs.map(({name,lab:i})=>`<a href="/studio?lab=${i}#lab"><img src="/demo-shots/${captures[i]}.webp" width="720" height="430" loading="lazy" alt="">${esc(name)}</a>`).join('')}</nav><a href="/studio?legacy=1#open-lab">Architecture Lab ↗</a></section>`;
+}
+const demoCapture = {
+  booking:'web-booking', commerce:'web-commerce', archive:'web-archive', manga:'web-manga',
+  wedding:'classic', morphslides:'geometric', logostudio:'corporate',
+  operations:'operations', researchtools:'researchtools', fieldcompanion:'fieldcompanion',
+  dataprep:'dataprep', documents:'documents', commerceops:'commerceops',
+  qualityroom:'qualityroom', scopebuilder:'scopebuilder', attendance:'attendance'
+};
+function demoEntry(project) {
+  const shot = demoCapture[project.visual];
+  return `<article class="demo-entry">
+    <a href="/work/${encodeURIComponent(project.slug)}">${shot ? `<img src="/demo-shots/${shot}.webp" width="720" height="430" loading="lazy" alt="">` : ''}<h4>${esc(project.name)}</h4></a>
+    <p>${esc(project.summary)}</p>
+    <a class="more" href="/work/${encodeURIComponent(project.slug)}?launch=1">${t('open')}</a>
+  </article>`;
 }
 function brands() {
   return `<div class="brands product-gallery demo-theatre" data-demo-theatre><div class="demo-tabs" role="tablist" aria-label="${t('demos')}">${flagship.map(([name,kind],i)=>`<button type="button" role="tab" id="demo-tab-${i}" aria-controls="demo-panel-${i}" aria-selected="${i===demoIndex}" tabindex="${i===demoIndex?0:-1}" data-demo-tab="${i}"><span>0${i+1}</span><strong>${name}</strong><small>${t(kind)}</small></button>`).join('')}</div><div class="demo-stage">${flagship.map(([name,kind,url,image],i)=>`<article class="demo-panel" role="tabpanel" tabindex="0" id="demo-panel-${i}" aria-labelledby="demo-tab-${i}" ${i===demoIndex?'':'hidden'}><a class="brand brand-${kind}" href="${url}"><figure><img loading="lazy" width="940" height="645" src="/demo-shots/${image}.webp" alt=""></figure><div><small>0${i+1} / ${t(kind)}</small><h3>${name}</h3><span>${t('open')} ${icon('outward')}</span></div></a></article>`).join('')}<div class="demo-controls"><button type="button" data-demo-prev aria-label="${t('previousDemo')}">←</button><output>${String(demoIndex+1).padStart(2,'0')} / ${String(flagship.length).padStart(2,'0')}</output><button type="button" data-demo-next aria-label="${t('nextDemo')}">→</button></div></div></div>`;
@@ -101,7 +119,7 @@ function mountCatalog() {
 }
 function home() {
  const selected=projects.filter(p=>p.shot&&Number.isInteger(p.featureOrder)).sort((a,b)=>a.featureOrder-b.featureOrder);
- return `<section class="intro spatial-hero"><div class="hero-backdrop" aria-hidden="true"><span>INDEPENDENT PRACTICE</span><span>01 / BALIKPAPAN</span></div><div class="intro-copy"><p>${t('creativeProgrammer')} · Full-stack development</p><h1><span>Kevin</span><span><em>Simatupang</em></span></h1><p class="hero-statement">Software engineering.<br>Digital products. Human experiences.</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/contact">${t('contact')}</a><a href="/resume">${t('resumeTitle')}</a></div></div><div class="hero-space">${selected.slice(0,3).map((p,i)=>`<figure class="hero-plane plane-${i}"><a href="/work/${encodeURIComponent(p.slug)}"><img src="${esc(p.shot)}" width="1200" height="745" alt="${esc(p.name)}"></a><figcaption>0${i+1} / ${esc(p.name)}</figcaption></figure>`).join('')}</div><small class="hero-cue">SCROLL TO EXPLORE / ↓</small></section><section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
+ return `<section class="intro spatial-hero"><div class="hero-backdrop" aria-hidden="true"><span>INDEPENDENT PRACTICE</span><span>01 / BALIKPAPAN</span></div><div class="intro-copy"><p>${t('creativeProgrammer')} · Full-stack development</p><h1><span>Kevin</span><span><em>Simatupang</em></span></h1><p class="hero-statement">Software engineering.<br>Digital products. Human experiences.</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/contact">${t('contact')}</a><a href="/resume">${t('resumeTitle')}</a></div></div><div class="hero-space">${selected.slice(0,3).map((p,i)=>`<figure class="hero-plane plane-${i}"><a href="/work/${encodeURIComponent(p.slug)}"><img src="${esc(p.shot)}" ${i===0?'fetchpriority="high"':'decoding="async"'} width="1200" height="745" alt="${esc(p.name)}"></a><figcaption>0${i+1} / ${esc(p.name)}</figcaption></figure>`).join('')}</div><small class="hero-cue">SCROLL TO EXPLORE / ↓</small></section><section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
 function skillsSummary() { return toolkitMarkup(); }
 function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc,language); }
@@ -119,30 +137,37 @@ function mountProjectFolio() {
       card.style.transform = `translateX(${d*75}%) translateZ(${-distance*110}px) rotateY(${Math.max(-36,Math.min(36,-d*32))}deg) scale(${1-Math.min(distance,2)*.12})`;
       card.style.zIndex = String(100-Math.round(distance*10));
       card.style.opacity = String(Math.max(0,1-Math.max(0,distance-1)));
-      card.inert = i !== Math.round(position);
     });
     stage.querySelector('progress').value = position;
     const next = Math.round(position);
     if (active === next || (active >= 0 && Math.abs(position-active)<.58)) return;
     active = next;
+    cards.forEach((card, i) => { card.inert = i !== active; });
     const card = cards[active];
     stage.querySelector('[data-step="-1"]').disabled = active === 0;
     stage.querySelector('[data-step="1"]').disabled = active === cards.length-1;
     picker.selectedIndex = active;
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) stage.querySelector('.cover-footer > div')?.animate?.([{clipPath:'inset(0 0 45% 0)'},{clipPath:'inset(0)'}],{duration:180});
     stage.querySelector('strong').textContent = card.dataset.title;
-    stage.querySelector('p').textContent = card.dataset.tech;
+    stage.querySelector('p').textContent = [card.dataset.status, card.dataset.tech].filter(Boolean).join(' · ');
     stage.querySelector('output').textContent = `${active+1} / ${cards.length}`;
     stage.querySelector('[data-case-link]').href = card.href;
     const live = stage.querySelector('[data-live-link]');
     live.hidden = !/^https:\/\//.test(card.dataset.live);
     if (!live.hidden) live.href = card.dataset.live;
+    const repository = stage.querySelector('[data-repo-link]');
+    repository.hidden = !/^https:\/\/github\.com\//.test(card.dataset.repo);
+    if (!repository.hidden) repository.href = card.dataset.repo;
   }
   function select(index) {
     const n = Math.max(0,Math.min(cards.length-1,index));
-    if (trigger && window.lenis) window.lenis.scrollTo(trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),{duration:.7});
-    else if (trigger) window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),behavior:'smooth'});
-    draw(n);
+    if (!trigger) {
+      draw(n);
+      return;
+    }
+    const target = trigger.start+(trigger.end-trigger.start)*n/(cards.length-1);
+    if (window.lenis) window.lenis.scrollTo(target,{duration:.7});
+    else window.scrollTo({top:target,behavior:'smooth'});
   }
   draw(0);
   const modes = window.gsap?.matchMedia();
@@ -297,8 +322,16 @@ function render() {
     case 'capabilities':
       body = '<div id="capability-map"></div>';
       break;
+    case 'services':
+      body = serviceExplorer(projects, esc);
+      break;
     case 'contact':
-      body = inquiry();
+      body = `<nav class="contact-channels" aria-label="${t('contact')}">
+        <a href="mailto:${esc(email)}">Email</a>
+        ${/^\d{8,15}$/.test(whatsapp || '') ? `<a href="https://wa.me/${whatsapp}">WhatsApp</a>` : ''}
+        ${/^https:\/\/www\.linkedin\.com\/in\/[\w%-]+\/?$/.test(linkedin || '') ? `<a href="${esc(linkedin)}">LinkedIn</a>` : ''}
+        <a href="https://github.com/zvenians">GitHub</a><a href="/resume">${t('resumeTitle')}</a>
+      </nav>` + inquiry();
       break;
     case 'resume':
       body = resumePage(projects,t,esc,publicCV);
@@ -359,8 +392,8 @@ function render() {
       ];
       $('#results').innerHTML = groups.map(([label,types])=>{
         const group=rows.filter(p=>types.includes(p.visual));
-        return group.length?`<section class="library-group"><h3>${label}</h3>${group.map(projectRow).join('')}</section>`:'';
-      }).join('') + rows.filter(p=>!groups.some(([,types])=>types.includes(p.visual))).map(projectRow).join('') || `<p>${t('empty')}</p>`;
+        return group.length?`<section class="library-group"><h3>${label}</h3><div class="demo-library-grid">${group.map(demoEntry).join('')}</div></section>`:'';
+      }).join('') + rows.filter(p=>!groups.some(([,types])=>types.includes(p.visual))).map(demoEntry).join('') || `<p>${t('empty')}</p>`;
     };
     $('#search').oninput = search;
     document.querySelectorAll('[data-library]').forEach(button=>button.onclick=()=>{
@@ -440,7 +473,7 @@ function openPanel(mode) {
     const visual = document.createElement('figure');
     visual.className = 'menu-preview';
     panel.append(visual);
-    const media = ['/project-shots/galilea-web-portal.webp', '/edisi/hidangan.webp', '/demo-shots/operations.webp', '/project-shots/naomi-rouli.webp', '/demo-shots/scopebuilder.webp'];
+    const media = ['/project-shots/galilea-web-portal.webp', '/edisi/hidangan.webp', '/demo-shots/operations.webp', '/project-shots/naomi-rouli.webp', '/demo-shots/documents.webp', '/demo-shots/scopebuilder.webp'];
     const update = i => {
       if (!media[i]) { visual.replaceChildren(); return; }
       visual.innerHTML = `<img src="${media[i]}" alt=""><figcaption>0${i + 1} / ${t(categories[i])}</figcaption>`;

@@ -55,7 +55,7 @@ describe('public portfolio visual source of truth', () => {
 
   it('keeps first-visit preferences and one current design brief', () => {
     const direction = file('design.md');
-    expect(direction).toContain('White Editorial — Cinematic Engineering Portfolio');
+    expect(direction).toContain('White Spatial Editorial');
     expect(direction).toContain('experience.css');
     expect(visual).toContain('#panel.prefs');
     expect(existsSync(resolve(process.cwd(), 'docs/quality-lock/SHOWCASE_VIDEO_LOCK.md'))).toBe(true);

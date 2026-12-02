@@ -1,6 +1,10 @@
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const marker = 'atelier.next-page';
-let curtain;
+let curtain, exitAnimation, fallback;
+function routeKey(raw) {
+  const path = new URL(raw, location.href).pathname.replace(/\/$/, '');
+  return path.replace(/^\/projects\//, '/work/').replace(/^\/studio$/, '/demos');
+}
 function panel() {
   const node = document.createElement('div');
   Object.assign(node.style,{position:'fixed',inset:'0',background:'#fff',zIndex:9999,pointerEvents:'none'});
@@ -8,6 +12,9 @@ function panel() {
   return node;
 }
 function reset() {
+  clearTimeout(fallback);
+  exitAnimation?.cancel();
+  exitAnimation = undefined;
   curtain?.remove();
   curtain = undefined;
 }
@@ -15,7 +22,7 @@ addEventListener('pageshow', event => { if (event.persisted) reset(); });
 try {
   const next = JSON.parse(sessionStorage.getItem(marker));
   sessionStorage.removeItem(marker);
-  if (motion.matches && next?.href && new URL(next.href).pathname.replace(/\/$/,'') === location.pathname.replace(/\/$/,'') && Date.now()-next.time<10000) {
+  if (motion.matches && Element.prototype.animate && next?.href && routeKey(next.href) === routeKey(location.href) && Date.now()-next.time<10000) {
     const arrival=panel();
     arrival.animate([{clipPath:'inset(0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:360,easing:'ease-out'}).finished.finally(()=>arrival.remove());
     if (next.media) setTimeout(()=>{
@@ -42,7 +49,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   if (curtain) return;
   link.closest('dialog[open]')?.close();
-  document.querySelector('main')?.animate([{opacity:1,transform:'none'},{opacity:.6,transform:'translateY(-24px) scale(.985)'}],{duration:280,fill:'forwards'});
+  exitAnimation = document.querySelector('main')?.animate([{opacity:1,transform:'none'},{opacity:.6,transform:'translateY(-24px) scale(.985)'}],{duration:280,fill:'forwards'});
   curtain=panel();
   const workspace=next.searchParams.has('launch') || next.searchParams.has('lab');
   const box=link.getBoundingClientRect();
@@ -55,8 +62,8 @@ document.addEventListener('click', event => {
     const media=image ? {...image.getBoundingClientRect().toJSON(),src:image.currentSrc} : null;
     try {sessionStorage.setItem(marker,JSON.stringify({href:next.href,time:Date.now(),media}));} catch {}
     location.assign(next.href);
-    setTimeout(reset,1500);
+    fallback = setTimeout(reset,1500);
   }
-  setTimeout(navigate,650);
-  curtain.animate([{clipPath:start},{clipPath:'inset(0)'}],{duration:320,fill:'both',easing:'ease-in'}).finished.then(navigate);
+  fallback = setTimeout(navigate,650);
+  curtain.animate([{clipPath:start},{clipPath:'inset(0)'}],{duration:320,fill:'both',easing:'ease-in'}).finished.then(navigate,reset);
 });

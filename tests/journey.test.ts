@@ -4,7 +4,7 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 import { NextRequest } from 'next/server';
 import { POST } from '../vercel-site/app/api/events/route';
 
-const source=readFileSync('apps-script/Code.gs','utf8');
+const source=readFileSync('apps-script/Code.gs','utf8').replaceAll('\r\n','\n');
 const assets=JSON.parse(source.match(/\nconst ASSETS = (.*);\n?$/s)![1]);
 const fallback=JSON.parse(readFileSync('vercel-site/generated/fallback.json','utf8'));
 function page(studioPage=false,slug=''){

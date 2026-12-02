@@ -1,6 +1,7 @@
 export const locales = ['en', 'id', 'fr', 'es'];
 export const names = ['English', 'Indonesia', 'Français', 'Español'];
 const lines = {
+  services:'Services|Layanan|Services|Servicios',
   academicSupport:'Academic support|Bantuan akademik|Soutien académique|Apoyo académico',
   academicLead:'Tutoring, spreadsheet debugging, statistics guidance and feedback for student-authored work.|Bimbingan belajar, debugging spreadsheet, panduan statistik, dan feedback untuk karya yang ditulis mahasiswa.|Tutorat, débogage de tableurs, conseils statistiques et retours sur le travail rédigé par l’étudiant.|Tutoría, depuración de hojas de cálculo, orientación estadística y comentarios sobre trabajos escritos por el estudiante.',
   academicCta:'Discuss your assignment|Konsultasikan tugas Anda|Discuter de votre devoir|Consulta tu tarea',

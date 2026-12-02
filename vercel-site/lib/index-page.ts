@@ -3,7 +3,7 @@ import { escapeHtml, type Content } from './content';
 
 const pages: Record<string,string> = {
   '': 'Creative Technologist', work:'Selected Work', demos:'Demo Studio', about:'About',
-  capabilities:'Capabilities', contact:'Start a Project', nova:'NOVA Creative', resume:'Resume', 'academic-support':'Academic Support', '404':'Page not found'
+  capabilities:'Capabilities', services:'Services', contact:'Start a Project', nova:'NOVA Creative', resume:'Resume', 'academic-support':'Academic Support', '404':'Page not found'
 };
 
 export function renderIndex(section: string, content: Content) {
@@ -15,7 +15,9 @@ export function renderIndex(section: string, content: Content) {
   const social=`<meta property="og:type" content="website"><meta property="og:site_name" content="Kevin Simatupang"><meta property="og:image" content="${escapeHtml(image)}"><meta property="og:image:alt" content="${escapeHtml(title)}">${project?'':'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(summary)}"><meta name="twitter:image" content="${escapeHtml(image)}">`;
   const data=JSON.stringify({
     section,labs:section==='demos'?demoRoutes.filter(route=>route.lab!==undefined):[],projects:content.projects,resume:content.resume ? {name:content.resume.name,uploadedAt:content.resume.uploadedAt} : null,
-    email:content.settings.email || 'simatupangkevin9@gmail.com'
+    email:content.settings.email || 'simatupangkevin9@gmail.com',
+    whatsapp:content.settings.whatsapp,
+    linkedin:content.settings.linkedin
   }).replace(/</g,'\\u003c');
   const list=content.projects.filter(p=>section==='work'||(section==='demos'?p.status==='Interactive Demo':p.status==='Real Project'));
   const featured=content.projects.find(p=>p.featureOrder===0);
