@@ -55,9 +55,9 @@
 @media(max-width:390px){.spatial-hero{min-height:870px}.spatial-hero h1{font-size:16vw}.hero-backdrop span:last-child{display:none}}
 
 .coverflow {background:white;padding:12px 0;touch-action:pan-y}
-.covers {display:grid;place-items:center;perspective:1300px;overflow:clip;position:relative}
+.covers {display:grid;place-items:center;grid-template-columns:minmax(0,1fr);perspective:1300px;overflow:clip;position:relative}
 .cover {grid-area:1/1;width:min(76%,1100px);border:1px solid var(--border);background:var(--surface)}
-.cover img {height:min(42vw,57vh)}
+.cover img {display:block;width:100%;object-fit:contain;height:min(42vw,57vh)}
 .cover-footer {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0}
 .cover-footer strong {font-size:clamp(18px,2.4vw,40px);letter-spacing:-.04em}
 .cover-footer p {margin:4px 0}
@@ -82,7 +82,7 @@
 @media(max-width:760px){
  .intro {grid-template-columns:1fr;padding-block:42px;gap:24px}
  .intro h1 {font-size:clamp(48px,12vw,82px)}
- .cover {width:85%}.cover img {height:48vw}
+ .cover {width:85%}.cover img {display:block;width:100%;object-fit:contain;height:48vw}
  .cover-footer {display:grid}.cover-controls {gap:6px}.cover-controls select {max-width:45vw}
 }
 /* Active public visual system. Legacy revisions have been retired. */

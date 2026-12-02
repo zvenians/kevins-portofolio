@@ -23,7 +23,7 @@ const viewports=[[320,568],[375,812],[390,844],[430,932],[768,1024],[1024,768],[
       for(const idx of [0,Math.floor(total/2),total-1]){
         await picker.selectOption(String(idx));
         await stage.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(200);
+        await page.waitForFunction(()=>{const card=document.querySelector('.cover:not([inert])'),stage=document.querySelector('.coverflow');if(!card||!stage)return false;const a=card.getBoundingClientRect(),b=stage.getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2)<4;},{},{timeout:2500});
         const card=stage.locator('.cover:not([inert])');
         assert.equal(await card.count(),1);
         await card.locator('img').evaluate(image=>image.decode());
