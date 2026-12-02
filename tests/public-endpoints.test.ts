@@ -3,6 +3,8 @@ import { NextRequest } from 'next/server';
 import { POST as inquiry } from '../vercel-site/app/api/inquiry/route';
 import { POST as events } from '../vercel-site/app/api/events/route';
 import { GET as file } from '../vercel-site/app/api/file/route';
+import { GET as page } from '../vercel-site/app/[[...path]]/route';
+import sitemap from '../vercel-site/app/sitemap';
 import { publicPage } from '../vercel-site/lib/public-response';
 
 const origin = 'https://portfolio.example';
@@ -96,4 +98,14 @@ it('enforces CSP on public HTML without caching revocable records',()=>{
   expect(csp).toContain("object-src 'none'");
   expect(csp).toContain("frame-ancestors 'self'");
   expect(response.headers.get('cache-control')).toContain('no-store');
+});
+
+it('uses the verified public domain for canonical URLs, Open Graph and the sitemap',async()=>{
+  vi.stubEnv('PORTFOLIO_CANONICAL_ORIGIN',undefined);
+  vi.stubGlobal('fetch',vi.fn(async()=>Response.json({projects:[],settings:{},resume:null})));
+  const response=await page(new NextRequest(origin+'/about'),{params:Promise.resolve({path:['about']})});
+  const html=await response.text();
+  expect(html).toContain('<link rel="canonical" href="https://kevins-porfolio.my.id/about">');
+  expect(html).toContain('<meta property="og:url" content="https://kevins-porfolio.my.id/about">');
+  expect((await sitemap()).find(entry=>entry.url.endsWith('/about'))?.url).toBe('https://kevins-porfolio.my.id/about');
 });
