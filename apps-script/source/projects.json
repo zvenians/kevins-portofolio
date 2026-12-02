@@ -990,12 +990,12 @@
     "slug": "asset-wbl",
     "name": "WBL Asset Management",
     "title": "WBL Asset Management",
-    "summary": "Public project entry for Asset WBL.",
+    "summary": "Public landing page for WBL Asset Management.",
     "status": "Repository",
     "category": "Repository Index",
-    "technologies": [],
-    "disciplines": [],
-    "evidence": [],
+    "technologies": ["HTML"],
+    "disciplines": ["Static web"],
+    "evidence": ["README.md", "index.html"],
     "visual": "",
     "visibility": "public",
     "publication": "curated",
@@ -1003,8 +1003,8 @@
     "challenge": "",
     "approach": "",
     "implementation": "The public repository currently contains a single HTML landing page.",
-    "outcome": "",
-    "tradeoff": ""
+    "outcome": "The public source establishes the project entry point.",
+    "tradeoff": "The repository does not provide evidence of an operational inventory, maintenance module or production data."
   },
   {
     "slug": "project-konser",
@@ -1019,7 +1019,7 @@
       "TypeScript"
     ],
     "disciplines": [],
-    "evidence": [],
+    "evidence": ["README.md", "app/", "db/", "lib/providers.ts"],
     "visual": "",
     "visibility": "public",
     "publication": "curated",
@@ -1028,7 +1028,7 @@
     "approach": "Keep reservations, payment review and ticket issuance as distinct steps.",
     "implementation": "The server checks available stock before creating a reservation. A finance review precedes ticket issuance. Demo records use a separate PostgreSQL database.",
     "outcome": "The concert page and ticket picker run with simulated data. The capture shows the local demo edition.",
-    "tradeoff": "",
+    "tradeoff": "Payment review is manual. Official ticket assets, payment settings and notification integrations require separate verification before production.",
     "shot": "/project-shots/symphony-of-faith.webp",
     "liveUrl": "https://symphonyoffaith.vercel.app",
     "featureOrder": 0
@@ -1037,7 +1037,7 @@
     "slug": "home-care",
     "name": "Home Care",
     "title": "Home Care",
-    "summary": "Home care project repository.",
+    "summary": "Browser prototype for booking home visits, reviewing price estimates and producing simulated receipts.",
     "status": "Interactive Prototype",
     "category": "Web Engineering",
     "technologies": [
@@ -1046,7 +1046,7 @@
       "JavaScript"
     ],
     "disciplines": [],
-    "evidence": [],
+    "evidence": ["README.md", "preview/", "routes/", "tests/"],
     "visual": "",
     "visibility": "public",
     "publication": "curated",
@@ -1055,7 +1055,7 @@
     "approach": "Separate the customer booking experience from the administrator workspace.",
     "implementation": "The Laravel project includes a stand-alone browser preview. Simulated orders persist in local storage and produce printable receipts.",
     "outcome": "The public preview uses fictional services, prices and staff profiles.",
-    "tradeoff": "",
+    "tradeoff": "The browser preview uses local storage and skips real authentication. It does not handle medical records or process payments.",
     "shot": "/project-shots/home-care.webp",
     "liveUrl": "https://home-care-zvenians.vercel.app",
     "featureOrder": 5
@@ -1065,24 +1065,27 @@
     "name": "UNAI Facility Reservations",
     "title": "UNAI Facility Reservations",
     "summary": "Facility reservation demo with a Laravel backend and a Vue sandbox.",
-    "status": "Repository",
-    "category": "Repository Index",
+    "status": "Interactive Prototype",
+    "category": "Web Engineering",
     "technologies": [
       "Laravel",
       "Vue",
-      "Vite"
+      "Vite",
+      "GSAP",
+      "MySQL"
     ],
     "disciplines": [],
-    "evidence": [],
+    "evidence": ["README.md", "demo/", "routes/", "composer.lock"],
     "visual": "",
     "visibility": "public",
     "publication": "curated",
     "repositoryUrl": "https://github.com/zvenians/project-skripsi",
-    "challenge": "",
-    "approach": "",
-    "implementation": "The published repository includes a facility reservation backend and an interactive Vue sandbox.",
-    "outcome": "",
-    "tradeoff": ""
+    "challenge": "Coordinate shared facility reservations across three roles and detect overlapping bookings.",
+    "approach": "Keep the Laravel application and Blade views, with a separate Vue sandbox for the public showcase.",
+    "implementation": "The Laravel backend uses database transactions for overlapping reservations. The Vue sandbox stores sample reservations in the browser.",
+    "outcome": "Visitors can create, edit, approve, reject and reset demo bookings and switch calendar views.",
+    "tradeoff": "The public sandbox has no connection to the university's operational database.",
+    "liveUrl": "https://project-skripsi-kevin.vercel.app"
   },
   {
     "slug": "zvenians",
@@ -1111,17 +1114,17 @@
     "summary": "Public portfolio, published case studies and interactive demonstration workspaces.",
     "status": "Repository",
     "category": "Repository Index",
-    "technologies": [],
+    "technologies": ["Next.js", "TypeScript", "Google Apps Script", "GSAP", "Lenis"],
     "disciplines": [],
-    "evidence": [],
+    "evidence": ["vercel-site/lib/content.ts", "vercel-site/public/atelier/choreography.js", "apps-script/source/Server.gs", "scripts/verify-studio.cjs"],
     "visual": "",
     "visibility": "public",
     "publication": "curated",
     "repositoryUrl": "https://github.com/zvenians/kevins-portofolio",
-    "challenge": "",
-    "approach": "",
-    "implementation": "",
-    "outcome": "",
-    "tradeoff": ""
+    "challenge": "Present published projects beside working demos while keeping the owner's drafts and media separate.",
+    "approach": "Use a Next.js public renderer and an owner-managed Apps Script content workspace.",
+    "implementation": "The public site validates the live publication before rendering records. Registered demos carry their own assets and run with simulated data.",
+    "outcome": "Visitors can browse case studies, launch demos and filter technologies by published project evidence.",
+    "tradeoff": "When the content feed is unavailable, only the bundled demo inventory remains available."
   }
 ]

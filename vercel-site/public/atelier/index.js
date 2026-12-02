@@ -1,4 +1,6 @@
 import {localizeSpatial} from './spatial-words.js';
+import { exhibitionProjects, heroMarkup } from './spatial-hero.js';
+import { observePerformance } from './performance.js';
 import {resumePage} from './resume.js';
 import {serviceExplorer} from './practice-services.js';
 import {toolkitMarkup,mountToolkit} from './toolkit.js';
@@ -8,7 +10,7 @@ import { locales, names, translate } from './words.js';
 
 import { mountChoreography } from './choreography.js';
 import { novaPage } from './nova.js';
-import { caseStudy } from './cases.js';
+import { caseStudy, mountCasePreview } from './cases.js';
 import { capabilities } from './capabilities.js';
 import { academicPage, mountAcademic } from './academic.js';
 const {
@@ -56,13 +58,13 @@ const flagship = [
 ];
 const real = projects.filter(p => p.status === 'Real Project');
 const demos = projects.filter(p => p.status === 'Interactive Demo');
-const publicCV = '/resume/Kevin-Oloan-Simatupang-CV.pdf';
+const publicCV = resume ? '/api/file?type=resume&download=1' : '';
 let demoIndex = 0;
 function projectRow(p, i) {
   return `<a class="project-row" href="/work/${encodeURIComponent(p.slug)}"><small>${String(i + 1).padStart(2, '0')}</small>${p.shot?`<img class="row-preview" src="${esc(p.shot)}" loading="lazy" width="320" height="200" alt="">`:""}<span><strong>${esc(p.name)}</strong><small>${(p.technologies || []).slice(0, 3).map(esc).join(' / ')}</small></span><b aria-hidden="true">${icon('outward')}</b></a>`;
 }
 function picks() {
-  const selected = projects.filter(p => p.shot && Number.isInteger(p.featureOrder)).sort((a,b) => a.featureOrder - b.featureOrder);
+  const selected = exhibitionProjects(projects);
   if (!selected.length) return '';
   return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-repo="${esc(p.repositoryUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a> <a data-repo-link>GitHub ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
 }
@@ -75,17 +77,10 @@ function labDirectory() {
   const captures = ['reconcile','validate','budget','maintenance','schedule','cleanup'];
   return `<section class="lab-directory"><h2>Data workspaces</h2><nav aria-label="Data workspaces">${labs.map(({name,lab:i})=>`<a href="/studio?lab=${i}#lab"><img src="/demo-shots/${captures[i]}.webp" width="720" height="430" loading="lazy" alt="">${esc(name)}</a>`).join('')}</nav><a href="/studio?legacy=1#open-lab">Architecture Lab ↗</a></section>`;
 }
-const demoCapture = {
-  booking:'web-booking', commerce:'web-commerce', archive:'web-archive', manga:'web-manga',
-  wedding:'classic', morphslides:'geometric', logostudio:'corporate',
-  operations:'operations', researchtools:'researchtools', fieldcompanion:'fieldcompanion',
-  dataprep:'dataprep', documents:'documents', commerceops:'commerceops',
-  qualityroom:'qualityroom', scopebuilder:'scopebuilder', attendance:'attendance'
-};
 function demoEntry(project) {
-  const shot = demoCapture[project.visual];
+  const shot = project.shot;
   return `<article class="demo-entry">
-    <a href="/work/${encodeURIComponent(project.slug)}">${shot ? `<img src="/demo-shots/${shot}.webp" width="720" height="430" loading="lazy" alt="">` : ''}<h4>${esc(project.name)}</h4></a>
+    <a href="/work/${encodeURIComponent(project.slug)}">${shot ? `<img src="${esc(shot)}" width="720" height="430" loading="lazy" alt="">` : ''}<h4>${esc(project.name)}</h4></a>
     <p>${esc(project.summary)}</p>
     <a class="more" href="/work/${encodeURIComponent(project.slug)}?launch=1">${t('open')}</a>
   </article>`;
@@ -118,8 +113,7 @@ function mountCatalog() {
   update();
 }
 function home() {
- const selected=projects.filter(p=>p.shot&&Number.isInteger(p.featureOrder)).sort((a,b)=>a.featureOrder-b.featureOrder);
- return `<section class="intro spatial-hero"><div class="hero-backdrop" aria-hidden="true"><span>INDEPENDENT PRACTICE</span><span>01 / BALIKPAPAN</span></div><div class="intro-copy"><p>${t('creativeProgrammer')} · Full-stack development</p><h1><span>Kevin</span><span><em>Simatupang</em></span></h1><p class="hero-statement">Software engineering.<br>Digital products. Human experiences.</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/contact">${t('contact')}</a><a href="/resume">${t('resumeTitle')}</a></div></div><div class="hero-space">${selected.slice(0,3).map((p,i)=>`<figure class="hero-plane plane-${i}"><a href="/work/${encodeURIComponent(p.slug)}"><img src="${esc(p.shot)}" ${i===0?'fetchpriority="high"':'decoding="async"'} width="1200" height="745" alt="${esc(p.name)}"></a><figcaption>0${i+1} / ${esc(p.name)}</figcaption></figure>`).join('')}</div><small class="hero-cue">SCROLL TO EXPLORE / ↓</small></section><section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
+ return `${heroMarkup(projects,t,esc)}<section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
 function skillsSummary() { return toolkitMarkup(); }
 function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc,language); }
@@ -129,25 +123,40 @@ function mountProjectFolio() {
   const cards = [...stage.querySelectorAll('.cover')];
   const controller = new AbortController();
   const on = (el,type,fn) => el.addEventListener(type,fn,{signal:controller.signal,passive:type.startsWith('touch')});
-  let active = -1, trigger;
+  let active = -1, pending = null, trigger, manualTween, metadataTween, previous = -1;
+  const state = {position:0};
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const picker = stage.querySelector('select');
+  const progress = stage.querySelector('progress');
+  const back = stage.querySelector('[data-step="-1"]');
+  const forward = stage.querySelector('[data-step="1"]');
+  const metadata = stage.querySelector('.cover-footer > div');
+  function updateControls() {
+    const index = pending ?? active;
+    back.disabled = index <= 0;
+    forward.disabled = index >= cards.length-1;
+  }
   function draw(position) {
+    if (Math.abs(previous-position)<.001) return;
+    previous=position;
+    state.position=position;
     cards.forEach((card,i) => {
       const d = i-position, distance = Math.abs(d);
+      if (distance>=2 && card.style.opacity==='0') return;
       card.style.transform = `translateX(${d*75}%) translateZ(${-distance*110}px) rotateY(${Math.max(-36,Math.min(36,-d*32))}deg) scale(${1-Math.min(distance,2)*.12})`;
       card.style.zIndex = String(100-Math.round(distance*10));
       card.style.opacity = String(Math.max(0,1-Math.max(0,distance-1)));
     });
-    stage.querySelector('progress').value = position;
+    progress.value = position;
     const next = Math.round(position);
     if (active === next || (active >= 0 && Math.abs(position-active)<.58)) return;
     active = next;
     cards.forEach((card, i) => { card.inert = i !== active; });
     const card = cards[active];
-    stage.querySelector('[data-step="-1"]').disabled = active === 0;
-    stage.querySelector('[data-step="1"]').disabled = active === cards.length-1;
+    updateControls();
     picker.selectedIndex = active;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) stage.querySelector('.cover-footer > div')?.animate?.([{clipPath:'inset(0 0 45% 0)'},{clipPath:'inset(0)'}],{duration:180});
+    metadataTween?.kill();
+    if (!reducedMotion.matches) metadataTween=window.gsap?.fromTo(metadata,{clipPath:'inset(0 0 35% 0)'},{clipPath:'inset(0)',duration:.22,clearProps:'clipPath'});
     stage.querySelector('strong').textContent = card.dataset.title;
     stage.querySelector('p').textContent = [card.dataset.status, card.dataset.tech].filter(Boolean).join(' · ');
     stage.querySelector('output').textContent = `${active+1} / ${cards.length}`;
@@ -161,38 +170,47 @@ function mountProjectFolio() {
   }
   function select(index) {
     const n = Math.max(0,Math.min(cards.length-1,index));
+    pending=n;
+    updateControls();
+    const settled=()=>{if(pending===n){pending=null;updateControls();}};
     if (!trigger) {
-      draw(n);
+      manualTween?.kill();
+      if (!reducedMotion.matches && window.gsap) {
+        manualTween=window.gsap.to(state,{position:n,duration:.42,ease:'power3.out',onUpdate:()=>draw(state.position),onComplete:settled});
+      } else {draw(n);settled();}
       return;
     }
     const target = trigger.start+(trigger.end-trigger.start)*n/(cards.length-1);
-    if (window.lenis) window.lenis.scrollTo(target,{duration:.7});
-    else window.scrollTo({top:target,behavior:'smooth'});
+    if (window.lenis) window.lenis.scrollTo(target,{duration:.65,onComplete:settled});
+    else {window.scrollTo({top:target,behavior:'instant'});settled();}
   }
   draw(0);
   const modes = window.gsap?.matchMedia();
   modes?.add('(min-width: 900px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)', () => {
     if (!window.ScrollTrigger || cards.length < 2) return;
     trigger = ScrollTrigger.create({trigger:stage,start:'top 4%',end:()=>'+='+Math.min(1600,innerHeight*1.6),pin:true,invalidateOnRefresh:true,onUpdate:self=>draw(self.progress*(cards.length-1))});
-    return () => {trigger = null;};
+    return () => {trigger = null;pending=null;updateControls();};
   });
+  const interrupt=()=>{if(trigger&&pending!==null){pending=null;updateControls();}};
+  on(window,'wheel',interrupt);
+  on(window,'touchstart',interrupt);
   on(stage,'keydown',event=>{
     if (event.target===picker || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    select(active+(event.key==='ArrowRight'?1:-1));
+    select((pending ?? active)+(event.key==='ArrowRight'?1:-1));
   });
   on(picker,'change',()=>select(picker.selectedIndex));
-  stage.querySelectorAll('[data-step]').forEach(b=>on(b,'click',()=>select(active+Number(b.dataset.step))));
+  stage.querySelectorAll('[data-step]').forEach(b=>on(b,'click',()=>select((pending ?? active)+Number(b.dataset.step))));
   let origin;
   on(stage,'touchstart',e=>{origin=e.touches[0];});
   on(stage,'touchcancel',()=>{origin=null;});
   on(stage,'touchend',e=>{
     if (!origin) return;
     const dx=e.changedTouches[0].clientX-origin.clientX, dy=e.changedTouches[0].clientY-origin.clientY;
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3) select(active-Math.sign(dx));
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3) select((pending ?? active)-Math.sign(dx));
     origin=null;
   });
-  return () => {controller.abort(); modes?.revert();};
+  return () => {controller.abort();manualTween?.kill();metadataTween?.kill();modes?.revert();};
 }
 function mountEditorialReveals() {
   const gsap = window.gsap;
@@ -348,7 +366,16 @@ function render() {
     default:
       body = section.startsWith('nova/') ? novaPage(language) : section.startsWith('work/') ? caseStudy(projects.find(p => p.slug === section.slice(5)), language, esc, t) : home();
   }
-  $('#content').innerHTML = categories.includes(section) ? `<section class="block sub"><small>Kevin Simatupang / ${t('edition')}</small><h1>${t(section)}</h1>${body}</section>` : body;
+  if (!section && !dispose && language === 'en' && $('#content').firstElementChild?.classList.contains('spatial-hero')) {
+    const main = $('#content');
+    const template = document.createElement('template');
+    template.innerHTML = body;
+    template.content.firstElementChild.remove();
+    [...main.children].slice(1).forEach(section=>section.remove());
+    main.append(template.content);
+  } else if (!(section.startsWith('work/') && !dispose && language==='en' && $('#content .study'))) {
+    $('#content').innerHTML = categories.includes(section) ? `<section class="block sub"><small>Kevin Simatupang / ${t('edition')}</small><h1>${t(section)}</h1>${body}</section>` : body;
+  }
   if (!section) {
     const notes = t('processNotes').split(' · ');
     $('#content').insertAdjacentHTML('beforeend', `<section class="block process">${heading('process')}<ol>${t('phases').split(' · ').map((phase, i) => `<li><small>0${i + 1}</small><h3>${phase}</h3><p>${notes[i]}</p></li>`).join('')}</ol></section><section class="block closing"><small>${t('edition')} / Balikpapan</small><h2>${t('contact')}</h2><div class="actions"><a class="solid" href="/contact">${t('contact')}</a><a href="/about">${t('about')}</a></div></section>`);
@@ -374,7 +401,11 @@ function render() {
     });
     $('#library').insertAdjacentHTML('beforebegin', `<aside class="academic-entry"><small>STUDENT / SUPPORT</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   }
-  if ($('#capability-map')) capabilities($('#capability-map'), projects, language, esc);
+  if ($('#capability-map')) {
+    const disposeCapabilities = capabilities($('#capability-map'),projects,language,esc);
+    const disposePage = dispose;
+    dispose = () => {disposeCapabilities();disposePage();};
+  }
   if (section === 'capabilities') $('#capability-map').insertAdjacentHTML('afterend', `<aside class="academic-entry"><small>EXCEL / SPSS / DATA / DOCUMENTS</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   if (section === 'contact') $('#inquiry').closest('.flow').insertAdjacentHTML('afterend', `<aside class="academic-entry"><small>STUDENT / SUPPORT</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   if ($('#search')) {
@@ -404,8 +435,10 @@ function render() {
     search();
   }
   mountInquiry();
+  mountCasePreview($('#content'));
   localizeSpatial(document.querySelector('main'),language);
   localizeSpatial(document.querySelector('#foot'),language);
+  document.dispatchEvent(new Event('atelier:rendered'));
 }
 function mountInquiry() {
   if (!$('#inquiry')) return;
@@ -440,6 +473,10 @@ function mountInquiry() {
       try {
         const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(brief)});
         const result=await response.json().catch(()=>({}));
+        if (result.code==='DELIVERY_IN_PROGRESS') {
+          status.textContent=t('inquiryPending');
+          return;
+        }
         if(!response.ok || !result.ok) throw new Error(result.code || 'DELIVERY_UNAVAILABLE');
         status.textContent=t('sentInquiry');
         try {sessionStorage.removeItem('atelier.brief');} catch {}
@@ -473,7 +510,7 @@ function openPanel(mode) {
     const visual = document.createElement('figure');
     visual.className = 'menu-preview';
     panel.append(visual);
-    const media = ['/project-shots/galilea-web-portal.webp', '/edisi/hidangan.webp', '/demo-shots/operations.webp', '/project-shots/naomi-rouli.webp', '/demo-shots/documents.webp', '/demo-shots/scopebuilder.webp'];
+    const media = [projects.find(p=>p.slug==='galilea-web-portal')?.shot, '/edisi/hidangan.webp', '/demo-shots/operations.webp', projects.find(p=>p.slug==='naomi-rouli')?.shot, '/demo-shots/documents.webp', '/demo-shots/scopebuilder.webp'];
     const update = i => {
       if (!media[i]) { visual.replaceChildren(); return; }
       visual.innerHTML = `<img src="${media[i]}" alt=""><figcaption>0${i + 1} / ${t(categories[i])}</figcaption>`;
@@ -511,3 +548,4 @@ if (section === 'nova') window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0);
 });
 render();
+observePerformance();

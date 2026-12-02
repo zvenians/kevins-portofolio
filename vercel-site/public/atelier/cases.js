@@ -18,18 +18,50 @@ const limitations = {
   'atlas-logistics-command-center': 'This is a portfolio demonstration with simulated operations data, not a production fleet-management system or live telemetry source.|Ini adalah demo portfolio dengan data operasional simulasi, bukan sistem manajemen armada produksi atau sumber telemetri langsung.|Il s’agit d’une démonstration avec des données simulées, pas d’un système de flotte en production.|Es una demostración con datos simulados, no un sistema de flota en producción ni telemetría en vivo.',
   'digital-wedding-invitation': 'Guest access and RSVP data are simulated and not persisted. Production use would require secure identity, storage and privacy controls.|Akses tamu dan data RSVP disimulasikan dan tidak disimpan. Penggunaan produksi memerlukan identitas, penyimpanan, dan kontrol privasi yang aman.|L’accès invité et le RSVP sont simulés et non enregistrés. Une version de production exige identité, stockage et confidentialité.|El acceso y el RSVP son simulados y no se guardan. Producción requiere identidad, almacenamiento y privacidad.'
 };
+const relatedPreview = {
+  'asset-wbl':['Asset Field Companion','/work/asset-field-companion?launch=1'],
+  'project-skripsi':['Ruang Temu booking simulation','/work/ruang-temu-booking-demo?launch=1'],
+  'home-care':['Ruang Rawat care simulation','/edisi/care.html']
+};
+
+export function mountCasePreview(root) {
+  const preview = root.querySelector('[data-case-preview]');
+  if (!preview) return;
+  const load = () => {
+    if (!preview.open || preview.querySelector('iframe')) return;
+    const link = preview.querySelector('a');
+    const frame = document.createElement('iframe');
+    frame.src = link.href;
+    frame.title = link.textContent;
+    frame.loading = 'lazy';
+    frame.width = '1000';
+    frame.height = '620';
+    preview.append(frame);
+  };
+  preview.addEventListener('toggle',load);
+}
+
 export function caseStudy(p, language, esc, t) {
   if (!p) return '<section class="block missing-page"><h1>Project not found</h1><p>This project is unavailable.</p><a href="/work">Back to projects</a></section>';
   const i = ['en', 'id', 'fr', 'es'].indexOf(language),
     s = line => line.split('|')[i],
-    real = !!facts[p.slug],
+    real = Object.hasOwn(facts,p.slug),
     demo = p.status === 'Interactive Demo';
   const heads = ['Challenge|Tantangan|Défi|Desafío', 'Architecture|Arsitektur|Architecture|Arquitectura', 'Outcome|Hasil|Résultat|Resultado'];
-  const photo = p.shot ? `<div class="case-shot"><img src="${esc(p.shot)}" alt="${esc(p.name)} project interface"></div>` : '';
+  const photo = p.shot ? `<div class="case-shot"><img src="${esc(p.shot)}" width="1200" height="745" alt="${esc(p.name)} project interface"></div>` : '';
   if (demo && scenarios[p.visual]) return `<article class="block study"><a href="/demos">← ${t('demos')}</a><small>${t('project')} / ${t('demos')}</small><h1>${esc(p.name)}</h1><p class="stack">${p.technologies.map(esc).join(' / ')}</p><a class="solid" href="?launch=1">${t('open')} ${icon('outward')}</a>${photo}${scenarios[p.visual].map((line, j) => `<section><small>0${j + 1}</small><h2>${s(['Explore|Jelajahi|Explorer|Explorar', 'Complete the workflow|Selesaikan alur|Finaliser le parcours|Completar el flujo'][j])}</h2><p>${s(line)}</p></section>`).join('')}</article>`;
   if (!real && !demo) {
-    const chapters = [['Problem',p.challenge],['Approach',p.approach],['Implementation',p.implementation],['Current status',p.outcome]];
-    return `<article class="block study" data-case="${esc(p.slug)}"><a href="/work">← ${t('work')}</a><h1>${esc(p.name)}</h1><p>${esc(p.summary)}</p><p class="stack">${p.technologies.map(esc).join(' / ')}</p>${photo}${chapters.filter(([,value])=>value).map(([title,value])=>`<section><h2>${title}</h2><p>${esc(value)}</p></section>`).join('')}<div class="actions">${p.repositoryUrl?`<a href="${esc(p.repositoryUrl)}">GitHub ↗</a>`:''}${/^https:\/\//.test(p.liveUrl||'')?`<a href="${esc(p.liveUrl)}">Live website ↗</a>`:''}</div></article>`;
+    const chapters = [
+      [s('Problem|Masalah|Problème|Problema'),p.challenge],
+      [s('Approach|Pendekatan|Approche|Enfoque'),p.approach],
+      [s('Architecture|Arsitektur|Architecture|Arquitectura'),p.implementation],
+      [s('Current status|Status saat ini|État actuel|Estado actual'),p.outcome],
+      [s('Trade-offs|Batasan|Compromis|Concesiones'),p.tradeoff]
+    ];
+    const evidence=p.evidence?.length?`<section class="case-chapter"><h2>${s('Implementation evidence|Bukti implementasi|Preuves de mise en œuvre|Evidencia técnica')}</h2><ul>${p.evidence.map(item=>`<li><code>${esc(item)}</code></li>`).join('')}</ul></section>`:'';
+    const entry=Object.hasOwn(relatedPreview,p.slug)?relatedPreview[p.slug]:null;
+    const preview=entry?`<details class="case-preview" data-case-preview><summary>${s('Open a related simulation|Buka simulasi terkait|Ouvrir une simulation associée|Abrir una simulación relacionada')}</summary><a href="${entry[1]}">${esc(entry[0])}</a></details>`:'';
+    return `<article class="block study" data-case="${esc(p.slug)}"><a href="/work">← ${t('work')}</a><small>${esc(p.status)}</small><h1>${esc(p.name)}</h1><p>${esc(p.summary)}</p><p class="stack">${p.technologies.map(esc).join(' / ')}</p>${photo}${chapters.filter(([,value])=>value).map(([title,value])=>`<section class="case-chapter"><h2>${title}</h2><p>${esc(value)}</p></section>`).join('')}${evidence}${preview}<div class="actions">${p.repositoryUrl?`<a href="${esc(p.repositoryUrl)}">GitHub ↗</a>`:''}${/^https:\/\//.test(p.liveUrl||'')?`<a href="${esc(p.liveUrl)}">Live website ↗</a>`:''}</div></article>`;
   }
   const caseLabel = p.status === 'Real Project' ? 'Real project / case study|Proyek nyata / studi kasus|Projet réel / étude de cas|Proyecto real / caso de estudio' : 'Portfolio project / case study|Proyek portfolio / studi kasus|Projet portfolio / étude de cas|Proyecto de portfolio / caso de estudio';
   return `<article class="block study" data-case="${esc(p.slug)}"><a href="/${real ? 'work' : 'demos'}">← ${t(real ? 'work' : 'demos')}</a><small>${s(real ? caseLabel : 'Interactive project|Proyek interaktif|Projet interactif|Proyecto interactivo')}</small><h1>${esc(p.name)}</h1>${real?`<p class="case-lede">${s(facts[p.slug][0])}</p>`:''}<p class="stack">${(p.technologies || []).map(esc).join(' / ')}</p>${demo ? `<a class="solid" href="?launch=1">${t('open')} ${icon('outward')}</a>` : ''}${real?`<nav class="case-chapters" aria-label="${s('Case chapters|Bab studi kasus|Chapitres du projet|Capítulos del caso')}">${[...heads,'Trade-offs|Batasan|Compromis|Concesiones','Evidence|Bukti|Preuves|Pruebas'].map((head,j)=>`<a href="#chapter-${j+1}">0${j+1} ${s(head)}</a>`).join('')}</nav>`:''}${photo}${real ? facts[p.slug].map((line, j) => `<section class="case-chapter" id="chapter-${j+1}"><small>0${j + 1} / ${esc(p.name)}</small><h2>${s(heads[j])}</h2><p>${s(line)}</p></section>`).join('') : `<section><h2>${s(heads[0])}</h2><p>${esc(p.summary)}</p><p>${esc(p.implementation)}</p></section>`}${real?`<section class="case-chapter" id="chapter-4"><small>04 / ${esc(p.name)}</small><h2>${s('Trade-offs|Batasan|Compromis|Concesiones')}</h2><p>${s(limitations[p.slug])}</p></section><section class="case-chapter case-evidence" id="chapter-5"><small>05 / ${esc(p.name)}</small><h2>${s('Evidence|Bukti|Preuves|Pruebas')}</h2><p>${s('Source files inspected for this project. These are implementation references, not performance claims.|Berkas sumber yang ditinjau untuk proyek ini. Ini rujukan implementasi, bukan klaim performa.|Fichiers sources examinés pour ce projet. Ce sont des références de réalisation, pas des chiffres de performance.|Archivos fuente revisados para este proyecto. Son referencias de implementación, no cifras de rendimiento.')}</p><ul>${(p.evidence||[]).map(item=>`<li><code>${esc(item)}</code></li>`).join('')}</ul></section>`:''}${p.repositoryUrl ? `<a class="more" href="${esc(p.repositoryUrl)}">GitHub ↗</a>` : ''}${real && /^https:\/\//.test(p.liveUrl || '') ? `<a class="more" href="${esc(p.liveUrl)}">${s('Visit website|Kunjungi situs|Visiter le site|Visitar sitio')} ${icon('outward')}</a>` : ''}<a class="more" href="/contact">${t('contact')} →</a></article>`;

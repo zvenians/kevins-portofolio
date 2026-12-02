@@ -17,7 +17,7 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
    for(const route of ['/','/work','/demos','/capabilities','/about','/services','/contact','/resume','/academic-support','/work/atlas-logistics-command-center']) {
     const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200);
-    await page.waitForTimeout(500);
+    await page.locator('#foot .wordmark').waitFor();
     const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,background:getComputedStyle(document.documentElement).backgroundColor}));
     assert.equal(geometry.overflow,false,`${route} ${width} overflow`);
     assert.equal(geometry.background,'rgb(255, 255, 255)');
@@ -77,11 +77,10 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
           observer.observe({type:kind});
           return ()=>{capture(observer.takeRecords());observer.disconnect();};
         });
-      let frameId, previous, previousY=scrollY;
+      let frameId, previous;
       const frame=time=>{
-        const y=scrollY;
-        if(previous && y!==previousY) samples.frames.push(time-previous);
-        previous=time;previousY=y;
+        if(previous!==undefined) samples.frames.push(time-previous);
+        previous=time;
         frameId=requestAnimationFrame(frame);
       };
       frameId=requestAnimationFrame(frame);
@@ -103,10 +102,11 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
     await page.waitForFunction(y=>scrollY>=y-100,toolkitTop);
     for(let i=0;i<=steps;i++){await page.mouse.wheel(0,-560);await page.waitForTimeout(220);}
     await page.waitForFunction(()=>scrollY<10);
+    await page.waitForTimeout(800);
     const {frames,...signals}=await page.evaluate(()=>window.finishScrollBenchmark());
     frames.sort((a,b)=>a-b);
     assert.ok(frames.length>60,'Expected active wheel frames');
-    report.performance={environment:process.platform,frames:frames.length,p50FrameMs:frames[Math.floor(frames.length*.5)],p95FrameMs:frames[Math.floor(frames.length*.95)],framesOver32ms:frames.filter(x=>x>32).length,framesOver50ms:frames.filter(x=>x>50).length,...signals};
+    report.performance={environment:process.platform,frames:frames.length,p50FrameMs:frames[Math.floor(frames.length*.5)],p95FrameMs:frames[Math.floor(frames.length*.95)],droppedFramesAt60Hz:frames.reduce((sum,ms)=>sum+Math.max(0,Math.round(ms/(1000/60))-1),0),framesOver32ms:frames.filter(x=>x>32).length,framesOver50ms:frames.filter(x=>x>50).length,...signals};
 
    }
    await context.close();

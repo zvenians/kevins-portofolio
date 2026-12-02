@@ -49,6 +49,7 @@ const output=process.env.MOBILE_HERO_OUTPUT||'artifacts/mobile-hero';
      node.dispatchEvent(new TouchEvent('touchstart',{touches:[first],targetTouches:[first],changedTouches:[first],bubbles:true}));
      node.dispatchEvent(new TouchEvent('touchend',{touches:[],changedTouches:[last],bubbles:true}));
     });
+    await page.waitForFunction(value=>document.querySelector('.coverflow output').textContent!==value,before);
     assert.notEqual(await stage.locator('output').innerText(),before,'mobile horizontal swipe failed');
     await page.goto(base+'/contact',{waitUntil:'domcontentloaded'});
     await page.locator('#inquiry input[name=type]').focus();

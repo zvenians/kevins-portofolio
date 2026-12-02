@@ -2,6 +2,8 @@ export const locales = ['en', 'id', 'fr', 'es'];
 export const names = ['English', 'Indonesia', 'Français', 'Español'];
 const lines = {
   services:'Services|Layanan|Services|Servicios',
+  inquiryPending:'This inquiry is still being processed. Try again shortly to check delivery.|Permintaan ini masih diproses. Coba lagi sebentar untuk memastikan pengiriman.|Cette demande est en cours de traitement. Réessayez dans un instant pour vérifier l’envoi.|La solicitud sigue en proceso. Vuelve a intentarlo en breve para comprobar el envío.',
+  resumeUnpublished:'No CV is currently available for download.|CV belum tersedia untuk diunduh.|Aucun CV n’est disponible au téléchargement.|No hay un CV disponible para descargar.',
   academicSupport:'Academic support|Bantuan akademik|Soutien académique|Apoyo académico',
   academicLead:'Tutoring, spreadsheet debugging, statistics guidance and feedback for student-authored work.|Bimbingan belajar, debugging spreadsheet, panduan statistik, dan feedback untuk karya yang ditulis mahasiswa.|Tutorat, débogage de tableurs, conseils statistiques et retours sur le travail rédigé par l’étudiant.|Tutoría, depuración de hojas de cálculo, orientación estadística y comentarios sobre trabajos escritos por el estudiante.',
   academicCta:'Discuss your assignment|Konsultasikan tugas Anda|Discuter de votre devoir|Consulta tu tarea',

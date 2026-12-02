@@ -2,12 +2,13 @@ import {describe,it,expect} from 'vitest';
 import {readFileSync,existsSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {JSDOM} from 'jsdom';
+import {exhibitionProjects} from '../vercel-site/public/atelier/spatial-hero.js';
 
 const source=readFileSync('vercel-site/public/atelier/index.js','utf8');
 const projects=JSON.parse(readFileSync('vercel-site/generated/fallback.json','utf8')).projects;
 function gallery() {
   const picks=source.slice(source.indexOf('function picks()'),source.indexOf('const dataLabSlugs'));
-  const html=runInNewContext(picks+'; picks()', {projects,t:String,esc:String});
+  const html=runInNewContext(picks+'; picks()', {projects,t:String,esc:String,exhibitionProjects});
   const {window}=new JSDOM(html,{url:'https://example.org'});
   const {document}=window;
   const controller=source.slice(source.indexOf('function mountProjectFolio()'),source.indexOf('function mountEditorialReveals'));

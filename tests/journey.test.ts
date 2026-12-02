@@ -7,6 +7,7 @@ import { POST } from '../vercel-site/app/api/events/route';
 const source=readFileSync('apps-script/Code.gs','utf8').replaceAll('\r\n','\n');
 const assets=JSON.parse(source.match(/\nconst ASSETS = (.*);\n?$/s)![1]);
 const fallback=JSON.parse(readFileSync('vercel-site/generated/fallback.json','utf8'));
+fallback.projects=JSON.parse(readFileSync('apps-script/source/projects.json','utf8')).filter((project:{visibility:string})=>project.visibility==='public');
 function page(studioPage=false,slug=''){
  const errors:unknown[]=[];
  const dom=new JSDOM(assets.html.replace('/*STYLES*/','').replace('/*CLIENT*/',''),{url:'https://example.com/'+(studioPage?'studio':slug?'work/'+slug:''),runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:new VirtualConsole().on('jsdomError',e=>errors.push(e))});
@@ -68,11 +69,11 @@ test('real case guide changes its caption and active view',async()=>{
  expect(w.document.querySelector('.guided-caption')?.textContent).toContain('Detail view');
  expect(w.document.querySelector('.case-facts')?.textContent).toContain('See project history');expect(errors).toEqual([]);dom.window.close();
 });
-test('interaction endpoint accepts known events, excludes extra data, rejects foreign origins',async()=>{
+test('interaction endpoint rejects extra data and foreign origins',async()=>{
  const log=vi.spyOn(console,'info').mockImplementation(()=>{});
  const req=(body:unknown,origin='https://example.com')=>new NextRequest('https://example.com/api/events',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(body)});
- expect((await POST(req({name:'project_open',project:'galilea-web-portal',email:'never-log-this'}))).status).toBe(204);
- expect(log.mock.calls[0][0]).not.toContain('never-log-this');
+ expect((await POST(req({name:'project_open',project:'galilea-web-portal',email:'never-log-this'}))).status).toBe(400);
+ expect(log).not.toHaveBeenCalled();
  expect((await POST(req({name:'unknown'}))).status).toBe(400);
  expect((await POST(req({name:'cv_open'},'https://foreign.example'))).status).toBe(403);
  log.mockRestore();

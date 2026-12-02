@@ -17,7 +17,7 @@ describe('issue 28 cinematic editorial polish',()=>{
   });
 
   it('ties the footer and progress to the active record',()=>{
-    expect(js).toContain("stage.querySelector('progress').value = position");
+    expect(js).toContain("progress.value = position");
     expect(js).toContain("stage.querySelector('strong').textContent = card.dataset.title");
   });
 

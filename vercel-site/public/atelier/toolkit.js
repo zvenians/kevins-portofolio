@@ -1,14 +1,85 @@
 import {localizeSpatial} from './spatial-words.js';
-const domains = [
- ['Languages','Build the logic.',['JavaScript','TypeScript','Python','HTML','CSS']],
- ['Frontend','Interfaces with clear state.',['React','Next.js','Vue','CSS','JavaScript']],
- ['Backend','Connect validated workflows.',['Google Apps Script','Laravel','Firebase','API']],
- ['Databases','Keep records connected.',['PostgreSQL','Firebase','Google Sheets']],
- ['Cloud','Publish and maintain.',['Vercel','GitHub Pages','Firebase Hosting']],
- ['Data & automation','Make decisions inspectable.',['Excel','Google Sheets','CSV Export','XLSX Export']],
- ['Design & motion','Explain through interaction.',['CSS 3D','CSS Transitions','Three.js','SVG']],
- ['Development','Build, review, deliver.',['Git','GitHub','Vite','Documentation']]
-];
-const logos={'JavaScript':'javascript','TypeScript':'typescript','Python':'python','HTML':'html5','CSS':'css3','React':'react','Next.js':'nextjs','Vue':'vuejs','Laravel':'laravel','Firebase':'firebase','PostgreSQL':'postgresql','Git':'git'};
-export function toolkitMarkup(){return `<div class="engineering-toolkit"><div class="toolkit-index" role="tablist" aria-label="Engineering domains">${domains.map(([n],i)=>`<button role="tab" data-domain="${i}" aria-selected="${i===0}"><small>0${i+1}</small>${n}</button>`).join('')}</div><div class="toolkit-workspace"><header><small>ENGINEERING TOOLKIT / PROJECT EVIDENCE</small><h3 data-domain-title></h3></header><div class="toolkit-grid"></div><aside class="toolkit-evidence" aria-live="polite"></aside></div></div>`}
-export function mountToolkit(root,projects,esc,language='en'){if(!root)return()=>{};let domain=0;const grid=root.querySelector('.toolkit-grid'),panel=root.querySelector('.toolkit-evidence');function detail(name){const matches=projects.filter(p=>(p.technologies||[]).some(t=>t.toLowerCase()===name.toLowerCase()));panel.innerHTML=`<small>${matches.length?'USED IN PUBLISHED PROJECTS':'TECHNOLOGY REFERENCE / NO PROJECT CLAIM'}</small><h4>${esc(name)}</h4>${matches.length?matches.slice(0,4).map(p=>`<a href="/work/${encodeURIComponent(p.slug)}">${esc(p.name)} ↗</a>`).join(''):'<p>Explore the published work for technologies with implementation evidence.</p>'}`;grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tech===name)));localizeSpatial(panel,language)}function draw(i){domain=i;const [name,description,techs]=domains[i];root.querySelectorAll('[data-domain]').forEach(b=>b.setAttribute('aria-selected',String(+b.dataset.domain===i)));root.querySelector('[data-domain-title]').textContent=description;grid.innerHTML=techs.map(n=>`<button data-tech="${esc(n)}" aria-pressed="false">${logos[n]?`<img width="36" height="36" src="/edisi/logos/${logos[n]}.svg" alt="">`:'<span class="toolkit-symbol" aria-hidden="true">⌘</span>'}<strong>${esc(n)}</strong><small>${esc(name)}</small></button>`).join('');grid.querySelectorAll('button').forEach(b=>b.onclick=()=>detail(b.dataset.tech));detail(techs[0]);localizeSpatial(root,language);if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches)window.gsap.fromTo(grid.children,{opacity:0,rotationX:12,y:15},{opacity:1,rotationX:0,y:0,stagger:.035,duration:.35,overwrite:true})}root.querySelectorAll('[data-domain]').forEach(b=>{b.onclick=()=>draw(+b.dataset.domain);b.onkeydown=e=>{if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();draw((domain+(['ArrowUp','ArrowLeft'].includes(e.key)?7:1))%8);root.querySelector(`[data-domain="${domain}"]`).focus()}});draw(0);localizeSpatial(root,language);return()=>window.gsap?.killTweensOf(grid.children)}
+import {domains,logos,normalizeTechnology,technologyMatches} from './technologies.js';
+
+export function toolkitMarkup() {
+  return `<div class="engineering-toolkit">
+    <div class="toolkit-index" role="tablist" aria-label="Engineering domains">${domains.map(([name],i)=>`
+      <button type="button" role="tab" id="toolkit-tab-${i}" data-domain="${i}" aria-controls="toolkit-panel" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${name}</button>`).join('')}</div>
+    <div class="toolkit-workspace">
+      <label class="toolkit-search">Find a technology<input type="search"></label>
+      <div id="toolkit-panel" role="tabpanel" aria-labelledby="toolkit-tab-0"><h3 data-domain-title></h3><div class="toolkit-grid"></div></div>
+      <div class="toolkit-search-results" hidden><h3>Search results</h3><div class="toolkit-grid"></div></div>
+      <aside class="toolkit-evidence" aria-live="polite"></aside>
+    </div>
+  </div>`;
+}
+
+export function mountToolkit(root,projects,esc,language='en') {
+  if (!root) return ()=>{};
+  let domain=0, selected, tween;
+  const tabs=[...root.querySelectorAll('[data-domain]')];
+  const domainPanel=root.querySelector('#toolkit-panel');
+  const results=root.querySelector('.toolkit-search-results');
+  const title=root.querySelector('[data-domain-title]');
+  const panel=root.querySelector('.toolkit-evidence');
+  const search=root.querySelector('input');
+  const controller=new AbortController();
+  const options={signal:controller.signal};
+  const evidence=new Map();
+  for(const project of projects) for(const raw of new Set((project.technologies || []).map(normalizeTechnology))) {
+    if(!evidence.has(raw)) evidence.set(raw,[]);
+    evidence.get(raw).push(project);
+  }
+  const catalog=new Map(domains.flatMap(([category,,names])=>names.map(name=>[name,category])));
+  for(const name of evidence.keys()) if(!catalog.has(name)) catalog.set(name,'Project evidence');
+  function detail(name,grid) {
+    selected=name;
+    const matches=evidence.get(name) || [];
+    panel.innerHTML=name?`<small>${matches.length?'USED IN PUBLISHED PROJECTS':'TECHNOLOGY REFERENCE / NO PROJECT CLAIM'}</small>
+      <h4>${esc(name)}</h4>${matches.length?matches.slice(0,4).map(p=>`<a href="/work/${encodeURIComponent(p.slug)}">${esc(p.name)}</a>`).join(''):
+        '<p>Explore the published work for technologies with implementation evidence.</p>'}`:'';
+    for(const button of grid.querySelectorAll('button')) button.setAttribute('aria-pressed',String(button.dataset.tech===name));
+    localizeSpatial(panel,language);
+  }
+  function draw() {
+    const term=search.value.trim();
+    const [,description,technologies]=domains[domain];
+    const names=term?[...catalog.keys()].filter(name=>technologyMatches(name,term)):technologies;
+    const grid=(term?results:domainPanel).querySelector('.toolkit-grid');
+    domainPanel.hidden=!!term;
+    results.hidden=!term;
+    title.textContent=description;
+    domainPanel.setAttribute('aria-labelledby',tabs[domain].id);
+    tabs.forEach((tab,i)=>{
+      tab.setAttribute('aria-selected',String(i===domain));
+      tab.tabIndex=i===domain?0:-1;
+    });
+    tween?.kill();
+    grid.innerHTML=names.length?names.map(name=>`<button type="button" data-tech="${esc(name)}" aria-pressed="false">
+      ${Object.hasOwn(logos,name)?`<img width="36" height="36" src="/edisi/logos/${logos[name]}.svg" alt="">`:''}
+      <strong>${esc(name)}</strong><small>${esc(catalog.get(name))}</small></button>`).join(''):'<p>No technologies match your search.</p>';
+    detail(names.includes(selected)?selected:names[0],grid);
+    localizeSpatial(root,language);
+    if(names.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      tween=window.gsap?.fromTo(grid.children,{clipPath:'inset(0 0 50% 0)',rotationX:9,y:12},
+        {clipPath:'inset(0)',rotationX:0,y:0,stagger:.022,duration:.32,clearProps:'transform,clipPath'});
+    }
+  }
+  function setDomain(index) { domain=index;search.value='';draw(); }
+  root.addEventListener('click',event=>{
+    const tab=event.target.closest('button[data-domain]');
+    const item=event.target.closest('button[data-tech]');
+    if(tab) setDomain(Number(tab.dataset.domain));
+    if(item) detail(item.dataset.tech,item.parentElement);
+  },options);
+  root.addEventListener('keydown',event=>{
+    if(!event.target.matches('button[data-domain]'))return;
+    const move={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[event.key];
+    const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:move?(domain+move+tabs.length)%tabs.length:undefined;
+    if(next===undefined)return;
+    event.preventDefault();setDomain(next);tabs[next].focus();
+  },options);
+  search.addEventListener('input',draw,options);
+  draw();
+  return ()=>{controller.abort();tween?.kill();};
+}

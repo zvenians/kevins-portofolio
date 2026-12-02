@@ -9,7 +9,8 @@ const words=read('vercel-site/public/atelier/words.js');
 const render=read('vercel-site/lib/index-page.ts');
 describe('2026 cinematic completion contract',()=>{
  it('renders the full surname on the server before animation',()=>{
-    expect(render).toContain('<span>Simatupang</span>');
+    expect(render).toContain('heroMarkup(content.projects');
+    expect(read('vercel-site/public/atelier/spatial-hero.js')).toContain('<span><em>Simatupang</em></span>');
     expect(css).toContain('transform-style:preserve-3d');
     expect(css).toContain('font-size:clamp(48px,12vw,82px)');
   });
@@ -22,7 +23,7 @@ describe('2026 cinematic completion contract',()=>{
  it('keeps touch scrolling native and cleans up listeners',()=>{
     expect(js).toContain('Math.abs(dx)>Math.abs(dy)*1.3');
     expect(css).toContain('touch-action:pan-y');
-    expect(js).toContain('controller.abort(); modes?.revert()');
+    expect(js).toContain('controller.abort();manualTween?.kill();metadataTween?.kill();modes?.revert()');
   });
  it('makes technical visualizations represent demo categories rather than fabricated business KPIs',()=>{
   expect(js).not.toContain('lab-signal');
