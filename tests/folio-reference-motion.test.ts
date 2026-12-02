@@ -2,12 +2,13 @@ import {describe,it,expect} from 'vitest';
 import {readFileSync,existsSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {JSDOM} from 'jsdom';
+import {exhibitionProjects} from '../vercel-site/public/atelier/spatial-hero.js';
 
 const source=readFileSync('vercel-site/public/atelier/index.js','utf8');
-const projects=JSON.parse(readFileSync('vercel-site/generated/fallback.json','utf8')).projects;
+const projects=JSON.parse(readFileSync('apps-script/source/projects.json','utf8'));
 function gallery() {
   const picks=source.slice(source.indexOf('function picks()'),source.indexOf('const dataLabSlugs'));
-  const html=runInNewContext(picks+'; picks()', {projects,t:String,esc:String});
+  const html=runInNewContext(picks+'; picks()', {projects,t:String,esc:String,exhibitionProjects});
   const {window}=new JSDOM(html,{url:'https://example.org'});
   const {document}=window;
   const controller=source.slice(source.indexOf('function mountProjectFolio()'),source.indexOf('function mountEditorialReveals'));
@@ -20,7 +21,11 @@ describe('Selected Work',()=>{
     const {document}=gallery();
     const cards=[...document.querySelectorAll<HTMLAnchorElement>('.cover')];
     expect(cards.length).toBeGreaterThan(1);
-    for(const card of cards) expect(existsSync('vercel-site/public'+card.querySelector('img')!.getAttribute('src'))).toBe(true);
+    for(const card of cards) {
+      expect(card.dataset.status).toBe('Real Project');
+      const filename=card.querySelector('img')!.getAttribute('src')!.split('/').pop();
+      expect(existsSync('vercel-site/controlled-shots/'+filename)).toBe(true);
+    }
     expect(document.querySelector('a[data-case-link]')!.getAttribute('href')).toBe(cards[0].href);
     expect(cards.slice(1).every(card=>card.inert)).toBe(true);
   });

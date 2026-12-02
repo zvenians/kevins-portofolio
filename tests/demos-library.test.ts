@@ -13,7 +13,9 @@ describe('demo studio discovery and route coverage',()=>{
   });
  it('ships curated records and excludes unverified source URLs',()=>{
     const projects=JSON.parse(read('vercel-site/generated/fallback.json')).projects;
-    expect(projects.find((p:{slug:string})=>p.slug==='atlas-logistics-command-center').publication).toBe('curated');
-    expect(projects.find((p:{slug:string})=>p.slug==='digital-wedding-invitation').repositoryUrl).toBe('');
+    expect(projects).toHaveLength(16);
+    expect(projects.every((p:{status:string,publication:string})=>p.status==='Interactive Demo'&&p.publication==='curated')).toBe(true);
+    const media=JSON.parse(read('vercel-site/generated/project-media.json'));
+    expect(media.find((p:{slug:string})=>p.slug==='digital-wedding-invitation').repositoryUrl).toBe('');
   });
 });

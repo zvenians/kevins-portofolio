@@ -9,40 +9,31 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
  const report={pages:[],errors:[],performance:null};
  await fs.mkdir(output,{recursive:true});
  try {
-  for(const [width,height] of [[390,844],[768,1024],[1440,900],[1920,1080]]) {
+  for(const [width,height] of [[320,568],[375,812],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900],[1920,1080]]) {
    const context=await browser.newContext({viewport:{width,height},reducedMotion:'no-preference',extraHTTPHeaders:authHeaders});
    await context.addInitScript(()=>localStorage.setItem('atelier.visited','yes'));
    const page=await context.newPage();
    page.on('pageerror',e=>report.errors.push(`${page.url()}: ${String(e)}`));
-   for(const route of ['/','/work','/demos','/capabilities','/about','/contact','/resume','/academic-support']) {
+   for(const route of ['/','/work','/demos','/capabilities','/about','/services','/contact','/resume','/academic-support','/work/atlas-logistics-command-center']) {
     const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200);
-    await page.waitForTimeout(500);
+    await page.locator('#foot .wordmark').waitFor();
     const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,background:getComputedStyle(document.documentElement).backgroundColor}));
     assert.equal(geometry.overflow,false,`${route} ${width} overflow`);
     assert.equal(geometry.background,'rgb(255, 255, 255)');
+    if(route==='/demos') assert.equal(await page.locator('.data-lab-card').count(),6);
     if(route==='/'){
       assert.equal(await page.locator('.intro-copy h1').count(),1);
-      assert.equal(await page.locator('.data-lab-card').count(),6);
-      assert.ok(await page.locator('.cover').count()>1);
-      assert.equal(await page.locator('.skill-chip').count()>20,true);
-      const theatreGeometry=await page.evaluate(()=>{
-       const tabs=document.querySelector('#studio .demo-tabs').getBoundingClientRect();
-       const stage=document.querySelector('#studio .demo-stage').getBoundingClientRect();
-       const theatre=document.querySelector('#studio .demo-theatre').getBoundingClientRect();
-       return {tabs:{x:tabs.x,y:tabs.y,width:tabs.width,height:tabs.height,bottom:tabs.bottom},stage:{x:stage.x,y:stage.y,width:stage.width,height:stage.height},theatreHeight:theatre.height};
-      });
-      if(width>=900){
-       assert.ok(Math.abs(theatreGeometry.tabs.y-theatreGeometry.stage.y)<2,`desktop theatre rows split at ${width}`);
-       assert.ok(theatreGeometry.theatreHeight<760,`desktop theatre too tall at ${width}`);
-      }else{
-       assert.ok(theatreGeometry.stage.y>=theatreGeometry.tabs.bottom-2,`mobile stage overlaps tabs at ${width}`);
-       assert.ok(theatreGeometry.theatreHeight<760,`mobile theatre too tall at ${width}`);
-      }
-      await page.locator('.skill-chip').first().click({force:true});
-      assert.equal(await page.locator('.skill-popover').isVisible(),true);
-      await page.locator('.skill-close').click();
-      assert.equal(await page.locator('.skill-popover').isVisible(),false);
+      assert.equal(await page.locator('#studio, #data-lab, .cover:not([data-status="Real Project"])').count(),0);
+      const showcaseLinks=await page.locator('.cover').evaluateAll(cards=>cards.map(card=>card.getAttribute('href')));
+      assert.ok(showcaseLinks.length>1);
+      const heroLinks=await page.locator('.hero-plane a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
+      assert.deepEqual(heroLinks,showcaseLinks.slice(0,3));
+      await page.locator('[data-domain="1"]').click();
+      assert.equal(await page.locator('[data-domain="1"]').getAttribute('aria-selected'),'true');
+      await page.locator('.toolkit-grid button').first().click();
+      assert.ok(await page.locator('.toolkit-evidence h4').textContent());
+      assert.equal(await page.locator('.skill-track').count(),0);
       if(width===390){
        await page.locator('[data-menu]').click();
        assert.equal(await page.locator('#panel nav a').first().isVisible(),true);
@@ -67,23 +58,67 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
       assert.equal(await page.locator('.academic-review').isVisible(),true);
       assert.equal(await page.locator('.academic-review a[href^="mailto:"]').count(),1);
     }
-    await page.screenshot({path:`${output}/${width}-${route.slice(1)||'home'}.png`,fullPage:true});
+    if(route==='/demos'){
+      assert.equal(await page.locator('.lab-directory nav a img').count(),6);
+      await page.locator('#search').fill('KOMA');
+      assert.equal(await page.locator('#results .demo-entry').count(),1);
+      assert.equal(await page.locator('#results .demo-entry a.more').getAttribute('href'),'/work/koma-manga-reader?launch=1');
+      await page.locator('#search').clear();
+    }
+    if(width===390 || width===1440) await page.screenshot({path:`${output}/${width}-${route.slice(1).replaceAll('/','-')||'home'}.png`,fullPage:true});
     report.pages.push({route,width,...geometry});
    }
    if(width===1440) {
     await page.goto(base,{waitUntil:'domcontentloaded'});
-    report.performance=await page.evaluate(()=>new Promise(resolve=>{
-     const intervals=[];let previous=performance.now();const start=previous;
-     function frame(now){intervals.push(now-previous);previous=now;if(now-start<6000)requestAnimationFrame(frame);else{intervals.sort((a,b)=>a-b);resolve({sampleMs:now-start,frames:intervals.length,p95FrameMs:intervals[Math.floor(intervals.length*.95)],framesOver50ms:intervals.filter(x=>x>50).length});}}
-     requestAnimationFrame(frame);
-    }));
+    await page.waitForTimeout(1000);
+    assert.ok(await page.evaluate(()=>window.lenis && document.documentElement.classList.contains('lenis')));
+    await page.evaluate(()=>{
+      const samples={frames:[],longTasks:[],longAnimationFrames:[],layoutShifts:[],activeAnimations:0};
+      const observers=Object.entries({longtask:'longTasks','long-animation-frame':'longAnimationFrames','layout-shift':'layoutShifts'})
+        .filter(([kind])=>PerformanceObserver.supportedEntryTypes.includes(kind)).map(([kind,key])=>{
+          const capture=entries=>samples[key].push(...entries.filter(e=>!e.hadRecentInput).map(e=>kind==='layout-shift'?e.value:e.duration));
+          const observer=new PerformanceObserver(list=>capture(list.getEntries()));
+          observer.observe({type:kind});
+          return ()=>{capture(observer.takeRecords());observer.disconnect();};
+        });
+      let frameId, previous;
+      const frame=time=>{
+        if(previous!==undefined) samples.frames.push(time-previous);
+        previous=time;
+        frameId=requestAnimationFrame(frame);
+      };
+      frameId=requestAnimationFrame(frame);
+      window.finishScrollBenchmark=()=>{
+        cancelAnimationFrame(frameId);
+        observers.forEach(stop=>stop());
+        samples.activeAnimations=document.getAnimations().filter(a=>a.playState==='running').length;
+        samples.heapBytes=performance.memory?.usedJSHeapSize ?? null;
+        return samples;
+      };
+    });
+    await page.mouse.move(1240,500);
+    await page.mouse.wheel(0,560);
+    await page.waitForFunction(()=>scrollY>0 && scrollY<555);
+    await page.waitForFunction(()=>scrollY>=555);
+    const toolkitTop=await page.locator('#skills').evaluate(el=>el.getBoundingClientRect().top+scrollY);
+    const steps=Math.ceil(toolkitTop/560);
+    for(let i=0;i<steps;i++){await page.mouse.wheel(0,560);await page.waitForTimeout(240);}
+    await page.waitForFunction(y=>scrollY>=y-100,toolkitTop);
+    for(let i=0;i<=steps;i++){await page.mouse.wheel(0,-560);await page.waitForTimeout(220);}
+    await page.waitForFunction(()=>scrollY<10);
+    await page.waitForTimeout(800);
+    const {frames,...signals}=await page.evaluate(()=>window.finishScrollBenchmark());
+    frames.sort((a,b)=>a-b);
+    assert.ok(frames.length>60,'Expected active wheel frames');
+    report.performance={environment:process.platform,frames:frames.length,p50FrameMs:frames[Math.floor(frames.length*.5)],p95FrameMs:frames[Math.floor(frames.length*.95)],droppedFramesAt60Hz:frames.reduce((sum,ms)=>sum+Math.max(0,Math.round(ms/(1000/60))-1),0),framesOver32ms:frames.filter(x=>x>32).length,framesOver50ms:frames.filter(x=>x>50).length,...signals};
+
    }
    await context.close();
   }
   assert.deepEqual(report.errors,[]);
   // The Linux CI runner is software-rendered. Guard severe regressions here;
   // 60 FPS and Core Web Vitals still require physical-device measurements.
-  assert.ok(report.performance?.p95FrameMs<180,`render p95 regression: ${report.performance?.p95FrameMs}ms`);
+  assert.ok(report.performance?.p95FrameMs<50,`render p95 regression: ${report.performance?.p95FrameMs}ms`);
   const response=await fetch(base,{headers:authHeaders});const html=await response.text();
   assert.ok(html.includes('<title>Kevin Simatupang — Creative Programmer</title>'));
   assert.equal((html.match(/property="og:image"/g)||[]).length,1);

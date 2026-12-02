@@ -1,6 +1,13 @@
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const marker = 'atelier.next-page';
-let curtain;
+let curtain, exitAnimation, fallback;
+function routeKey(raw) {
+  const url = new URL(raw,location.href);
+  const path = url.pathname.replace(/\/$/, '').replace(/^\/projects\//,'/work/').replace(/^\/studio$/,'/demos');
+  const template = url.searchParams.get('template');
+  if(template && (/^\/work\//.test(path)||path==='/demos')) return 'template:'+template;
+  return [path,...['launch','lab','legacy'].map(key=>url.searchParams.get(key))].join('|');
+}
 function panel() {
   const node = document.createElement('div');
   Object.assign(node.style,{position:'fixed',inset:'0',background:'#fff',zIndex:9999,pointerEvents:'none'});
@@ -8,29 +15,37 @@ function panel() {
   return node;
 }
 function reset() {
+  clearTimeout(fallback);
+  exitAnimation?.cancel();
+  exitAnimation = undefined;
   curtain?.remove();
   curtain = undefined;
 }
 addEventListener('pageshow', event => { if (event.persisted) reset(); });
+async function arrive(next) {
+  const arrival=panel();
+  const opening=arrival.animate([{clipPath:'inset(0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:380,easing:'cubic-bezier(.22,1,.36,1)'});
+  opening.finished.then(()=>arrival.remove(),()=>arrival.remove());
+  const heading=document.querySelector('main h1,.apprail strong');
+  heading?.animate([{clipPath:'inset(0 0 100% 0)',transform:'translateY(.25em)'},{clipPath:'inset(0)',transform:'none'}],{duration:450});
+  if(!next.media) return;
+  const image=document.querySelector('.case-shot img');
+  if(!image) return;
+  try {await image.decode();} catch {return;}
+  if(!image.isConnected || new URL(image.currentSrc).pathname !== new URL(next.media.src).pathname || !motion.matches) return;
+  const target=image.getBoundingClientRect(), from=next.media;
+  if(!target.width || !target.height || !from.width || !from.height) return;
+  image.animate([
+    {transformOrigin:'top left',transform:`translate(${from.x-target.x}px,${from.y-target.y}px) scale(${from.width/target.width},${from.height/target.height})`},
+    {transformOrigin:'top left',transform:'none'}
+  ],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)'});
+}
 try {
-  const next = JSON.parse(sessionStorage.getItem(marker));
+  const next=JSON.parse(sessionStorage.getItem(marker));
   sessionStorage.removeItem(marker);
-  if (motion.matches && next?.href === location.href && Date.now()-next.time<10000) {
-    const arrival=panel();
-    arrival.animate([{clipPath:'inset(0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:290,easing:'ease-out'}).finished.finally(()=>arrival.remove());
-    if (next.media) requestAnimationFrame(()=>{
-      const image=document.querySelector('.case-shot img');
-      if (!image || image.currentSrc!==next.media.src) return;
-      const target=image.getBoundingClientRect();
-      if (!target.width || !target.height) return;
-      const from=next.media;
-      image.animate([
-        {transformOrigin:'top left',transform:`translate(${from.x-target.x}px,${from.y-target.y}px) scale(${from.width/target.width},${from.height/target.height})`},
-        {transformOrigin:'top left',transform:'none'}
-      ],{duration:480,easing:'cubic-bezier(.2,.7,.2,1)'});
-    });
-    const heading=document.querySelector('main h1');
-    heading?.animate([{transform:'translateY(.25em)'},{transform:'none'}],{duration:360});
+  if(motion.matches && Element.prototype.animate && next?.href && routeKey(next.href)===routeKey(location.href) && Date.now()-next.time<10000) {
+    if(document.querySelector('#payload')) document.addEventListener('atelier:rendered',()=>{void arrive(next);},{once:true});
+    else void arrive(next);
   }
 } catch {}
 document.addEventListener('click', event => {
@@ -42,6 +57,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   if (curtain) return;
   link.closest('dialog[open]')?.close();
+  exitAnimation = document.querySelector('main')?.animate([{opacity:1,transform:'none'},{opacity:.6,transform:'translateY(-24px) scale(.985)'}],{duration:280,fill:'forwards'});
   curtain=panel();
   const workspace=next.searchParams.has('launch') || next.searchParams.has('lab');
   const box=link.getBoundingClientRect();
@@ -51,11 +67,12 @@ document.addEventListener('click', event => {
     if (!pending) return;
     pending=false;
     const image=link.querySelector('img') || link.closest('.coverflow')?.querySelector('.cover:not([inert]) img');
-    const media=image ? {...image.getBoundingClientRect().toJSON(),src:image.currentSrc} : null;
+    const bounds=image?.getBoundingClientRect();
+    const media=image?.currentSrc && bounds?.bottom>0 && bounds.top<innerHeight ? {...bounds.toJSON(),src:image.currentSrc} : null;
     try {sessionStorage.setItem(marker,JSON.stringify({href:next.href,time:Date.now(),media}));} catch {}
     location.assign(next.href);
-    setTimeout(reset,1500);
+    fallback = setTimeout(reset,1500);
   }
-  setTimeout(navigate,400);
-  curtain.animate([{clipPath:start},{clipPath:'inset(0)'}],{duration:210,fill:'both',easing:'ease-in'}).finished.then(navigate);
+  fallback = setTimeout(navigate,650);
+  curtain.animate([{clipPath:start},{clipPath:'inset(0)'}],{duration:320,fill:'both',easing:'ease-in'}).finished.then(navigate,reset);
 });

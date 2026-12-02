@@ -10,13 +10,14 @@ function request(body: unknown, origin='https://portfolio-kevins.vercel.app') {
 }
 afterEach(()=>{
  vi.unstubAllGlobals();
+ vi.unstubAllEnvs();
  if(env.key===undefined)delete process.env.RESEND_API_KEY;else process.env.RESEND_API_KEY=env.key;
  if(env.from===undefined)delete process.env.INQUIRY_FROM_EMAIL;else process.env.INQUIRY_FROM_EMAIL=env.from;
  if(env.to===undefined)delete process.env.INQUIRY_TO_EMAIL;else process.env.INQUIRY_TO_EMAIL=env.to;
 });
 describe('portfolio inquiry API',()=>{
  it('rejects bad content and cross-origin submission',async()=>{
-  expect((await POST(new Request('https://portfolio-kevins.vercel.app/api/inquiry',{method:'POST',body:'hello'}))).status).toBe(415);
+  expect((await POST(new Request('https://portfolio-kevins.vercel.app/api/inquiry',{method:'POST',headers:{origin:'https://portfolio-kevins.vercel.app'},body:'hello'}))).status).toBe(415);
   expect((await POST(request(brief,'https://unknown.example'))).status).toBe(403);
  });
  it('validates inputs before attempting delivery',async()=>{
@@ -33,11 +34,14 @@ describe('portfolio inquiry API',()=>{
   process.env.RESEND_API_KEY='test_token';
   process.env.INQUIRY_FROM_EMAIL='Portfolio <hello@studio.example>';
   process.env.INQUIRY_TO_EMAIL='owner@example.com';
-  const mock=vi.fn().mockResolvedValue(new Response('{"id":"test"}',{status:200}));
+  vi.stubEnv('UPSTASH_REDIS_REST_URL','https://redis.example');
+  vi.stubEnv('UPSTASH_REDIS_REST_TOKEN','fixture');
+  vi.stubEnv('PORTFOLIO_RATE_LIMIT_SECRET','long-fixture-protection-key-for-tests');
+  const mock=vi.fn().mockResolvedValueOnce(Response.json({result:1})).mockResolvedValueOnce(new Response('{"id":"test"}',{status:200}));
   vi.stubGlobal('fetch',mock);
   const res=await POST(request(brief));
   expect(res.status).toBe(200);
-  const [url,opts]=mock.mock.calls[0];
+  const [url,opts]=mock.mock.calls[1];
   expect(url).toBe('https://api.resend.com/emails');
   expect(opts.headers.Authorization).toBe('Bearer test_token');
   const payload=JSON.parse(opts.body);

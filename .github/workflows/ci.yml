@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Use Node.js 24
         uses: actions/setup-node@v5
         with:
@@ -33,6 +35,7 @@ jobs:
         run: |
           npm audit --audit-level=high
           npm audit --prefix apps-script --audit-level=high
+          npm audit --prefix vercel-site --audit-level=high
       - name: Build source-backed public assets
         run: |
           node apps-script/build.mjs
@@ -71,6 +74,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Use Node.js 24
         uses: actions/setup-node@v5
         with:
@@ -89,7 +94,7 @@ jobs:
           google-chrome --version
       - name: Capture and validate real project composition
         run: |
-          npm --prefix vercel-site run start > /tmp/portfolio-server.log 2>&1 &
+          (cd vercel-site && node --import ../scripts/publication-fixture.mjs node_modules/next/dist/bin/next start) > /tmp/portfolio-server.log 2>&1 &
           for attempt in $(seq 1 45); do
             if curl --fail --silent http://127.0.0.1:3000/ > /dev/null; then break; fi
             sleep 2
@@ -105,6 +110,7 @@ jobs:
           FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-white.cjs
           FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-mobile-hero.cjs
           FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-data-lab.cjs
+          FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-hardening.cjs
       - name: Retain desktop, mobile, and scroll choreography visual evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -117,5 +123,6 @@ jobs:
             artifacts/atelier/
             artifacts/mobile-hero/
             artifacts/data-lab-fidelity/
+            artifacts/hardening-motion/
           if-no-files-found: warn
           retention-days: 14

@@ -41,13 +41,27 @@ function safeCell_(v){const s=String(v==null?'':v);return /^[=+@\-]/.test(s)?"'"
 function projectRow_(p){return [p.id,p.slug,safeCell_(p.name),safeCell_(p.category),p.visibility,p.featured,p.order,p.updatedAt,JSON.stringify(p)];}
 function projects_(privateAccess){return rows_('Projects').map(function(r){try{const p=JSON.parse(r[8]);p.visibility=String(r[4]);p.featured=r[5]===true;p.order=Number(r[6])||0;return p;}catch(e){return null;}}).filter(function(p){return p&&(privateAccess||p.visibility==='public');}).sort(function(a,b){return Number(b.featured)-Number(a.featured)||a.order-b.order;});}
 function settings_(){const result={};rows_('Settings').forEach(function(r){if(['email','linkedin','whatsapp','publicUrl'].indexOf(r[0])>=0)result[r[0]]=String(r[1]);});return result;}
-function getPublicContent(){const all=projects_(true);const curated=new Set(SEED_PROJECTS.filter(p=>p.publication==='curated').map(p=>p.slug));return {projects:all.filter(p=>p.visibility==='public'),suppressed:all.filter(p=>p.visibility!=='public'&&curated.has(p.slug)).map(p=>p.slug),resume:resumeMeta_(),settings:settings_(),version:INDEX.version};}
+function getPublicContent(){
+  const all=projects_(true);
+  const keys=['slug','name','title','summary','category','status','visibility','technologies','disciplines','evidence','visual','challenge','approach','implementation','outcome','tradeoff','featured','order','repositoryUrl','liveUrl','coverUrl','mediaId','revision'];
+  const approved=new Set(SEED_PROJECTS.filter(p=>p.visibility==='public'&&p.repositoryUrl).map(p=>p.repositoryUrl));
+  const bundleSlugs=new Set(SEED_PROJECTS.filter(p=>p.publication==='curated'&&p.status==='Interactive Demo').map(p=>p.slug));
+  const projects=all.filter(p=>p.visibility==='public').map(function(p){
+    const item={};
+    keys.forEach(function(key){if(p[key]!==undefined)item[key]=p[key];});
+    if(!approved.has(item.repositoryUrl))delete item.repositoryUrl;
+    return item;
+  });
+  const resume=resumeMeta_();
+  return {projects:projects,suppressed:all.filter(p=>p.visibility!=='public'&&bundleSlugs.has(p.slug)).map(p=>p.slug),resume:resume?{name:resume.name,uploadedAt:resume.uploadedAt}:null,settings:settings_(),version:INDEX.version};
+}
 function doGet(e){
   const params=e&&e.parameter||{};
   try {
     if(params.format==='json')return ContentService.createTextOutput(JSON.stringify(getPublicContent())).setMimeType(ContentService.MimeType.JSON);
     if(params.format==='file'){
-      const file=params.type==='resume'?getResumeFile():params.type==='media'?getMediaFile(String(params.id||'')):null;
+      const id=String(params.id||'');
+      const file=params.type==='resume'?getResumeFile():params.type==='media'&&projects_(false).some(p=>p.mediaId===id)?getMediaFile(id):null;
       if(!file)throw new Error('Unsupported public file request.');
       return ContentService.createTextOutput(JSON.stringify(file)).setMimeType(ContentService.MimeType.JSON);
     }

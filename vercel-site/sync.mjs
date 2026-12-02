@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { transform } from 'esbuild';
 
 const site = path.dirname(fileURLToPath(import.meta.url));
-const script = await readFile(path.resolve(site, '../apps-script/Code.gs'), 'utf8');
+const script = (await readFile(path.resolve(site, '../apps-script/Code.gs'), 'utf8')).replaceAll('\r\n', '\n');
 const projects = JSON.parse(script.match(/\nconst SEED_PROJECTS = (.*);\nconst ASSETS = /s)?.[1] || '[]');
 const assets = JSON.parse(script.match(/\nconst ASSETS = (.*);\n?$/s)?.[1] || '{}');
 if (!assets.html || !assets.css || !assets.client) throw new Error('Build apps-script/Code.gs first.');
@@ -42,13 +42,16 @@ const template = assets.html
   .replace('<script>/*CLIENT*/</script>', `<script defer src="/assets/${filenames[1]}"></script>`);
 const generated = path.join(site, 'generated');
 await mkdir(generated, { recursive: true });
-const gallerySource = await readFile(path.resolve(site, '../apps-script/source/Gallery.js'), 'utf8');
+const gallerySource = (await readFile(path.resolve(site, '../apps-script/source/Gallery.js'), 'utf8')).replaceAll('\r\n', '\n');
 const registry = JSON.parse(gallerySource.split('const galleryTemplates=')[1].split(';\nfunction galleryHref')[0]);
 const routes = registry.map(({id, name, slug, lab}) => ({id, name, slug, lab}));
 await writeFile(path.join(generated, 'demo-routes.json'), JSON.stringify(routes, null, 2) + '\n');
+const approved = projects.filter(p=>p.visibility==='public');
+const projectMedia = approved.map(({slug,shot,featureOrder,repositoryUrl})=>({slug,shot,featureOrder,repositoryUrl}));
+await writeFile(path.join(generated, 'project-media.json'), JSON.stringify(projectMedia,null,2)+'\n');
 await writeFile(path.join(generated, 'template.ts'), 'export const template = ' + JSON.stringify(template) + ';\n');
 await writeFile(path.join(generated, 'fallback.json'), JSON.stringify({
-  projects: projects.filter(p => p.visibility === 'public'),
+  projects: approved.filter(p=>p.publication==='curated' && p.status==='Interactive Demo'),
   resume: null,
   settings: {
     email: 'simatupangkevin9@gmail.com',

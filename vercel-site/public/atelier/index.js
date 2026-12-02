@@ -1,10 +1,16 @@
+import {localizeSpatial} from './spatial-words.js';
+import { exhibitionProjects, heroMarkup, realProjects } from './spatial-hero.js';
+import { observePerformance } from './performance.js';
+import {resumePage} from './resume.js';
+import {serviceExplorer} from './practice-services.js';
+import {toolkitMarkup,mountToolkit} from './toolkit.js';
 import { icon } from './icons.js';
 import { aboutPage } from './about.js';
 import { locales, names, translate } from './words.js';
 
 import { mountChoreography } from './choreography.js';
 import { novaPage } from './nova.js';
-import { caseStudy } from './cases.js';
+import { caseStudy, mountCasePreview } from './cases.js';
 import { capabilities } from './capabilities.js';
 import { academicPage, mountAcademic } from './academic.js';
 const {
@@ -12,7 +18,9 @@ const {
   projects,
   labs,
   resume,
-  email
+  email,
+  whatsapp,
+  linkedin
 } = JSON.parse(document.querySelector('#payload').textContent);
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
@@ -38,7 +46,7 @@ function save(key, value) {
 let language = read('language', 'en');
 if (!locales.includes(language)) language = 'en';
 const t = key => translate(key, language);
-const categories = ['work', 'demos', 'capabilities', 'about', 'contact'];
+const categories = ['work', 'demos', 'capabilities', 'about', 'services', 'contact'];
 const nav = () => [...categories,'resume','academic-support'].map(id => `<a href="/${id}" ${section.split('/')[0] === id ? 'aria-current="page"' : ''}>${t(id==='academic-support'?'academicSupport':id==='resume'?'resumeTitle':id)}</a>`).join('');
 const flagship = [
   ['KOMA Manga Reader', 'creative', '/work/koma-manga-reader', 'web-manga'],
@@ -48,25 +56,36 @@ const flagship = [
   ['NOVA Creative', 'nova', '/nova', 'showcase/nova'],
   ['Undangan Digital', 'creative', '/work/wedding-invitation-demo', 'classic']
 ];
-const real = projects.filter(p => p.status === 'Real Project');
 const demos = projects.filter(p => p.status === 'Interactive Demo');
-const publicCV = '/resume/Kevin-Oloan-Simatupang-CV.pdf';
+const publicCV = resume ? '/api/file?type=resume&download=1' : '';
 let demoIndex = 0;
 function projectRow(p, i) {
-  return `<a class="project-row" href="/work/${encodeURIComponent(p.slug)}"><small>${String(i + 1).padStart(2, '0')}</small><span><strong>${esc(p.name)}</strong><small>${(p.technologies || []).slice(0, 3).map(esc).join(' / ')}</small></span><b aria-hidden="true">${icon('outward')}</b></a>`;
+  return `<a class="project-row" href="/work/${encodeURIComponent(p.slug)}"><small>${String(i + 1).padStart(2, '0')}</small>${p.shot?`<img class="row-preview" src="${esc(p.shot)}" loading="lazy" width="320" height="200" alt="">`:""}<span><strong>${esc(p.name)}</strong><small>${(p.technologies || []).slice(0, 3).map(esc).join(' / ')}</small></span><b aria-hidden="true">${icon('outward')}</b></a>`;
 }
 function picks() {
-  const selected = projects.filter(p => p.shot && Number.isInteger(p.featureOrder)).sort((a,b) => a.featureOrder - b.featureOrder);
-  if (!selected.length) return '';
-  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
+  const selected = exhibitionProjects(projects);
+  if (!selected.length) {
+    const published = realProjects(projects);
+    return published.length ? published.map(projectRow).join('') : '<p>'+t('workUnavailable')+'</p>';
+  }
+  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-repo="${esc(p.repositoryUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a> <a data-repo-link>GitHub ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
 }
 const dataLabSlugs = ['operations-decision-workbench','research-data-preparation-studio','research-practice-toolkit','asset-field-companion','document-automation-studio','sera-commerce-operations-console'];
 function dataLab() {
   const entries = dataLabSlugs.map(slug => projects.find(project => project.slug === slug)).filter(Boolean);
-  return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span><div class="lab-signal" aria-hidden="true"><svg viewBox="0 0 180 48" preserveAspectRatio="none"><path class="lab-baseline" d="M0 45 H180"/><path class="lab-trace" d="${['M2 37 L30 29 L48 34 L67 13 L92 20 L111 11 L142 17 L178 5','M2 35 L27 30 L49 13 L67 22 L84 16 L101 25 L125 10 L178 8','M2 38 L27 36 L50 24 L70 31 L98 13 L117 17 L153 7 L178 12','M2 36 L31 20 L57 27 L88 15 L116 26 L146 11 L178 8','M2 29 L30 25 L54 16 L77 28 L97 18 L129 12 L151 16 L178 5','M2 39 L36 31 L60 28 L81 15 L110 19 L135 8 L157 11 L178 5'][index]}"/></svg><span class="lab-metadata">MODULE / 0${index+1} <i>${esc((project.technologies || []).slice(0,2).join(' · '))}</i></span></div></a>`).join('')}</div><a class="more" href="/demos">${t('legacy')}</a>`;
+  return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span></a>`).join('')}</div><a class="more" href="#library">${t('legacy')}</a>`;
 }
 function labDirectory() {
-  return `<section class="lab-directory"><h2>Data workspaces</h2><nav>${labs.map(({name,lab:i})=>`<a href="/studio?lab=${i}#lab">${esc(name)} ↗</a>`).join('')}</nav><a href="/studio?legacy=1#open-lab">Architecture Lab ↗</a></section>`;
+  const captures = ['reconcile','validate','budget','maintenance','schedule','cleanup'];
+  return `<section class="lab-directory"><h2>Data workspaces</h2><nav aria-label="Data workspaces">${labs.map(({name,lab:i})=>`<a href="/studio?lab=${i}#lab"><img src="/demo-shots/${captures[i]}.webp" width="720" height="430" loading="lazy" alt="">${esc(name)}</a>`).join('')}</nav><a href="/studio?legacy=1#open-lab">Architecture Lab ↗</a></section>`;
+}
+function demoEntry(project) {
+  const shot = project.shot;
+  return `<article class="demo-entry">
+    <a href="/work/${encodeURIComponent(project.slug)}">${shot ? `<img src="${esc(shot)}" width="720" height="430" loading="lazy" alt="">` : ''}<h4>${esc(project.name)}</h4></a>
+    <p>${esc(project.summary)}</p>
+    <a class="more" href="/work/${encodeURIComponent(project.slug)}?launch=1">${t('open')}</a>
+  </article>`;
 }
 function brands() {
   return `<div class="brands product-gallery demo-theatre" data-demo-theatre><div class="demo-tabs" role="tablist" aria-label="${t('demos')}">${flagship.map(([name,kind],i)=>`<button type="button" role="tab" id="demo-tab-${i}" aria-controls="demo-panel-${i}" aria-selected="${i===demoIndex}" tabindex="${i===demoIndex?0:-1}" data-demo-tab="${i}"><span>0${i+1}</span><strong>${name}</strong><small>${t(kind)}</small></button>`).join('')}</div><div class="demo-stage">${flagship.map(([name,kind,url,image],i)=>`<article class="demo-panel" role="tabpanel" tabindex="0" id="demo-panel-${i}" aria-labelledby="demo-tab-${i}" ${i===demoIndex?'':'hidden'}><a class="brand brand-${kind}" href="${url}"><figure><img loading="lazy" width="940" height="645" src="/demo-shots/${image}.webp" alt=""></figure><div><small>0${i+1} / ${t(kind)}</small><h3>${name}</h3><span>${t('open')} ${icon('outward')}</span></div></a></article>`).join('')}<div class="demo-controls"><button type="button" data-demo-prev aria-label="${t('previousDemo')}">←</button><output>${String(demoIndex+1).padStart(2,'0')} / ${String(flagship.length).padStart(2,'0')}</output><button type="button" data-demo-next aria-label="${t('nextDemo')}">→</button></div></div></div>`;
@@ -76,7 +95,7 @@ function heading(id) {
 }
 function catalog() {
   const fields = [['category','Category'],['technologies','Technology'],['status','Status']];
-  return `<form id="catalog"><label>Search <input type="search" name="query"></label>${fields.map(([key,label])=>`<label>${label}<select name="${key}"><option value="">All</option>${[...new Set(projects.flatMap(p=>p[key]||[]))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}<label>View<select name="view"><option>Grid</option><option>List</option></select></label><button type="reset">Clear filters</button></form><output id="count"></output><div id="catalog-results"></div>`;
+  return `<form id="catalog"><label>Search <input type="search" name="query"></label>${fields.map(([key,label])=>`<label>${label}<select name="${key}"><option value="">All</option>${[...new Set(projects.flatMap(p=>p[key]||[]))].sort().map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`).join('')}<label>View<select name="view"><option>Grid</option><option>List</option></select></label><label>Sort<select name="sort"><option value="default">Curated order</option><option value="name">Project name</option></select></label><button type="reset">Clear filters</button></form><output id="count"></output><div id="catalog-results"></div>`;
 }
 function mountCatalog() {
   const form=$('#catalog');
@@ -84,6 +103,7 @@ function mountCatalog() {
   function update() {
     const f=new FormData(form);
     const rows=projects.filter(p=>[p.name,p.summary,p.slug,...(p.technologies || [])].join(' ').toLowerCase().includes(f.get('query').trim().toLowerCase()) && ['category','technologies','status'].every(k=>!f.get(k)||[p[k]].flat().includes(f.get(k))));
+    if(f.get('sort')==='name') rows.sort((a,b)=>a.name.localeCompare(b.name));
     $('#count').textContent=rows.length+' projects';
     $('#catalog-results').dataset.view=f.get('view');
     const item = f.get('view')==='List' ? projectRow : p=>`<a class="catalog-entry" href="/work/${encodeURIComponent(p.slug)}">${p.shot?`<img loading="lazy" src="${esc(p.shot)}" width="480" height="300" alt="">`:''}<small>${esc(p.category)}</small><strong>${esc(p.name)}</strong><p>${esc(p.summary)}</p></a>`;
@@ -95,101 +115,104 @@ function mountCatalog() {
   update();
 }
 function home() {
-  const featured = projects.find(p => p.featureOrder === 0);
-  return `<section class="intro"><div class="intro-copy"><p>${t('creativeProgrammer')} · Balikpapan</p><h1><span>Kevin</span><span>Simatupang</span></h1><p>${t('hero')}</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/resume">${t('resumeTitle')}</a><a href="/contact">${t('contact')}</a></div></div>${featured ? `<figure><a href="/work/${encodeURIComponent(featured.slug)}"><img fetchpriority="high" src="${esc(featured.shot)}" width="1440" height="900" alt="${esc(featured.name)}"></a><figcaption>${esc(featured.name)}</figcaption></figure>` : ''}</section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section>`;
+ return `${heroMarkup(projects,t,esc)}<section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
-function skillsSummary() {
-  const groups = [
-    ['skillLanguages', [['JavaScript','javascript'],['TypeScript','typescript'],['Python','python'],['Java','java'],['C','c'],['C++','cpp'],['C#','csharp'],['Go','go'],['Rust','rust'],['PHP','php'],['Kotlin','kotlin'],['Swift','swift'],['Ruby','ruby']]],
-    ['skillFrameworks', [['React','react'],['Next.js','nextjs'],['Vue.js','vuejs'],['Angular','angular'],['Svelte','svelte'],['Node.js','nodejs'],['Express','express'],['Django','django'],['Flask','flask'],['Laravel','laravel'],['Spring','spring']]],
-    ['skillData', [['PostgreSQL','postgresql'],['MySQL','mysql'],['MongoDB','mongodb'],['Redis','redis'],['SQLite','sqlite'],['Firebase','firebase']]],
-    ['skillDelivery', [['HTML5','html5'],['CSS3','css3'],['Git','git'],['Docker','docker'],['Linux','linux'],['GitHub Actions','githubactions'],['Figma','figma'],['Bash','bash']]]
-  ];
-  const chip = ([name,logo], category, duplicate = false) => `<li>${duplicate ? `<span class="skill-copy"><img loading="lazy" width="24" height="24" src="/edisi/logos/${logo}.svg" alt=""><span>${name}</span></span>` : `<button type="button" class="skill-chip" data-skill="${esc(name)}" data-category="${esc(t(category))}" aria-label="${esc(name)}: ${esc(t(category))}"><img loading="lazy" width="24" height="24" src="/edisi/logos/${logo}.svg" alt=""><span>${name}</span></button>`}</li>`;
-  return `<div class="skill-intro"><div><small>${t('selectedStrengths')}</small><h3><em>${t('craft')}</em><br>${t('verifiable')}</h3><p>${t('skillMotionNote')}</p></div><div class="skill-lattice" aria-hidden="true"></div></div><div class="skill-rails">${groups.map(([label,items],i)=>{const content=items.map(item=>chip(item,label)).join('');const copy=items.map(item=>chip(item,label,true)).join('');return `<div class="skill-rail" style="--rail:${i}"><strong>${t(label)}</strong><div class="skill-window"><div class="skill-track"><ul>${content}</ul><ul aria-hidden="true">${copy}</ul></div></div></div>`}).join('')}</div><div class="skill-popover" hidden role="dialog" aria-label="${t('skillDetails')}"><button type="button" class="skill-close" aria-label="${t('close')}">×</button><div class="skill-detail"></div></div><a class="more" href="/capabilities">${t('catalog')} ${icon('outward')}</a>`;
-}
-function mountSkills() {
-  const root = document.querySelector('#skills');
-  if (!root) return () => {};
-  const pop = root.querySelector('.skill-popover');
-  let selected;
-  const close = () => { pop.hidden=true; root.classList.remove('skill-reading'); selected?.focus(); };
-  root.querySelectorAll('.skill-chip').forEach(button => button.onclick = () => {
-    selected=button;
-    button.classList.remove('is-bouncing'); void button.offsetWidth; button.classList.add('is-bouncing');
-    const name=button.dataset.skill, category=button.dataset.category;
-    const matches=projects.filter(p => p.visibility !== 'draft' && (p.technologies || []).some(tech => tech.toLowerCase() === name.toLowerCase())).slice(0,3);
-    pop.querySelector('.skill-detail').innerHTML=`<small>${esc(category)}</small><h3>${esc(name)}</h3>${matches.length ? matches.map(p=>`<a href="/work/${encodeURIComponent(p.slug)}">${esc(p.name)} ${icon('outward')}</a>`).join('') : `<p>${t('noSkillProject')}</p>`}`;
-    pop.hidden=false; root.classList.add('skill-reading'); pop.querySelector('.skill-close').focus();
-  });
-  pop.querySelector('.skill-close').onclick=close;
-  const key = e => { if (e.key==='Escape' && !pop.hidden) close(); };
-  const outside = e => { if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.skill-chip')) close(); };
-  document.addEventListener('keydown',key); document.addEventListener('pointerdown',outside);
-  return () => { document.removeEventListener('keydown',key); document.removeEventListener('pointerdown',outside); };
-}
+function skillsSummary() { return toolkitMarkup(); }
+function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc,language); }
 function mountProjectFolio() {
   const stage = document.querySelector('.coverflow');
   if (!stage) return () => {};
   const cards = [...stage.querySelectorAll('.cover')];
   const controller = new AbortController();
   const on = (el,type,fn) => el.addEventListener(type,fn,{signal:controller.signal,passive:type.startsWith('touch')});
-  let active = -1, trigger;
+  let active = -1, pending = null, trigger, manualTween, metadataTween, previous = -1;
+  const state = {position:0};
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const picker = stage.querySelector('select');
+  const progress = stage.querySelector('progress');
+  const back = stage.querySelector('[data-step="-1"]');
+  const forward = stage.querySelector('[data-step="1"]');
+  const metadata = stage.querySelector('.cover-footer > div');
+  function updateControls() {
+    const index = pending ?? active;
+    back.disabled = index <= 0;
+    forward.disabled = index >= cards.length-1;
+  }
   function draw(position) {
+    if (Math.abs(previous-position)<.001) return;
+    previous=position;
+    state.position=position;
     cards.forEach((card,i) => {
       const d = i-position, distance = Math.abs(d);
+      if (distance>=2 && card.style.opacity==='0') return;
       card.style.transform = `translateX(${d*75}%) translateZ(${-distance*110}px) rotateY(${Math.max(-36,Math.min(36,-d*32))}deg) scale(${1-Math.min(distance,2)*.12})`;
       card.style.zIndex = String(100-Math.round(distance*10));
       card.style.opacity = String(Math.max(0,1-Math.max(0,distance-1)));
-      card.inert = i !== Math.round(position);
     });
-    stage.querySelector('progress').value = position;
-    if (active === Math.round(position)) return;
-    active = Math.round(position);
+    progress.value = position;
+    const next = Math.round(position);
+    if (active === next || (active >= 0 && Math.abs(position-active)<.58)) return;
+    active = next;
+    cards.forEach((card, i) => { card.inert = i !== active; });
     const card = cards[active];
-    stage.querySelector('[data-step="-1"]').disabled = active === 0;
-    stage.querySelector('[data-step="1"]').disabled = active === cards.length-1;
+    updateControls();
     picker.selectedIndex = active;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) stage.querySelector('.cover-footer > div')?.animate?.([{clipPath:'inset(0 0 45% 0)'},{clipPath:'inset(0)'}],{duration:180});
+    metadataTween?.kill();
+    if (!reducedMotion.matches) metadataTween=window.gsap?.fromTo(metadata,{clipPath:'inset(0 0 35% 0)'},{clipPath:'inset(0)',duration:.22,clearProps:'clipPath'});
     stage.querySelector('strong').textContent = card.dataset.title;
-    stage.querySelector('p').textContent = card.dataset.tech;
+    stage.querySelector('p').textContent = [card.dataset.status, card.dataset.tech].filter(Boolean).join(' · ');
     stage.querySelector('output').textContent = `${active+1} / ${cards.length}`;
     stage.querySelector('[data-case-link]').href = card.href;
     const live = stage.querySelector('[data-live-link]');
     live.hidden = !/^https:\/\//.test(card.dataset.live);
     if (!live.hidden) live.href = card.dataset.live;
+    const repository = stage.querySelector('[data-repo-link]');
+    repository.hidden = !/^https:\/\/github\.com\//.test(card.dataset.repo);
+    if (!repository.hidden) repository.href = card.dataset.repo;
   }
   function select(index) {
     const n = Math.max(0,Math.min(cards.length-1,index));
-    if (trigger && window.lenis) window.lenis.scrollTo(trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),{immediate:true});
-    else if (trigger) window.scrollTo({top:trigger.start+(trigger.end-trigger.start)*n/(cards.length-1),behavior:'instant'});
-    draw(n);
+    pending=n;
+    updateControls();
+    const settled=()=>{if(pending===n){pending=null;updateControls();}};
+    if (!trigger) {
+      manualTween?.kill();
+      if (!reducedMotion.matches && window.gsap) {
+        manualTween=window.gsap.to(state,{position:n,duration:.42,ease:'power3.out',onUpdate:()=>draw(state.position),onComplete:settled});
+      } else {draw(n);settled();}
+      return;
+    }
+    const target = trigger.start+(trigger.end-trigger.start)*n/(cards.length-1);
+    if (window.lenis) window.lenis.scrollTo(target,{duration:.65,onComplete:settled});
+    else {window.scrollTo({top:target,behavior:'instant'});settled();}
   }
   draw(0);
   const modes = window.gsap?.matchMedia();
   modes?.add('(min-width: 900px) and (min-height: 550px) and (prefers-reduced-motion: no-preference)', () => {
     if (!window.ScrollTrigger || cards.length < 2) return;
-    trigger = ScrollTrigger.create({trigger:stage,start:'top 4%',end:()=>'+='+cards.length*innerHeight*.33,pin:true,invalidateOnRefresh:true,onUpdate:self=>draw(self.progress*(cards.length-1))});
-    return () => {trigger = null;};
+    trigger = ScrollTrigger.create({trigger:stage,start:'top 4%',end:()=>'+='+Math.min(1600,innerHeight*1.6),pin:true,invalidateOnRefresh:true,onUpdate:self=>draw(self.progress*(cards.length-1))});
+    return () => {trigger = null;pending=null;updateControls();};
   });
+  const interrupt=()=>{if(trigger&&pending!==null){pending=null;updateControls();}};
+  on(window,'wheel',interrupt);
+  on(window,'touchstart',interrupt);
   on(stage,'keydown',event=>{
     if (event.target===picker || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
-    select(active+(event.key==='ArrowRight'?1:-1));
+    select((pending ?? active)+(event.key==='ArrowRight'?1:-1));
   });
   on(picker,'change',()=>select(picker.selectedIndex));
-  stage.querySelectorAll('[data-step]').forEach(b=>on(b,'click',()=>select(active+Number(b.dataset.step))));
+  stage.querySelectorAll('[data-step]').forEach(b=>on(b,'click',()=>select((pending ?? active)+Number(b.dataset.step))));
   let origin;
   on(stage,'touchstart',e=>{origin=e.touches[0];});
   on(stage,'touchcancel',()=>{origin=null;});
   on(stage,'touchend',e=>{
     if (!origin) return;
     const dx=e.changedTouches[0].clientX-origin.clientX, dy=e.changedTouches[0].clientY-origin.clientY;
-    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3) select(active-Math.sign(dx));
+    if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.3) select((pending ?? active)-Math.sign(dx));
     origin=null;
   });
-  return () => {controller.abort(); modes?.revert();};
+  return () => {controller.abort();manualTween?.kill();metadataTween?.kill();modes?.revert();};
 }
 function mountEditorialReveals() {
   const gsap = window.gsap;
@@ -247,7 +270,7 @@ function mountDemoTheatre() {
     }
     theatre.querySelector('output').textContent = `${String(demoIndex + 1).padStart(2,'0')} / ${String(tabs.length).padStart(2,'0')}`;
   };
-  const schedule = () => { stop(); if (visible && !document.hidden && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setTimeout(() => { show(demoIndex + 1); schedule(); }, 2400); };
+  const schedule = () => stop();
   tabs.forEach((tab, i) => {
     tab.onclick = () => { show(i); schedule(); };
     tab.onkeydown = event => {
@@ -304,14 +327,14 @@ function render() {
   
   $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
 
-  $('#foot').innerHTML = `<a class="wordmark" href="/">ks<span>.</span></a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button>`;
+  $('#foot').innerHTML = `<a class="wordmark" href="/">Kevin<br><em>Simatupang.</em></a><nav>${nav()}</nav><div class="footer-links"><a href="mailto:${esc(email)}">Email ↗</a><a href="https://github.com/zvenians">GitHub ↗</a><a href="/resume">Resume ↗</a><a href="#content">Back to top ↑</a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button></div>`;
   let body;
   switch (section) {
     case 'work':
       body = catalog();
       break;
     case 'demos':
-      body = brands() + labDirectory() + `<div id="library">${heading('legacy')}<input id="search" type="search" aria-label="${t('search')}" placeholder="${t('search')}"><div id="results"></div></div>`;
+      body = '<section id="studio">' + brands() + '</section><section class="block data-lab" id="data-lab">' + heading('dataLab') + dataLab() + '</section>' + labDirectory() + `<div id="library">${heading('legacy')}<input id="search" type="search" aria-label="${t('search')}" placeholder="${t('search')}"><div id="results"></div></div>`;
       break;
     case 'about':
       body = aboutPage(language, projects, t, esc);
@@ -319,11 +342,19 @@ function render() {
     case 'capabilities':
       body = '<div id="capability-map"></div>';
       break;
+    case 'services':
+      body = serviceExplorer(projects, esc);
+      break;
     case 'contact':
-      body = inquiry();
+      body = `<nav class="contact-channels" aria-label="${t('contact')}">
+        <a href="mailto:${esc(email)}">Email</a>
+        ${/^\d{8,15}$/.test(whatsapp || '') ? `<a href="https://wa.me/${whatsapp}">WhatsApp</a>` : ''}
+        ${/^https:\/\/www\.linkedin\.com\/in\/[\w%-]+\/?$/.test(linkedin || '') ? `<a href="${esc(linkedin)}">LinkedIn</a>` : ''}
+        <a href="https://github.com/zvenians">GitHub</a><a href="/resume">${t('resumeTitle')}</a>
+      </nav>` + inquiry();
       break;
     case 'resume':
-      body = `<section class="block resume-page"><small>KS / ${t('resumeTitle')}</small><h1>${t('resumeTitle')}</h1><p>${t('resumeAvailable')}</p><div class="resume-current"><small>2026 / ${t('currentWork')}</small><h2>PT Wulandari Bangun Laksana Tbk</h2><p>${t('currentPeriod')}</p></div><div class="resume-file"><small>PDF / Kevin Oloan Simatupang</small><a class="solid" href="${publicCV}" target="_blank" rel="noopener">${t('resumeOpen')} ${icon('outward')}</a></div><div class="resume-proof"><h2>${t('work')}</h2>${real.slice(0,4).map(projectRow).join('')}</div><div class="actions"><a class="more" href="/contact">${t('contact')} →</a></div></section>`;
+      body = resumePage(projects,t,esc,publicCV);
       break;
     case 'academic-support':
       body = academicPage(language);
@@ -337,7 +368,16 @@ function render() {
     default:
       body = section.startsWith('nova/') ? novaPage(language) : section.startsWith('work/') ? caseStudy(projects.find(p => p.slug === section.slice(5)), language, esc, t) : home();
   }
-  $('#content').innerHTML = categories.includes(section) ? `<section class="block sub"><small>Kevin Simatupang / ${t('edition')}</small><h1>${t(section)}</h1>${body}</section>` : body;
+  if (!section && !dispose && language === 'en' && $('#content').firstElementChild?.classList.contains('spatial-hero')) {
+    const main = $('#content');
+    const template = document.createElement('template');
+    template.innerHTML = body;
+    template.content.firstElementChild.remove();
+    [...main.children].slice(1).forEach(section=>section.remove());
+    main.append(template.content);
+  } else if (!(section.startsWith('work/') && !dispose && language==='en' && $('#content .study'))) {
+    $('#content').innerHTML = categories.includes(section) ? `<section class="block sub"><small>Kevin Simatupang / ${t('edition')}</small><h1>${t(section)}</h1>${body}</section>` : body;
+  }
   if (!section) {
     const notes = t('processNotes').split(' · ');
     $('#content').insertAdjacentHTML('beforeend', `<section class="block process">${heading('process')}<ol>${t('phases').split(' · ').map((phase, i) => `<li><small>0${i + 1}</small><h3>${phase}</h3><p>${notes[i]}</p></li>`).join('')}</ol></section><section class="block closing"><small>${t('edition')} / Balikpapan</small><h2>${t('contact')}</h2><div class="actions"><a class="solid" href="/contact">${t('contact')}</a><a href="/about">${t('about')}</a></div></section>`);
@@ -363,7 +403,11 @@ function render() {
     });
     $('#library').insertAdjacentHTML('beforebegin', `<aside class="academic-entry"><small>STUDENT / SUPPORT</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   }
-  if ($('#capability-map')) capabilities($('#capability-map'), projects, language, esc);
+  if ($('#capability-map')) {
+    const disposeCapabilities = capabilities($('#capability-map'),projects,language,esc);
+    const disposePage = dispose;
+    dispose = () => {disposeCapabilities();disposePage();};
+  }
   if (section === 'capabilities') $('#capability-map').insertAdjacentHTML('afterend', `<aside class="academic-entry"><small>EXCEL / SPSS / DATA / DOCUMENTS</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   if (section === 'contact') $('#inquiry').closest('.flow').insertAdjacentHTML('afterend', `<aside class="academic-entry"><small>STUDENT / SUPPORT</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   if ($('#search')) {
@@ -381,8 +425,8 @@ function render() {
       ];
       $('#results').innerHTML = groups.map(([label,types])=>{
         const group=rows.filter(p=>types.includes(p.visual));
-        return group.length?`<section class="library-group"><h3>${label}</h3>${group.map(projectRow).join('')}</section>`:'';
-      }).join('') + rows.filter(p=>!groups.some(([,types])=>types.includes(p.visual))).map(projectRow).join('') || `<p>${t('empty')}</p>`;
+        return group.length?`<section class="library-group"><h3>${label}</h3><div class="demo-library-grid">${group.map(demoEntry).join('')}</div></section>`:'';
+      }).join('') + rows.filter(p=>!groups.some(([,types])=>types.includes(p.visual))).map(demoEntry).join('') || `<p>${t('empty')}</p>`;
     };
     $('#search').oninput = search;
     document.querySelectorAll('[data-library]').forEach(button=>button.onclick=()=>{
@@ -393,6 +437,10 @@ function render() {
     search();
   }
   mountInquiry();
+  mountCasePreview($('#content'));
+  localizeSpatial(document.querySelector('main'),language);
+  localizeSpatial(document.querySelector('#foot'),language);
+  document.dispatchEvent(new Event('atelier:rendered'));
 }
 function mountInquiry() {
   if (!$('#inquiry')) return;
@@ -427,6 +475,10 @@ function mountInquiry() {
       try {
         const response=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(brief)});
         const result=await response.json().catch(()=>({}));
+        if (result.code==='DELIVERY_IN_PROGRESS') {
+          status.textContent=t('inquiryPending');
+          return;
+        }
         if(!response.ok || !result.ok) throw new Error(result.code || 'DELIVERY_UNAVAILABLE');
         status.textContent=t('sentInquiry');
         try {sessionStorage.removeItem('atelier.brief');} catch {}
@@ -460,7 +512,7 @@ function openPanel(mode) {
     const visual = document.createElement('figure');
     visual.className = 'menu-preview';
     panel.append(visual);
-    const media = ['/project-shots/galilea-web-portal.webp', '/edisi/hidangan.webp', '/demo-shots/operations.webp', '/project-shots/naomi-rouli.webp', '/demo-shots/scopebuilder.webp'];
+    const media = [projects.find(p=>p.slug==='galilea-web-portal')?.shot, '/edisi/hidangan.webp', '/demo-shots/operations.webp', projects.find(p=>p.slug==='naomi-rouli')?.shot, '/demo-shots/documents.webp', '/demo-shots/scopebuilder.webp'];
     const update = i => {
       if (!media[i]) { visual.replaceChildren(); return; }
       visual.innerHTML = `<img src="${media[i]}" alt=""><figcaption>0${i + 1} / ${t(categories[i])}</figcaption>`;
@@ -498,3 +550,4 @@ if (section === 'nova') window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0);
 });
 render();
+observePerformance();

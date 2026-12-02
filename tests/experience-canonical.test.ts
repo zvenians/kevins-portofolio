@@ -42,7 +42,8 @@ describe('public portfolio visual source of truth', () => {
     const folio=interaction.slice(interaction.indexOf('function mountProjectFolio()'),interaction.indexOf('function mountEditorialReveals()'));
     expect(folio).not.toContain('setTimeout');
     expect(interaction).toContain('show(demoIndex + 1)');
-    expect(responsive).toContain('52s + var(--rail) * 7s');
+    expect(interaction).toContain('const schedule = () => stop()');
+    expect(interaction).not.toContain('function mountSkills() {\n  const root');
   });
 
   it('provides a single smooth scroll clock with reduced-motion support',()=>{
@@ -54,7 +55,7 @@ describe('public portfolio visual source of truth', () => {
 
   it('keeps first-visit preferences and one current design brief', () => {
     const direction = file('design.md');
-    expect(direction).toContain('White Editorial — Cinematic Engineering Portfolio');
+    expect(direction).toContain('White Spatial Editorial');
     expect(direction).toContain('experience.css');
     expect(visual).toContain('#panel.prefs');
     expect(existsSync(resolve(process.cwd(), 'docs/quality-lock/SHOWCASE_VIDEO_LOCK.md'))).toBe(true);

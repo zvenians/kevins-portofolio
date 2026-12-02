@@ -6,6 +6,27 @@ This directory is the Vercel project root. It serves the portfolio's public pres
 
 [Portfolio home](https://portfolio-kevins.vercel.app) · [Main documentation](../README.md) · [Apps Script workspace](../apps-script/README.md)
 
+## Publication and deployment settings
+
+The public site reads the owner-managed Apps Script publication on demand. During
+feed errors, it serves the permanent demo registry and withholds owner-managed
+case studies, project screenshots and CV files. Upload and publish a CV from
+Apps Script to make the Vercel download available. The retired static URL
+redirects to the checked download endpoint.
+
+Set `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` and
+`PORTFOLIO_RATE_LIMIT_SECRET` (a random secret of at least 32 characters) on
+each Vercel environment that accepts inquiries or telemetry. Inquiry delivery
+also needs `RESEND_API_KEY`, `INQUIRY_FROM_EMAIL` and `INQUIRY_TO_EMAIL`.
+The form offers a visitor-initiated email draft if sending is unavailable.
+Canonical URLs use `https://kevins-porfolio.my.id` by default.
+Set `PORTFOLIO_CANONICAL_ORIGIN` when the public HTTPS domain changes.
+Keep credentials out of source control.
+
+The browser suite starts Next.js with `scripts/publication-fixture.mjs` so
+case-study coverage does not depend on Google availability. Production starts
+without that import.
+
 ---
 
 ## Runtime responsibilities

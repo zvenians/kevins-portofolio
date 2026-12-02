@@ -6,7 +6,7 @@ const js=readFileSync('vercel-site/public/atelier/index.js','utf8');
 
 describe('issue 28 cinematic editorial polish',()=>{
   it('adapts cover sizing to the viewport',()=>{
-    expect(css).toContain('width:min(62%,83vh)');
+    expect(css).toContain('width:min(76%,1100px)');
     expect(css).toContain('.cover {width:85%}');
   });
 
@@ -17,7 +17,7 @@ describe('issue 28 cinematic editorial polish',()=>{
   });
 
   it('ties the footer and progress to the active record',()=>{
-    expect(js).toContain("stage.querySelector('progress').value = position");
+    expect(js).toContain("progress.value = position");
     expect(js).toContain("stage.querySelector('strong').textContent = card.dataset.title");
   });
 

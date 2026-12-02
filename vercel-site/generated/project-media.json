@@ -1,0 +1,141 @@
+[
+  {
+    "slug": "galilea-web-portal",
+    "shot": "/project-shots/galilea-web-portal.webp",
+    "repositoryUrl": "https://github.com/zvenians/gmahk-galilea"
+  },
+  {
+    "slug": "galilea-digital-archive",
+    "shot": "/project-shots/galilea-digital-archive.webp",
+    "featureOrder": 2,
+    "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive"
+  },
+  {
+    "slug": "majelis-galilea",
+    "shot": "/project-shots/majelis-galilea.webp",
+    "featureOrder": 3,
+    "repositoryUrl": "https://github.com/zvenians/majelis-galilea"
+  },
+  {
+    "slug": "naomi-rouli",
+    "shot": "/project-shots/naomi-rouli.webp",
+    "repositoryUrl": "https://github.com/zvenians/naomirouli"
+  },
+  {
+    "slug": "zvenians-exploration",
+    "repositoryUrl": "https://github.com/zvenians/zvenians.github.io"
+  },
+  {
+    "slug": "galilea-origins",
+    "repositoryUrl": "https://github.com/zvenians/galilea"
+  },
+  {
+    "slug": "ruang-temu-booking-demo",
+    "shot": "/demo-shots/web-booking.webp"
+  },
+  {
+    "slug": "sera-goods-commerce-demo",
+    "shot": "/demo-shots/web-commerce.webp"
+  },
+  {
+    "slug": "operations-decision-workbench",
+    "shot": "/demo-shots/operations.webp"
+  },
+  {
+    "slug": "research-practice-toolkit",
+    "shot": "/demo-shots/researchtools.webp"
+  },
+  {
+    "slug": "asset-field-companion",
+    "shot": "/demo-shots/fieldcompanion.webp"
+  },
+  {
+    "slug": "research-data-preparation-studio",
+    "shot": "/demo-shots/dataprep.webp"
+  },
+  {
+    "slug": "document-automation-studio",
+    "shot": "/demo-shots/documents.webp"
+  },
+  {
+    "slug": "sera-commerce-operations-console",
+    "shot": "/demo-shots/commerceops.webp"
+  },
+  {
+    "slug": "quality-evidence-room",
+    "shot": "/demo-shots/qualityroom.webp"
+  },
+  {
+    "slug": "project-brief-scope-builder",
+    "shot": "/demo-shots/scopebuilder.webp"
+  },
+  {
+    "slug": "morph-presentation-studio",
+    "shot": "/demo-shots/corporate.webp"
+  },
+  {
+    "slug": "identity-mark-studio",
+    "shot": "/demo-shots/geometric.webp"
+  },
+  {
+    "slug": "wedding-invitation-demo",
+    "shot": "/demo-shots/classic.webp"
+  },
+  {
+    "slug": "koma-manga-reader",
+    "shot": "/demo-shots/web-manga.webp"
+  },
+  {
+    "slug": "presence-attendance-demo",
+    "shot": "/demo-shots/attendance.webp"
+  },
+  {
+    "slug": "archive-browser-demo",
+    "shot": "/demo-shots/web-archive.webp"
+  },
+  {
+    "slug": "atlas-logistics-command-center",
+    "shot": "/project-shots/atlas-logistics-command-center.webp",
+    "featureOrder": 1,
+    "repositoryUrl": "https://github.com/zvenians/atlas-project"
+  },
+  {
+    "slug": "digital-wedding-invitation",
+    "shot": "/project-shots/wedding-demo-live.png",
+    "repositoryUrl": ""
+  },
+  {
+    "slug": "bunayya-school",
+    "shot": "/project-shots/bunayya-viewport.webp",
+    "featureOrder": 4,
+    "repositoryUrl": "https://github.com/zvenians/Bunayya"
+  },
+  {
+    "slug": "asset-wbl",
+    "repositoryUrl": "https://github.com/zvenians/asset-wbl"
+  },
+  {
+    "slug": "project-konser",
+    "shot": "/project-shots/symphony-of-faith.webp",
+    "featureOrder": 0,
+    "repositoryUrl": "https://github.com/zvenians/project-konser"
+  },
+  {
+    "slug": "home-care",
+    "shot": "/project-shots/home-care.webp",
+    "featureOrder": 5,
+    "repositoryUrl": "https://github.com/zvenians/home-care"
+  },
+  {
+    "slug": "project-skripsi",
+    "repositoryUrl": "https://github.com/zvenians/project-skripsi"
+  },
+  {
+    "slug": "zvenians",
+    "repositoryUrl": "https://github.com/zvenians/zvenians"
+  },
+  {
+    "slug": "kevins-portofolio",
+    "repositoryUrl": "https://github.com/zvenians/kevins-portofolio"
+  }
+]
