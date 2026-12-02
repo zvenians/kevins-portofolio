@@ -21,10 +21,14 @@ const output=process.env.WHITE_OUTPUT||'artifacts/white-release';
     const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth+1,background:getComputedStyle(document.documentElement).backgroundColor}));
     assert.equal(geometry.overflow,false,`${route} ${width} overflow`);
     assert.equal(geometry.background,'rgb(255, 255, 255)');
+    if(route==='/demos') assert.equal(await page.locator('.data-lab-card').count(),6);
     if(route==='/'){
       assert.equal(await page.locator('.intro-copy h1').count(),1);
-      assert.equal(await page.locator('.data-lab-card').count(),6);
-      assert.ok(await page.locator('.cover').count()>1);
+      assert.equal(await page.locator('#studio, #data-lab, .cover:not([data-status="Real Project"])').count(),0);
+      const showcaseLinks=await page.locator('.cover').evaluateAll(cards=>cards.map(card=>card.getAttribute('href')));
+      assert.ok(showcaseLinks.length>1);
+      const heroLinks=await page.locator('.hero-plane a').evaluateAll(links=>links.map(link=>link.getAttribute('href')));
+      assert.deepEqual(heroLinks,showcaseLinks.slice(0,3));
       await page.locator('[data-domain="1"]').click();
       assert.equal(await page.locator('[data-domain="1"]').getAttribute('aria-selected'),'true');
       await page.locator('.toolkit-grid button').first().click();

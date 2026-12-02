@@ -99,7 +99,7 @@ export function parsePublication(input: unknown): Content {
 
 async function refreshContent(): Promise<Content> {
   try {
-    const response = await fetch(GAS_URL + '?format=json', { cache:'no-store', signal: AbortSignal.timeout(3000) });
+    const response = await fetch(GAS_URL + '?format=json', { cache:'no-store', signal: AbortSignal.timeout(8000) });
     if (!response.ok) throw new Error('Content service unavailable');
     const content = parsePublication(await response.json());
     return { ...withBundledProjects(content), contentSource: 'live' };

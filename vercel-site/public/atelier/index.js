@@ -1,5 +1,5 @@
 import {localizeSpatial} from './spatial-words.js';
-import { exhibitionProjects, heroMarkup } from './spatial-hero.js';
+import { exhibitionProjects, heroMarkup, realProjects } from './spatial-hero.js';
 import { observePerformance } from './performance.js';
 import {resumePage} from './resume.js';
 import {serviceExplorer} from './practice-services.js';
@@ -56,7 +56,7 @@ const flagship = [
   ['NOVA Creative', 'nova', '/nova', 'showcase/nova'],
   ['Undangan Digital', 'creative', '/work/wedding-invitation-demo', 'classic']
 ];
-const real = projects.filter(p => p.status === 'Real Project');
+const projects = projects.filter(p => p.status !== 'Interactive Demo');
 const demos = projects.filter(p => p.status === 'Interactive Demo');
 const publicCV = resume ? '/api/file?type=resume&download=1' : '';
 let demoIndex = 0;
@@ -65,13 +65,16 @@ function projectRow(p, i) {
 }
 function picks() {
   const selected = exhibitionProjects(projects);
-  if (!selected.length) return '';
+  if (!selected.length) {
+    const published = realProjects(projects);
+    return published.length ? published.map(projectRow).join('') : '<p>'+t('workUnavailable')+'</p>';
+  }
   return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-repo="${esc(p.repositoryUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p></p><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a> <a data-repo-link>GitHub ↗</a></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
 }
 const dataLabSlugs = ['operations-decision-workbench','research-data-preparation-studio','research-practice-toolkit','asset-field-companion','document-automation-studio','sera-commerce-operations-console'];
 function dataLab() {
   const entries = dataLabSlugs.map(slug => projects.find(project => project.slug === slug)).filter(Boolean);
-  return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span></a>`).join('')}</div><a class="more" href="/demos">${t('legacy')}</a>`;
+  return `<div class="data-lab-intro"><h3>${t('dataLabTitle')}</h3><p>${t('dataLabNote')}</p></div><div class="data-lab-grid">${entries.map((project,index)=>`<a href="/work/${encodeURIComponent(project.slug)}?launch=1" class="data-lab-card"><small>${String(index+1).padStart(2,'0')} / ${esc(project.category)}</small><figure><img src="/demo-shots/${esc(project.visual)}.webp" width="720" height="430" loading="lazy" alt="${esc(project.name)} interface"></figure><strong>${esc(project.name)}</strong><span>${esc(project.summary)}</span></a>`).join('')}</div><a class="more" href="#library">${t('legacy')}</a>`;
 }
 function labDirectory() {
   const captures = ['reconcile','validate','budget','maintenance','schedule','cleanup'];
@@ -113,7 +116,7 @@ function mountCatalog() {
   update();
 }
 function home() {
- return `${heroMarkup(projects,t,esc)}<section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
+ return `${heroMarkup(projects,t,esc)}<section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
 function skillsSummary() { return toolkitMarkup(); }
 function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc,language); }
@@ -332,7 +335,7 @@ function render() {
       body = catalog();
       break;
     case 'demos':
-      body = brands() + labDirectory() + `<div id="library">${heading('legacy')}<input id="search" type="search" aria-label="${t('search')}" placeholder="${t('search')}"><div id="results"></div></div>`;
+      body = '<section id="studio">' + brands() + '</section><section class="block data-lab" id="data-lab">' + heading('dataLab') + dataLab() + '</section>' + labDirectory() + `<div id="library">${heading('legacy')}<input id="search" type="search" aria-label="${t('search')}" placeholder="${t('search')}"><div id="results"></div></div>`;
       break;
     case 'about':
       body = aboutPage(language, projects, t, esc);

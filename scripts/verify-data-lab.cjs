@@ -14,7 +14,7 @@ const near=(a,b,tolerance=2)=>Math.abs(a-b)<=tolerance;
    const page=await browser.newPage({viewport:{width,height:width<500?850:900},deviceScaleFactor:1});
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.addInitScript(()=>{localStorage.setItem('atelier.visited','yes')});
-   await page.goto(base,{waitUntil:'domcontentloaded'});
+   await page.goto(base+'/demos',{waitUntil:'domcontentloaded'});
    await page.locator('#data-lab .data-lab-card').first().waitFor({timeout:15000});
    await page.evaluate(()=>document.fonts.ready);
    await page.locator('#data-lab').scrollIntoViewIfNeeded();

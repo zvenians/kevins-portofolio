@@ -1,6 +1,6 @@
 import demoRoutes from '../generated/demo-routes.json';
 import { escapeHtml, type Content } from './content';
-import { heroMarkup } from '../public/atelier/spatial-hero.js';
+import { heroMarkup, realProjects } from '../public/atelier/spatial-hero.js';
 import { translate } from '../public/atelier/words.js';
 import { caseStudy } from '../public/atelier/cases.js';
 import { canonicalOrigin } from './site-origin';
@@ -16,18 +16,21 @@ export function renderIndex(section: string, content: Content) {
   const summary=project?.summary || 'Explore digital products, community systems and interactive software by Kevin Simatupang.';
   const canonical=canonicalOrigin()+'/'+section.split('/').map(encodeURIComponent).join('/');
   const image=new URL(project?.shot || '/og',canonical).href;
+  const showcase=section==='' || section==='work';
+  const pageProjects=showcase?content.projects.filter(p=>p.status!=='Interactive Demo'):
+    section==='demos'?content.projects.filter(p=>p.status==='Interactive Demo'):content.projects;
   const social=`<meta property="og:type" content="website"><meta property="og:site_name" content="Kevin Simatupang"><meta property="og:image" content="${escapeHtml(image)}"><meta property="og:image:alt" content="${escapeHtml(title)}">${project?'':'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(summary)}"><meta name="twitter:image" content="${escapeHtml(image)}">`;
   const data=JSON.stringify({
     section,labs:section==='demos'?demoRoutes.filter(route=>route.lab!==undefined):[],
-    projects:project?[project]:section==='demos'?content.projects.filter(p=>p.status==='Interactive Demo'):
-      ['contact','academic-support','404','nova'].includes(section)||section.startsWith('nova/')?[]:content.projects,
+    projects:project?[project]:
+      ['contact','academic-support','404','nova'].includes(section)||section.startsWith('nova/')?[]:pageProjects,
     resume:section==='resume'?content.resume:null,
     email:content.settings.email || 'simatupangkevin9@gmail.com',
     whatsapp:content.settings.whatsapp,
     linkedin:content.settings.linkedin
   }).replace(/</g,'\\u003c');
-  const list=content.projects.filter(p=>section==='work'||(section==='demos'?p.status==='Interactive Demo':p.status==='Real Project'));
-  const homePreview=heroMarkup(content.projects,(key:string)=>translate(key,'en'),escapeHtml)+`<section class="block" id="work"><div class="heading"><h2>Selected work</h2></div>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('')}</section>`;
+  const list=section==='work'||section==='demos'?pageProjects:realProjects(pageProjects);
+  const homePreview=heroMarkup(content.projects,(key:string)=>translate(key,'en'),escapeHtml)+`<section class="block" id="work"><div class="heading"><h2>Selected work</h2></div>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('') || `<p>${translate('workUnavailable','en')}</p>`}</section>`;
   const initial=project?caseStudy(project,'en',escapeHtml,(key:string)=>translate(key,'en')):
     section===''?homePreview:
     `<h1>${escapeHtml(pages[section] || (section.startsWith('nova/')?'NOVA Creative':'Portfolio'))}</h1><p>${escapeHtml(summary)}</p>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('')}`;
