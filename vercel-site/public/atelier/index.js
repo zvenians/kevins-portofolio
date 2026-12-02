@@ -1,3 +1,5 @@
+import {localizeSpatial} from './spatial-words.js';
+import {resumePage} from './resume.js';
 import {serviceExplorer} from './practice-services.js';
 import {toolkitMarkup,mountToolkit} from './toolkit.js';
 import { icon } from './icons.js';
@@ -102,7 +104,7 @@ function home() {
  return `<section class="intro spatial-hero"><div class="hero-backdrop" aria-hidden="true"><span>INDEPENDENT PRACTICE</span><span>01 / BALIKPAPAN</span></div><div class="intro-copy"><p>${t('creativeProgrammer')} · Full-stack development</p><h1><span>Kevin</span><span><em>Simatupang</em></span></h1><p class="hero-statement">Software engineering.<br>Digital products. Human experiences.</p><div class="intro-links"><a href="#work">${t('explore')} ↓</a><a href="/demos">${t('demos')}</a><a href="/contact">${t('contact')}</a><a href="/resume">${t('resumeTitle')}</a></div></div><div class="hero-space">${selected.slice(0,3).map((p,i)=>`<figure class="hero-plane plane-${i}"><a href="/work/${encodeURIComponent(p.slug)}"><img src="${esc(p.shot)}" width="1200" height="745" alt="${esc(p.name)}"></a><figcaption>0${i+1} / ${esc(p.name)}</figcaption></figure>`).join('')}</div><small class="hero-cue">SCROLL TO EXPLORE / ↓</small></section><section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block" id="studio">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')}</a></section><section class="block data-lab" id="data-lab">${heading('dataLab')}${dataLab()}</section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
 function skillsSummary() { return toolkitMarkup(); }
-function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc); }
+function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc,language); }
 function mountProjectFolio() {
   const stage = document.querySelector('.coverflow');
   if (!stage) return () => {};
@@ -299,7 +301,7 @@ function render() {
       body = inquiry();
       break;
     case 'resume':
-      body = `<section class="block resume-page"><small>KS / ${t('resumeTitle')}</small><h1>${t('resumeTitle')}</h1><p>${t('resumeAvailable')}</p><div class="resume-current"><small>2026 / ${t('currentWork')}</small><h2>PT Wulandari Bangun Laksana Tbk</h2><p>${t('currentPeriod')}</p></div><div class="resume-file"><small>PDF / Kevin Oloan Simatupang</small><a class="solid" href="${publicCV}" target="_blank" rel="noopener">${t('resumeOpen')} ${icon('outward')}</a></div><div class="resume-proof"><h2>${t('work')}</h2>${real.slice(0,4).map(projectRow).join('')}</div><div class="actions"><a class="more" href="/contact">${t('contact')} →</a></div></section>`;
+      body = resumePage(projects,t,esc,publicCV);
       break;
     case 'academic-support':
       body = academicPage(language);
@@ -369,6 +371,8 @@ function render() {
     search();
   }
   mountInquiry();
+  localizeSpatial(document.querySelector('main'),language);
+  localizeSpatial(document.querySelector('#foot'),language);
 }
 function mountInquiry() {
   if (!$('#inquiry')) return;
