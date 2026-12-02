@@ -56,7 +56,6 @@ const flagship = [
   ['NOVA Creative', 'nova', '/nova', 'showcase/nova'],
   ['Undangan Digital', 'creative', '/work/wedding-invitation-demo', 'classic']
 ];
-const projects = projects.filter(p => p.status !== 'Interactive Demo');
 const demos = projects.filter(p => p.status === 'Interactive Demo');
 const publicCV = resume ? '/api/file?type=resume&download=1' : '';
 let demoIndex = 0;
