@@ -1,0 +1,364 @@
+[
+  {
+    "slug": "project-konser",
+    "name": "Symphony of Faith",
+    "title": "Symphony of Faith",
+    "summary": "Hybrid charity concert platform covering venue tickets, livestreaming and donations.",
+    "status": "Real Project",
+    "category": "Web Engineering",
+    "technologies": [
+      "Next.js",
+      "PostgreSQL",
+      "TypeScript"
+    ],
+    "disciplines": [],
+    "evidence": [
+      "README.md",
+      "app/",
+      "db/",
+      "lib/providers.ts"
+    ],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/project-konser",
+    "challenge": "Handle venue attendance and livestream access for a hybrid charity concert.",
+    "approach": "Keep reservations, payment review and ticket issuance as distinct steps.",
+    "implementation": "The server checks available stock before creating a reservation. A finance review precedes ticket issuance. Demo records use a separate PostgreSQL database.",
+    "outcome": "The concert page and ticket picker run with simulated data. The capture shows the local demo edition.",
+    "tradeoff": "Payment review is manual. Official ticket assets, payment settings and notification integrations require separate verification before production.",
+    "liveUrl": "https://symphonyoffaith.vercel.app",
+    "order": 0,
+    "featured": true,
+    "shot": "/project-shots/symphony-of-faith.webp",
+    "featureOrder": 0
+  },
+  {
+    "slug": "naomi-rouli",
+    "title": "The pace of a story.",
+    "name": "Naomi Rouli",
+    "summary": "An editorial study in typography, quiet movement, and the space between chapters.",
+    "category": "Creative Experiments",
+    "disciplines": [
+      "UI/UX",
+      "Visual Communication"
+    ],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Firebase Hosting"
+    ],
+    "status": "Real Project",
+    "visual": "editorial",
+    "liveUrl": "https://naomirouli.web.app",
+    "challenge": "A personal story needs pacing and emotional clarity without turning every screen into another effect.",
+    "approach": "Structure the experience into nine scenes. Let typography, composition, and chapter changes carry the narrative.",
+    "implementation": "Vanilla JavaScript uses IntersectionObserver for chapter navigation and pointer capture for a horizontal photo rail. CSS custom properties maintain the editorial system.",
+    "outcome": "The public repository supports the interaction techniques described here. This exhibit uses an original typographic illustration; private photographs and personal letters are not reused.",
+    "tradeoff": "The interface is intentionally bespoke. Reusing its technical patterns is more appropriate than republishing its personal content.",
+    "evidence": [
+      "script.js",
+      "style.css",
+      "index.html",
+      "firebase.json"
+    ],
+    "featured": true,
+    "order": 1,
+    "visibility": "public",
+    "repositoryUrl": "https://github.com/zvenians/naomirouli",
+    "publication": "curated",
+    "shot": "/project-shots/naomi-rouli.webp",
+    "featureOrder": 1
+  },
+  {
+    "slug": "digital-wedding-invitation",
+    "title": "An invitation that unfolds.",
+    "name": "Wedding Demo",
+    "summary": "A cinematic wedding website demo with editorial pacing, subtle Javanese references and simulated guest interactions.",
+    "category": "Websites",
+    "disciplines": [
+      "Website Design",
+      "Interactive Development",
+      "Responsive UX"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Motion"
+    ],
+    "status": "Real Project",
+    "visual": "wedding",
+    "featured": true,
+    "order": 2,
+    "visibility": "public",
+    "liveUrl": "https://wedding-demo-kevins.vercel.app/",
+    "repositoryUrl": "https://github.com/zvenians/wedding-demo",
+    "challenge": "A digital invitation must feel personal and ceremonial while keeping essential event information easy to read on a phone.",
+    "approach": "Use editorial pacing, warm type, restrained motion, and cultural references to turn a practical invitation into a guided story.",
+    "implementation": "Next.js, React, TypeScript, Tailwind CSS, and Motion power the responsive scenes. Email entry, verification, RSVP, and wishes are clearly presented as simulated portfolio flows.",
+    "outcome": "The public demonstration moves from an opening moment through the couple's story, event information, gallery, and RSVP-style interactions.",
+    "tradeoff": "Guest access and RSVP data are not persisted. Production use would require secure identity, a database, delivery monitoring, and privacy controls.",
+    "evidence": [
+      "Responsive cinematic invitation",
+      "Editorial and Javanese-inspired visual system",
+      "Simulated email and RSVP flow",
+      "Public repository and deployment"
+    ],
+    "publication": "curated",
+    "shot": "/project-shots/wedding-demo-live.png",
+    "featureOrder": 2
+  },
+  {
+    "slug": "bunayya-school",
+    "name": "Bunayya",
+    "title": "A clear introduction to school life.",
+    "summary": "A bilingual school website with separate school-unit pages, admissions information and downloadable brochures.",
+    "category": "Websites",
+    "disciplines": [
+      "Website Design",
+      "Responsive Development"
+    ],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vercel"
+    ],
+    "status": "Real Project",
+    "visual": "portal",
+    "featured": true,
+    "order": 3,
+    "visibility": "public",
+    "repositoryUrl": "https://github.com/zvenians/Bunayya",
+    "liveUrl": "https://bunayya-eight.vercel.app",
+    "challenge": "Help families navigate school-unit information and admissions materials on mobile and desktop.",
+    "approach": "Separate school-unit pages and organize bilingual information around admissions and school activities.",
+    "implementation": "Static HTML, CSS and JavaScript with structured content files, brochure downloads and browser tests.",
+    "outcome": "The public repository provides the school website, admissions calculator and downloadable brochure resources.",
+    "tradeoff": "The website is a static information service; it does not provide a student database or authenticated school administration.",
+    "evidence": [
+      "index.html",
+      "bunayya-i.html",
+      "bunayya-ii.html",
+      "tests/site.spec.mjs"
+    ],
+    "publication": "curated",
+    "shot": "/project-shots/bunayya-viewport.webp",
+    "featureOrder": 3
+  },
+  {
+    "slug": "home-care",
+    "name": "Home Care",
+    "title": "Home Care",
+    "summary": "Browser prototype for booking home visits, reviewing price estimates and producing simulated receipts.",
+    "status": "Real Project",
+    "category": "Web Engineering",
+    "technologies": [
+      "Laravel",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "disciplines": [],
+    "evidence": [
+      "README.md",
+      "preview/",
+      "routes/",
+      "tests/"
+    ],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/home-care",
+    "challenge": "Show how a customer selects a home visit and reviews a service order.",
+    "approach": "Separate the customer booking experience from the administrator workspace.",
+    "implementation": "The Laravel project includes a stand-alone browser preview. Simulated orders persist in local storage and produce printable receipts.",
+    "outcome": "The public preview uses fictional services, prices and staff profiles.",
+    "tradeoff": "The browser preview uses local storage and skips real authentication. It does not handle medical records or process payments.",
+    "liveUrl": "https://home-care-zvenians.vercel.app",
+    "order": 4,
+    "featured": true,
+    "shot": "/project-shots/home-care.webp",
+    "featureOrder": 4
+  },
+  {
+    "slug": "majelis-galilea",
+    "title": "Less fragmentation.",
+    "name": "Majelis Jemaat Galilea",
+    "summary": "Meetings, decisions, budgets, and documents connected through a shared administrative system.",
+    "category": "Business Systems",
+    "disciplines": [
+      "Cloud & APIs",
+      "Data & Automation"
+    ],
+    "technologies": [
+      "JavaScript",
+      "Google Apps Script",
+      "Google Sheets",
+      "Vercel",
+      "Google Drive"
+    ],
+    "status": "Real Project",
+    "visual": "governance",
+    "liveUrl": "https://majelis-galilea.vercel.app",
+    "challenge": "Administrative work crosses many boundaries: a meeting produces a decision, a decision produces an assignment, and an assignment may affect a budget or document.",
+    "approach": "Connect the workflow around shared records and explicit permissions, with a clearer interface for each responsibility.",
+    "implementation": "A browser administration shell calls a Vercel proxy and Apps Script business logic. Sheets hold related records; the backend contains role checks and document-generation workflows.",
+    "outcome": "The source includes meeting and governance workflows, finance, membership, assets, and official correspondence. No confidential administrative records are reproduced.",
+    "tradeoff": "Sheets is familiar to operators, but relational integrity, concurrent edits, and authorization require deliberate application logic.",
+    "evidence": [
+      "admin/js/core.js",
+      "admin/js/features.js",
+      "api/gas.js",
+      "apps-script/Code.gs",
+      "scripts/test-access-boundaries.js"
+    ],
+    "featured": true,
+    "order": 5,
+    "visibility": "public",
+    "repositoryUrl": "https://github.com/zvenians/majelis-galilea",
+    "publication": "curated",
+    "shot": "/project-shots/majelis-galilea.webp",
+    "featureOrder": 5
+  },
+  {
+    "slug": "wbl-demo",
+    "name": "WBL Demo",
+    "title": "WBL Demo",
+    "summary": "An independent corporate and investor platform demonstration for WBL.",
+    "category": "Websites",
+    "status": "Real Project",
+    "visibility": "public",
+    "technologies": [
+      "Web development"
+    ],
+    "disciplines": [
+      "Web Engineering"
+    ],
+    "evidence": [
+      "Public GitHub repository"
+    ],
+    "visual": "",
+    "challenge": "Present a corporate and investor experience in a clear website.",
+    "approach": "Organize the experience around corporate information and investor content.",
+    "implementation": "A standalone demonstration in the public repository.",
+    "outcome": "The repository provides the WBL corporate platform demonstration.",
+    "tradeoff": "This is a demonstration; it does not represent an official investor channel.",
+    "repositoryUrl": "https://github.com/zvenians/wbl-demo",
+    "liveUrl": "",
+    "order": 6,
+    "featured": true,
+    "publication": "curated",
+    "shot": "/project-shots/wbl-demo.webp",
+    "featureOrder": 6
+  },
+  {
+    "slug": "galilea-digital-archive",
+    "title": "Files, with a place.",
+    "name": "GMAHK Galilea Digital Archive",
+    "summary": "A cloud-connected archive that makes recurring records easier to find and manage.",
+    "category": "Digital Products",
+    "disciplines": [
+      "Web Engineering",
+      "Cloud & APIs"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Firebase",
+      "Google Drive API"
+    ],
+    "status": "Real Project",
+    "visual": "archive",
+    "liveUrl": "https://drive-galilea.vercel.app",
+    "challenge": "Recurring documents and media need predictable organization without giving every visitor administrative access to cloud storage.",
+    "approach": "Organize records by category and time, then put authentication and folder boundaries between the interface and Google Drive.",
+    "implementation": "Next.js route handlers coordinate Drive API operations. Firebase verifies identity and stores records. Resumable upload helpers, a queue, cache utilities, and download routes separate the main responsibilities.",
+    "outcome": "Source inspection confirms archive browsing, upload handling, media endpoints, and administrative routes. The exhibit below is a local simulation using fictional records.",
+    "tradeoff": "OAuth credentials and Drive quotas remain external dependencies. A successful interface render alone does not prove every production upload path works.",
+    "evidence": [
+      "src/lib/drive.ts",
+      "src/lib/auth-server.ts",
+      "src/lib/resumable-upload.ts",
+      "src/app/api/upload/route.ts"
+    ],
+    "featured": true,
+    "order": 7,
+    "visibility": "public",
+    "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive",
+    "publication": "curated",
+    "shot": "/project-shots/galilea-digital-archive.webp",
+    "featureOrder": 7
+  },
+  {
+    "slug": "asset-wbl",
+    "name": "asset-wbl",
+    "title": "WBL Asset Management",
+    "summary": "Public landing page for WBL Asset Management.",
+    "status": "Real Project",
+    "category": "Repository Index",
+    "technologies": [
+      "HTML"
+    ],
+    "disciplines": [
+      "Static web"
+    ],
+    "evidence": [
+      "README.md",
+      "index.html"
+    ],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/asset-wbl",
+    "liveUrl": "https://asset-wbl.vercel.app/",
+    "challenge": "",
+    "approach": "",
+    "implementation": "The public repository currently contains a single HTML landing page.",
+    "outcome": "The public source establishes the project entry point.",
+    "tradeoff": "The repository does not provide evidence of an operational inventory, maintenance module or production data.",
+    "order": 8,
+    "featured": true,
+    "shot": "/project-shots/asset-wbl.webp",
+    "featureOrder": 8
+  },
+  {
+    "slug": "griseldalasut",
+    "name": "griseldalasut",
+    "title": "Griselda Lasut",
+    "summary": "A personal website with portfolio pages and browser based coursework demos.",
+    "category": "Websites",
+    "status": "Real Project",
+    "visibility": "public",
+    "technologies": [
+      "HTML",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "disciplines": [
+      "Website Design",
+      "Responsive Development"
+    ],
+    "evidence": [
+      "Public GitHub repository",
+      "Live Vercel website"
+    ],
+    "visual": "",
+    "challenge": "Bring a personal profile, portfolio and coursework into one navigable website.",
+    "approach": "Use a clear multi page structure with simple interactive exercises.",
+    "implementation": "Static HTML, Tailwind CSS and vanilla JavaScript.",
+    "outcome": "The production website is published on Vercel.",
+    "tradeoff": "Grade calculation and registration are local demonstrations using fictional data.",
+    "repositoryUrl": "https://github.com/zvenians/griseldalasut",
+    "liveUrl": "https://griseldalasut.vercel.app/",
+    "order": 9,
+    "featured": true,
+    "publication": "curated",
+    "shot": "/project-shots/griseldalasut.webp",
+    "featureOrder": 9
+  }
+]

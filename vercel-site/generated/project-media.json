@@ -7,18 +7,19 @@
   {
     "slug": "galilea-digital-archive",
     "shot": "/project-shots/galilea-digital-archive.webp",
-    "featureOrder": 2,
+    "featureOrder": 7,
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive"
   },
   {
     "slug": "majelis-galilea",
     "shot": "/project-shots/majelis-galilea.webp",
-    "featureOrder": 3,
+    "featureOrder": 5,
     "repositoryUrl": "https://github.com/zvenians/majelis-galilea"
   },
   {
     "slug": "naomi-rouli",
     "shot": "/project-shots/naomi-rouli.webp",
+    "featureOrder": 1,
     "repositoryUrl": "https://github.com/zvenians/naomirouli"
   },
   {
@@ -102,16 +103,19 @@
   {
     "slug": "digital-wedding-invitation",
     "shot": "/project-shots/wedding-demo-live.png",
-    "repositoryUrl": ""
+    "featureOrder": 2,
+    "repositoryUrl": "https://github.com/zvenians/wedding-demo"
   },
   {
     "slug": "bunayya-school",
     "shot": "/project-shots/bunayya-viewport.webp",
-    "featureOrder": 4,
+    "featureOrder": 3,
     "repositoryUrl": "https://github.com/zvenians/Bunayya"
   },
   {
     "slug": "asset-wbl",
+    "shot": "/project-shots/asset-wbl.webp",
+    "featureOrder": 8,
     "repositoryUrl": "https://github.com/zvenians/asset-wbl"
   },
   {
@@ -123,7 +127,7 @@
   {
     "slug": "home-care",
     "shot": "/project-shots/home-care.webp",
-    "featureOrder": 5,
+    "featureOrder": 4,
     "repositoryUrl": "https://github.com/zvenians/home-care"
   },
   {
@@ -137,5 +141,17 @@
   {
     "slug": "kevins-portofolio",
     "repositoryUrl": "https://github.com/zvenians/kevins-portofolio"
+  },
+  {
+    "slug": "wbl-demo",
+    "shot": "/project-shots/wbl-demo.webp",
+    "featureOrder": 6,
+    "repositoryUrl": "https://github.com/zvenians/wbl-demo"
+  },
+  {
+    "slug": "griseldalasut",
+    "shot": "/project-shots/griseldalasut.webp",
+    "featureOrder": 9,
+    "repositoryUrl": "https://github.com/zvenians/griseldalasut"
   }
 ]

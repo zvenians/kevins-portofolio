@@ -47,7 +47,10 @@ const registry = JSON.parse(gallerySource.split('const galleryTemplates=')[1].sp
 const routes = registry.map(({id, name, slug, lab}) => ({id, name, slug, lab}));
 await writeFile(path.join(generated, 'demo-routes.json'), JSON.stringify(routes, null, 2) + '\n');
 const approved = projects.filter(p=>p.visibility==='public');
-const projectMedia = approved.map(({slug,shot,featureOrder,repositoryUrl})=>({slug,shot,featureOrder,repositoryUrl}));
+const featured = JSON.parse(await readFile(path.join(site, 'curated', 'featured-projects.json'), 'utf8'));
+const featuredBySlug = new Map(featured.map(project => [project.slug,project]));
+const projectMedia = approved.map(({slug,shot,featureOrder,repositoryUrl})=>({slug,shot,featureOrder,repositoryUrl,...(featuredBySlug.get(slug) ? {shot:featuredBySlug.get(slug).shot,featureOrder:featuredBySlug.get(slug).featureOrder,repositoryUrl:featuredBySlug.get(slug).repositoryUrl} : {})}));
+for (const project of featured) if (!projectMedia.some(media => media.slug === project.slug)) projectMedia.push({slug:project.slug,shot:project.shot,featureOrder:project.featureOrder,repositoryUrl:project.repositoryUrl});
 await writeFile(path.join(generated, 'project-media.json'), JSON.stringify(projectMedia,null,2)+'\n');
 await writeFile(path.join(generated, 'template.ts'), 'export const template = ' + JSON.stringify(template) + ';\n');
 await writeFile(path.join(generated, 'fallback.json'), JSON.stringify({
