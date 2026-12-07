@@ -8,7 +8,7 @@ it('shows the nine requested real projects in order',()=>{
   const projects=exhibitionProjects(withBundledProjects({...snapshot,projects:[]}).projects);
   expect(projects.map(p=>p.name)).toEqual([
     'Symphony of Faith','Naomi Rouli','Wedding Demo','Bunayya','Home Care',
-    'Majelis Jemaat Galilea','GMAHK Galilea Digital Archive','griseldalasut','Project Skripsi'
+    'Majelis Jemaat Galilea','GMAHK Galilea Digital Archive','Griselda Lasut — Profile & Portfolio','Fasilitas UNAI'
   ]);
 });
 it('preserves owner fields and publishes a curated record once across repository aliases',()=>{
