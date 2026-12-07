@@ -265,7 +265,7 @@
   },
   {
     "slug": "griseldalasut",
-    "name": "griseldalasut",
+    "name": "Griselda Lasut — Profile & Portfolio",
     "title": "Griselda Lasut",
     "summary": "A personal website with portfolio pages and browser based coursework demos.",
     "category": "Websites",
@@ -300,8 +300,8 @@
   },
   {
     "slug": "project-skripsi",
-    "name": "Project Skripsi",
-    "title": "UNAI Facility Reservations",
+    "name": "Fasilitas UNAI",
+    "title": "Fasilitas UNAI — Demo Reservasi",
     "summary": "Facility reservation demo with a Laravel backend and a Vue sandbox.",
     "status": "Real Project",
     "category": "Web Engineering",

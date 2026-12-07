@@ -32,4 +32,4 @@ These images support the portfolio's case-study presentation. They do not certif
 
 The Symphony of Faith image was captured from the project-konser event page with demo mode enabled and a local demo database. The Home Care image shows the stand-alone fictional preview supplied in the home-care repository.
 
-`griseldalasut.webp` and `project-skripsi.webp` are labeled project title cards, not screenshots of those websites. They are stored in `controlled-shots/` until representative public captures are available.
+`griseldalasut.webp` and `project-skripsi.webp` are captures of the public homepages at [Griselda Lasut](https://griseldalasut.vercel.app/) and [Fasilitas UNAI](https://project-skripsi-kevin.vercel.app/) on 7 December 2026. They are stored in `controlled-shots/` and show the 1440 × 900 desktop viewport, resized to 1200 × 750 for the portfolio.
