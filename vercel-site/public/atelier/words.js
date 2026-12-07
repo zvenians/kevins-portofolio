@@ -62,7 +62,7 @@ const lines = {
   audience: 'Who will use the product?|Siapa yang akan menggunakan produk?|Qui utilisera le produit ?|¿Quién usará el producto?',
   existing: 'Current product or new build?|Produk yang sudah ada atau proyek baru?|Produit existant ou nouveau projet ?|¿Producto existente o proyecto nuevo?',
   skip: 'Skip to content|Lewati ke konten|Aller au contenu|Saltar al contenido',
-  work: 'Selected work|Karya pilihan|Projets choisis|Proyectos seleccionados',
+  work: 'Real projects|Proyek nyata|Projets réels|Proyectos reales',
   workUnavailable: 'Published projects are unavailable right now.|Proyek yang dipublikasikan sedang tidak tersedia.|Les projets publiés sont temporairement indisponibles.|Los proyectos publicados no están disponibles por el momento.',
   demos: 'Demo studio|Studio demo|Studio démo|Estudio de demos',
   capabilities: 'Skills|Keahlian|Compétences|Habilidades',

@@ -6,7 +6,7 @@ import { caseStudy } from '../public/atelier/cases.js';
 import { canonicalOrigin } from './site-origin';
 
 const pages: Record<string,string> = {
-  '': 'Creative Technologist', work:'Selected Work', demos:'Demo Studio', about:'About',
+  '': 'Creative Technologist', work:'Real Projects', demos:'Demo Studio', about:'About',
   capabilities:'Capabilities', services:'Services', contact:'Start a Project', nova:'NOVA Creative', resume:'Resume', 'academic-support':'Academic Support', '404':'Page not found'
 };
 
@@ -16,8 +16,8 @@ export function renderIndex(section: string, content: Content) {
   const summary=project?.summary || 'Explore digital products, community systems and interactive software by Kevin Simatupang.';
   const canonical=canonicalOrigin()+'/'+section.split('/').map(encodeURIComponent).join('/');
   const image=new URL(project?.shot || '/og',canonical).href;
-  const showcase=section==='' || section==='work';
-  const pageProjects=showcase?content.projects.filter(p=>p.status!=='Interactive Demo'):
+  const pageProjects=section===''?content.projects:
+    section==='work'?realProjects(content.projects):
     section==='demos'?content.projects.filter(p=>p.status==='Interactive Demo'):content.projects;
   const social=`<meta property="og:type" content="website"><meta property="og:site_name" content="Kevin Simatupang"><meta property="og:image" content="${escapeHtml(image)}"><meta property="og:image:alt" content="${escapeHtml(title)}">${project?'':'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(summary)}"><meta name="twitter:image" content="${escapeHtml(image)}">`;
   const data=JSON.stringify({
@@ -30,7 +30,7 @@ export function renderIndex(section: string, content: Content) {
     linkedin:content.settings.linkedin
   }).replace(/</g,'\\u003c');
   const list=section==='work'||section==='demos'?pageProjects:realProjects(pageProjects);
-  const homePreview=heroMarkup(content.projects,(key:string)=>translate(key,'en'),escapeHtml)+`<section class="block" id="work"><div class="heading"><h2>Selected work</h2></div>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('') || `<p>${translate('workUnavailable','en')}</p>`}</section>`;
+  const homePreview=heroMarkup(content.projects,(key:string)=>translate(key,'en'),escapeHtml)+`<section class="block" id="work"><div class="heading"><h2>Real projects</h2></div>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('') || `<p>${translate('workUnavailable','en')}</p>`}</section>`;
   const initial=project?caseStudy(project,'en',escapeHtml,(key:string)=>translate(key,'en')):
     section===''?homePreview:
     `<h1>${escapeHtml(pages[section] || (section.startsWith('nova/')?'NOVA Creative':'Portfolio'))}</h1><p>${escapeHtml(summary)}</p>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('')}`;

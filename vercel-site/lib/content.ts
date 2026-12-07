@@ -1,24 +1,27 @@
 import fallback from '../generated/fallback.json';
 import media from '../generated/project-media.json';
+import featured from '../curated/featured-projects.json';
 
 export const GAS_URL = 'https://script.google.com/macros/s/AKfycbzEszzwReW4V9uZCKTPvh6XEEAZzy1T-0L_JxliPaFDtliuIzO99PUx0qP-ufcXCO442w/exec';
 export type Project = { slug: string; publication?: string; shot?: string; featureOrder?: number; name: string; title: string; summary: string; category: string; status: string; visibility: string; technologies: string[]; disciplines: string[]; evidence: string[]; visual: string; challenge: string; approach: string; implementation: string; outcome: string; tradeoff: string; featured?: boolean; order?: number; repositoryUrl?: string; liveUrl?: string; coverUrl?: string; mediaId?: string; revision?: string };
 export type Content = { projects: Project[]; resume: null | { name: string; uploadedAt: string }; settings: Record<string, string>; version?: string; suppressed?: string[]; contentSource?: 'live' | 'snapshot' };
 
-// Browser-local exhibits ship with the frontend even if the owner Sheet has
-// not been synchronized yet. A published owner record of the same slug wins.
+// The requested real-project selection and browser demos ship with the frontend.
+// Live owner records supply detail fields when available, while the curated
+// selection controls public labels and order.
 
 export function withBundledProjects(content: Content, live = true): Content {
   const fallbackProjects = (fallback as Content).projects;
   const fallbackBySlug = new Map(media.map(project => [project.slug, project]));
   const repoId = (value?: string) => value?.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+?)\/?$/i)?.[1].replace(/\.git$/i,'').toLowerCase();
-  const approved = new Map(media.filter(p => p.repositoryUrl).map(p => [repoId(p.repositoryUrl), p.repositoryUrl]));
+  const approved = new Map([...media,...featured].filter(p => p.repositoryUrl).map(p => [repoId(p.repositoryUrl), p.repositoryUrl]));
   const blocked = new Set(content.suppressed || []);
   const blockedRepos = new Set(media.filter(p => blocked.has(p.slug)).map(p => repoId(p.repositoryUrl)).filter(Boolean));
   const seenSlugs = new Set<string>();
   const seenRepos = new Set<string>();
   const permanent = fallbackProjects.filter(p => p.publication === 'curated' && p.status === 'Interactive Demo');
-  const candidates = [...(live ? content.projects : []), ...permanent];
+  const featuredBySlug = new Map((featured as Project[]).map(project => [project.slug, project]));
+  const candidates = [...(live ? content.projects : []), ...featured, ...permanent];
   const published: Project[] = [];
   for (const record of candidates) {
     if (record.visibility !== 'public') {
@@ -29,7 +32,8 @@ export function withBundledProjects(content: Content, live = true): Content {
   }
   for (const record of candidates) {
     const seed = fallbackBySlug.get(record.slug);
-    const item = {...record,shot:seed?.shot,featureOrder:seed?.featureOrder};
+    const curated = featuredBySlug.get(record.slug);
+    const item = {...record,...(curated ? {name:curated.name,status:curated.status,order:curated.order,publication:'curated'} : {}),shot:curated?.shot || seed?.shot,featureOrder:curated?.featureOrder ?? seed?.featureOrder};
     const id = repoId(item.repositoryUrl || seed?.repositoryUrl);
     const repo = id && approved.get(id) || '';
     if (blocked.has(item.slug) || seenSlugs.has(item.slug) || (repo && (seenRepos.has(repo) || blockedRepos.has(id)))) continue;

@@ -110,13 +110,12 @@ it('uses the verified public domain for canonical URLs, Open Graph and the sitem
   expect((await sitemap()).find(entry=>entry.url.endsWith('/about'))?.url).toBe('https://kevins-porfolio.my.id/about');
 });
 
-it('keeps the homepage showcase free of demos when the publication feed is offline',async()=>{
+it('keeps the curated real projects available when the publication feed is offline',async()=>{
   vi.spyOn(console,'warn').mockImplementation(()=>{});
   vi.stubGlobal('fetch',vi.fn(async()=>new Response(null,{status:503})));
   const response=await page(new NextRequest(origin),{params:Promise.resolve({})});
   const html=await response.text();
-  expect(html).toContain('hero-text-only');
-  expect(html).toContain('Published projects are unavailable right now.');
-  expect(html).not.toContain('class="hero-plane');
-  expect(html).not.toContain('koma-manga-reader');
+  expect(html).toContain('class="hero-plane plane-0"');
+  expect(html).toContain('Symphony of Faith');
+  expect(html).not.toContain('GMAHK Galilea</a>');
 });

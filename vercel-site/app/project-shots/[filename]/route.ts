@@ -10,7 +10,7 @@ export async function GET(_: Request, context: { params: Promise<{ filename:stri
   if (!/^[a-z0-9-]+\.(?:webp|png)$/.test(filename)) return new Response(null,{status:404,headers});
   const content = await publicContent();
   const shot = filename === 'bunayya-school.png' ? 'bunayya-viewport.webp' : filename;
-  if (content.contentSource !== 'live' || !content.projects.some(project=>project.shot === '/project-shots/'+shot)) {
+  if (!content.projects.some(project=>project.shot === '/project-shots/'+shot && (content.contentSource === 'live' || project.publication === 'curated'))) {
     return new Response(null,{status:404,headers});
   }
   try {

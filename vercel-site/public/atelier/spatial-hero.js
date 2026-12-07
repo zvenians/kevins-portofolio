@@ -1,5 +1,5 @@
 /** @template {{visibility: string, status: string}} Project @param {Project[]} projects */
-export const realProjects = projects => projects.filter(project => project.visibility === 'public' && project.status === 'Real Project');
+export const realProjects = projects => projects.filter(project => project.visibility === 'public' && project.status === 'Real Project' && Number.isInteger(project.featureOrder) && project.featureOrder >= 0 && project.featureOrder < 10);
 
 export function exhibitionProjects(projects) {
   return realProjects(projects).filter(project => project.shot).sort((a,b) =>
