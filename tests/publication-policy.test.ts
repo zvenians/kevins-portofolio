@@ -4,11 +4,11 @@ import snapshot from '../vercel-site/generated/fallback.json';
 import seed from '../apps-script/source/projects.json';
 import {exhibitionProjects} from '../vercel-site/public/atelier/spatial-hero.js';
 const atlas=seed.find(p=>p.slug==='atlas-logistics-command-center')!;
-it('shows the ten requested real projects in order',()=>{
+it('shows the nine requested real projects in order',()=>{
   const projects=exhibitionProjects(withBundledProjects({...snapshot,projects:[]}).projects);
   expect(projects.map(p=>p.name)).toEqual([
     'Symphony of Faith','Naomi Rouli','Wedding Demo','Bunayya','Home Care',
-    'Majelis Jemaat Galilea','WBL Demo','GMAHK Galilea Digital Archive','asset-wbl','griseldalasut'
+    'Majelis Jemaat Galilea','GMAHK Galilea Digital Archive','griseldalasut','Project Skripsi'
   ]);
 });
 it('preserves owner fields and publishes a curated record once across repository aliases',()=>{
@@ -28,8 +28,8 @@ it('fails closed after a successful publication when the feed becomes unavailabl
     const offline=await publicContent();
     expect(offline.projects.some(p=>p.slug===atlas.slug)).toBe(false);
     expect(offline.resume).toBeNull();
-    expect(offline.projects).toHaveLength(26);
-    expect(offline.projects.filter(p=>p.status==='Real Project')).toHaveLength(10);
+    expect(offline.projects).toHaveLength(25);
+    expect(offline.projects.filter(p=>p.status==='Real Project')).toHaveLength(9);
   } finally {vi.unstubAllGlobals();}
 });
 it('rejects malformed publication and projects with non-public visibility',()=>{

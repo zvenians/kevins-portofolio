@@ -32,4 +32,4 @@ These images support the portfolio's case-study presentation. They do not certif
 
 The Symphony of Faith image was captured from the project-konser event page with demo mode enabled and a local demo database. The Home Care image shows the stand-alone fictional preview supplied in the home-care repository.
 
-`wbl-demo.webp`, `asset-wbl.webp` and `griseldalasut.webp` are labeled project title cards, not screenshots of those websites. They are stored in `controlled-shots/` until representative public captures are available.
+`griseldalasut.webp` and `project-skripsi.webp` are labeled project title cards, not screenshots of those websites. They are stored in `controlled-shots/` until representative public captures are available.

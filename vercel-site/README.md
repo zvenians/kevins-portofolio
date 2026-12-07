@@ -8,7 +8,7 @@ This directory is the Vercel project root. It serves the portfolio's public pres
 
 ## Publication and deployment settings
 
-The public site reads the owner-managed Apps Script publication on demand. The ten
+The public site reads the owner-managed Apps Script publication on demand. The nine
 real projects in `curated/featured-projects.json` and the permanent demo registry
 remain available during feed errors. Other owner-managed case studies and CV files
 are withheld. Upload and publish a CV from
