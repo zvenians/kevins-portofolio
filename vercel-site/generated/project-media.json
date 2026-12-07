@@ -7,7 +7,7 @@
   {
     "slug": "galilea-digital-archive",
     "shot": "/project-shots/galilea-digital-archive.webp",
-    "featureOrder": 7,
+    "featureOrder": 6,
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive"
   },
   {
@@ -114,8 +114,6 @@
   },
   {
     "slug": "asset-wbl",
-    "shot": "/project-shots/asset-wbl.webp",
-    "featureOrder": 8,
     "repositoryUrl": "https://github.com/zvenians/asset-wbl"
   },
   {
@@ -132,6 +130,8 @@
   },
   {
     "slug": "project-skripsi",
+    "shot": "/project-shots/project-skripsi.webp",
+    "featureOrder": 8,
     "repositoryUrl": "https://github.com/zvenians/project-skripsi"
   },
   {
@@ -143,15 +143,9 @@
     "repositoryUrl": "https://github.com/zvenians/kevins-portofolio"
   },
   {
-    "slug": "wbl-demo",
-    "shot": "/project-shots/wbl-demo.webp",
-    "featureOrder": 6,
-    "repositoryUrl": "https://github.com/zvenians/wbl-demo"
-  },
-  {
     "slug": "griseldalasut",
     "shot": "/project-shots/griseldalasut.webp",
-    "featureOrder": 9,
+    "featureOrder": 7,
     "repositoryUrl": "https://github.com/zvenians/griseldalasut"
   }
 ]

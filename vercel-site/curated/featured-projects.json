@@ -224,37 +224,6 @@
     "featureOrder": 5
   },
   {
-    "slug": "wbl-demo",
-    "name": "WBL Demo",
-    "title": "WBL Demo",
-    "summary": "An independent corporate and investor platform demonstration for WBL.",
-    "category": "Websites",
-    "status": "Real Project",
-    "visibility": "public",
-    "technologies": [
-      "Web development"
-    ],
-    "disciplines": [
-      "Web Engineering"
-    ],
-    "evidence": [
-      "Public GitHub repository"
-    ],
-    "visual": "",
-    "challenge": "Present a corporate and investor experience in a clear website.",
-    "approach": "Organize the experience around corporate information and investor content.",
-    "implementation": "A standalone demonstration in the public repository.",
-    "outcome": "The repository provides the WBL corporate platform demonstration.",
-    "tradeoff": "This is a demonstration; it does not represent an official investor channel.",
-    "repositoryUrl": "https://github.com/zvenians/wbl-demo",
-    "liveUrl": "",
-    "order": 6,
-    "featured": true,
-    "publication": "curated",
-    "shot": "/project-shots/wbl-demo.webp",
-    "featureOrder": 6
-  },
-  {
     "slug": "galilea-digital-archive",
     "title": "Files, with a place.",
     "name": "GMAHK Galilea Digital Archive",
@@ -287,44 +256,12 @@
       "src/app/api/upload/route.ts"
     ],
     "featured": true,
-    "order": 7,
+    "order": 6,
     "visibility": "public",
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive",
     "publication": "curated",
     "shot": "/project-shots/galilea-digital-archive.webp",
-    "featureOrder": 7
-  },
-  {
-    "slug": "asset-wbl",
-    "name": "asset-wbl",
-    "title": "WBL Asset Management",
-    "summary": "Public landing page for WBL Asset Management.",
-    "status": "Real Project",
-    "category": "Repository Index",
-    "technologies": [
-      "HTML"
-    ],
-    "disciplines": [
-      "Static web"
-    ],
-    "evidence": [
-      "README.md",
-      "index.html"
-    ],
-    "visual": "",
-    "visibility": "public",
-    "publication": "curated",
-    "repositoryUrl": "https://github.com/zvenians/asset-wbl",
-    "liveUrl": "https://asset-wbl.vercel.app/",
-    "challenge": "",
-    "approach": "",
-    "implementation": "The public repository currently contains a single HTML landing page.",
-    "outcome": "The public source establishes the project entry point.",
-    "tradeoff": "The repository does not provide evidence of an operational inventory, maintenance module or production data.",
-    "order": 8,
-    "featured": true,
-    "shot": "/project-shots/asset-wbl.webp",
-    "featureOrder": 8
+    "featureOrder": 6
   },
   {
     "slug": "griseldalasut",
@@ -355,10 +292,46 @@
     "tradeoff": "Grade calculation and registration are local demonstrations using fictional data.",
     "repositoryUrl": "https://github.com/zvenians/griseldalasut",
     "liveUrl": "https://griseldalasut.vercel.app/",
-    "order": 9,
+    "order": 7,
     "featured": true,
     "publication": "curated",
     "shot": "/project-shots/griseldalasut.webp",
-    "featureOrder": 9
+    "featureOrder": 7
+  },
+  {
+    "slug": "project-skripsi",
+    "name": "Project Skripsi",
+    "title": "UNAI Facility Reservations",
+    "summary": "Facility reservation demo with a Laravel backend and a Vue sandbox.",
+    "status": "Real Project",
+    "category": "Web Engineering",
+    "technologies": [
+      "Laravel",
+      "Vue",
+      "Vite",
+      "GSAP",
+      "MySQL"
+    ],
+    "disciplines": [],
+    "evidence": [
+      "README.md",
+      "demo/",
+      "routes/",
+      "composer.lock"
+    ],
+    "visual": "",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/project-skripsi",
+    "challenge": "Coordinate shared facility reservations across three roles and detect overlapping bookings.",
+    "approach": "Keep the Laravel application and Blade views, with a separate Vue sandbox for the public showcase.",
+    "implementation": "The Laravel backend uses database transactions for overlapping reservations. The Vue sandbox stores sample reservations in the browser.",
+    "outcome": "Visitors can create, edit, approve, reject and reset demo bookings and switch calendar views.",
+    "tradeoff": "The public sandbox has no connection to the university's operational database.",
+    "liveUrl": "https://project-skripsi-kevin.vercel.app",
+    "featured": true,
+    "shot": "/project-shots/project-skripsi.webp",
+    "order": 8,
+    "featureOrder": 8
   }
 ]
