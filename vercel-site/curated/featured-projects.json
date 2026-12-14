@@ -3,9 +3,9 @@
     "slug": "project-konser",
     "name": "Symphony of Faith",
     "title": "Symphony of Faith",
-    "summary": "Hybrid charity concert platform covering venue tickets, livestreaming and donations.",
+    "summary": "Choose between a seat in the venue and a livestream ticket for a charity concert.",
     "status": "Real Project",
-    "category": "Web Engineering",
+    "category": "Event Management & Ticketing",
     "technologies": [
       "Next.js",
       "PostgreSQL",
@@ -25,20 +25,753 @@
     "challenge": "Handle venue attendance and livestream access for a hybrid charity concert.",
     "approach": "Keep reservations, payment review and ticket issuance as distinct steps.",
     "implementation": "The server checks available stock before creating a reservation. A finance review precedes ticket issuance. Demo records use a separate PostgreSQL database.",
-    "outcome": "The concert page and ticket picker run with simulated data. The capture shows the local demo edition.",
+    "outcome": "The public concert site presents venue seats and livestream tickets in separate flows.",
     "tradeoff": "Payment review is manual. Official ticket assets, payment settings and notification integrations require separate verification before production.",
     "liveUrl": "https://symphonyoffaith.vercel.app",
-    "order": 0,
+    "order": 1,
     "featured": true,
-    "shot": "/project-shots/symphony-of-faith.webp",
-    "featureOrder": 0
+    "shot": "/project-shots/project-konser-1440.webp",
+    "featureOrder": 0,
+    "gallery": [
+      {
+        "path": "/project-shots/project-konser-1440.webp",
+        "route": "https://symphonyoffaith.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/project-konser-390.webp",
+        "route": "https://symphonyoffaith.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/project-konser-claim-ticket.webp",
+        "route": "https://symphonyoffaith.vercel.app/claim-ticket",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Claim Ticket"
+      },
+      {
+        "path": "/project-shots/project-konser-tickets.webp",
+        "route": "https://symphonyoffaith.vercel.app/#tickets",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Tickets"
+      }
+    ],
+    "audience": "Concert guests",
+    "features": [
+      "Venue tickets",
+      "Ticket claims",
+      "Donation tiers"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "technologies": [
+      "Next.js",
+      "TypeScript"
+    ],
+    "disciplines": [],
+    "visual": "",
+    "evidence": [],
+    "challenge": "The collective needs to show its own work while distinguishing its partners.",
+    "approach": "Separate the history and gallery from the collaboration form.",
+    "implementation": "Next.js pages present institutional content alongside a CMS.",
+    "outcome": "The public site links the collective’s story to its proposal workflow.",
+    "tradeoff": "The editorial workspace requires authorised access.",
+    "slug": "pokdakan-raharja-mandiri",
+    "name": "POKDAKAN Raharja Mandiri",
+    "title": "POKDAKAN Raharja Mandiri",
+    "summary": "Explore the fish farming collective, its cultivation sites and ways to propose a partnership.",
+    "category": "Institutional Website & CMS",
+    "order": 2,
+    "featureOrder": 1,
+    "status": "Real Project",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/pokdakanraharjamandiri",
+    "liveUrl": "https://pokdakanraharjamandiri.vercel.app",
+    "gallery": [
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-1440.webp",
+        "route": "https://pokdakanraharjamandiri.online/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-390.webp",
+        "route": "https://pokdakanraharjamandiri.online/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-galeri.webp",
+        "route": "https://pokdakanraharjamandiri.online/galeri",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Galeri"
+      },
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-tentang.webp",
+        "route": "https://pokdakanraharjamandiri.online/tentang",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Tentang"
+      }
+    ],
+    "shot": "/project-shots/pokdakan-raharja-mandiri-1440.webp",
+    "audience": "Prospective partners",
+    "features": [
+      "Organisation profile",
+      "Activity gallery",
+      "Partnership proposals"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "technologies": [
+      "HTML",
+      "JavaScript",
+      "Python"
+    ],
+    "disciplines": [],
+    "visual": "",
+    "evidence": [],
+    "challenge": "Families need to compare levels before selecting an intake.",
+    "approach": "Give each unit a dedicated page and connect it to fees and admissions.",
+    "implementation": "A Python page build produces the school pages and browser tools.",
+    "outcome": "Families can check fees by school level and academic year.",
+    "tradeoff": "Fee estimates are separate from final enrolment.",
+    "slug": "ypab-school-profile",
+    "name": "YPAB School Profile",
+    "title": "YPAB School Profile",
+    "summary": "Compare three school units in Balikpapan before planning tuition and admission.",
+    "category": "Education Website & Admissions",
+    "order": 3,
+    "featureOrder": 2,
+    "status": "Real Project",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/project-ypab",
+    "liveUrl": "https://sekolahadventbalikpapan.vercel.app",
+    "gallery": [
+      {
+        "path": "/project-shots/ypab-school-profile-1440.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/ypab-school-profile-390.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/ypab-school-profile-biaya-pendidikan.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/biaya-pendidikan/?level=SD&academic_year=2027%2F2028&months=12",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Biaya Pendidikan"
+      },
+      {
+        "path": "/project-shots/ypab-school-profile-pendidikan-sd.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/pendidikan/sd/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Pendidikan Sd"
+      },
+      {
+        "path": "/project-shots/ypab-school-profile-pendidikan-sma.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/pendidikan/sma/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Pendidikan Sma"
+      },
+      {
+        "path": "/project-shots/ypab-school-profile-pendidikan-smp.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/pendidikan/smp/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Pendidikan Smp"
+      },
+      {
+        "path": "/project-shots/ypab-school-profile-spmb.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/spmb/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Spmb"
+      }
+    ],
+    "shot": "/project-shots/ypab-school-profile-1440.webp",
+    "audience": "Prospective families",
+    "features": [
+      "SD / SMP / SMA",
+      "Tuition calculator",
+      "Admissions"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "technologies": [
+      "Rust",
+      "SQL"
+    ],
+    "disciplines": [],
+    "visual": "",
+    "evidence": [],
+    "challenge": "Student assessment records must stay separate from public admissions.",
+    "approach": "Use a dedicated academic entry point and protected workspace.",
+    "implementation": "The backend has distinct migrations for reports, class ranks and inbox records.",
+    "outcome": "Only the sign-in flow is visible publicly. Database modules are listed as source evidence.",
+    "tradeoff": "Teacher, student, parent and administrator sessions were not verified.",
+    "slug": "ypab-academic",
+    "name": "YPAB Academic Information System",
+    "title": "YPAB Academic Information System",
+    "summary": "A separate sign-in portal for academic records, assessment and reporting.",
+    "category": "Academic Management System",
+    "order": 4,
+    "featureOrder": 3,
+    "status": "Real Project",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/project-ypab",
+    "liveUrl": "https://nilai-ypab.vercel.app",
+    "gallery": [
+      {
+        "path": "/project-shots/ypab-academic-1440.webp",
+        "route": "https://nilai-ypab.vercel.app/akademik/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/ypab-academic-390.webp",
+        "route": "https://nilai-ypab.vercel.app/akademik/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "shot": "/project-shots/ypab-academic-1440.webp",
+    "audience": "School community",
+    "features": [
+      "Academic sign-in",
+      "Reports schema",
+      "Class ranking schema",
+      "Inbox schema"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "technologies": [
+      "JavaScript",
+      "Apps Script"
+    ],
+    "disciplines": [],
+    "visual": "",
+    "evidence": [],
+    "challenge": "Visitors need to find worship information without navigating administrative tools.",
+    "approach": "Separate the church homepage from administration and archiving.",
+    "implementation": "JavaScript views connect to news and Apps Script endpoints.",
+    "outcome": "A single public entry point serves the congregation.",
+    "tradeoff": "Private records and administrative screens are excluded.",
+    "slug": "galilea-web-portal",
+    "name": "GMAHK Galilea",
+    "title": "GMAHK Galilea",
+    "summary": "A weekly starting point for worship information and congregational news in Balikpapan.",
+    "category": "Church Information & Worship Platform",
+    "order": 5,
+    "featureOrder": 4,
+    "status": "Real Project",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/gmahk-galilea",
+    "liveUrl": "https://gmahk-galilea.vercel.app",
+    "gallery": [
+      {
+        "path": "/project-shots/galilea-web-portal-1440.webp",
+        "route": "https://gmahk-galilea.vercel.app/#home",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/galilea-web-portal-390.webp",
+        "route": "https://gmahk-galilea.vercel.app/#home",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "shot": "/project-shots/galilea-web-portal-1440.webp",
+    "audience": "Worshippers",
+    "features": [
+      "Worship information",
+      "Community news"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "technologies": [
+      "JavaScript",
+      "WebGL"
+    ],
+    "disciplines": [],
+    "visual": "",
+    "evidence": [],
+    "challenge": "A flat list makes spatial relationships hard to read.",
+    "approach": "Place routes and vehicles in a shared three-dimensional scene.",
+    "implementation": "The scene engine separates map, route and rendering quality modules.",
+    "outcome": "The simulation provides a visual context for fleet movement.",
+    "tradeoff": "No live GPS or production telemetry.",
+    "slug": "atlas-logistics-command-center",
+    "name": "ATLAS",
+    "title": "ATLAS",
+    "summary": "Explore a simulated fleet around Kariangau through a spatial command centre.",
+    "category": "Logistics Command Center",
+    "order": 6,
+    "featureOrder": 5,
+    "status": "Real Project",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/atlas-project",
+    "liveUrl": "https://atlas-project-blond.vercel.app",
+    "gallery": [
+      {
+        "path": "/project-shots/atlas-logistics-command-center-1440.webp",
+        "route": "https://atlas-project-blond.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/atlas-logistics-command-center-390.webp",
+        "route": "https://atlas-project-blond.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "shot": "/project-shots/atlas-logistics-command-center-1440.webp",
+    "audience": "Simulation users",
+    "features": [
+      "3D environment",
+      "Route visualisation",
+      "Camera controls"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "slug": "galilea-digital-archive",
+    "title": "GMAHK Galilea Digital Archive",
+    "name": "GMAHK Galilea Digital Archive",
+    "summary": "Find worship materials and church documentation by collection.",
+    "category": "Digital Archive & Document Management",
+    "disciplines": [
+      "Web Engineering",
+      "Cloud & APIs"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Firebase",
+      "Google Drive API"
+    ],
+    "status": "Real Project",
+    "visual": "archive",
+    "liveUrl": "https://drive-galilea.vercel.app",
+    "challenge": "Recurring documents and media need predictable organization without giving every visitor administrative access to cloud storage.",
+    "approach": "Organize records by category and time, then put authentication and folder boundaries between the interface and Google Drive.",
+    "implementation": "Next.js route handlers coordinate Drive API operations. Firebase verifies identity and stores records. Resumable upload helpers, a queue, cache utilities, and download routes separate the main responsibilities.",
+    "outcome": "Source inspection confirms archive browsing, upload handling, media endpoints, and administrative routes. The gallery covers the public entry page only.",
+    "tradeoff": "OAuth credentials and Drive quotas remain external dependencies. A successful interface render alone does not prove every production upload path works.",
+    "evidence": [
+      "src/lib/drive.ts",
+      "src/lib/auth-server.ts",
+      "src/lib/resumable-upload.ts",
+      "src/app/api/upload/route.ts"
+    ],
+    "featured": true,
+    "order": 7,
+    "visibility": "public",
+    "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive",
+    "publication": "curated",
+    "shot": "/project-shots/galilea-digital-archive-1440.webp",
+    "featureOrder": 6,
+    "gallery": [
+      {
+        "path": "/project-shots/galilea-digital-archive-1440.webp",
+        "route": "https://drive-galilea.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/galilea-digital-archive-390.webp",
+        "route": "https://drive-galilea.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "audience": "Archive visitors",
+    "features": [
+      "Collection browser",
+      "Document categories"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "slug": "digital-wedding-invitation",
+    "title": "Wedding Experience",
+    "name": "Wedding Experience",
+    "summary": "Open a sample wedding invitation built around the guest’s arrival.",
+    "category": "Cinematic Digital Invitation",
+    "disciplines": [
+      "Website Design",
+      "Interactive Development",
+      "Responsive UX"
+    ],
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Motion"
+    ],
+    "status": "Real Project",
+    "visual": "wedding",
+    "featured": true,
+    "order": 8,
+    "visibility": "public",
+    "liveUrl": "https://wedding-demo-kevins.vercel.app",
+    "repositoryUrl": "https://github.com/zvenians/wedding-demo",
+    "challenge": "A digital invitation must feel personal and ceremonial while keeping essential event information easy to read on a phone.",
+    "approach": "Use editorial pacing, warm type, restrained motion, and cultural references to turn a practical invitation into a guided story.",
+    "implementation": "Next.js, React, TypeScript, Tailwind CSS, and Motion power the responsive scenes. Email entry, verification, RSVP, and wishes are clearly presented as simulated portfolio flows.",
+    "outcome": "The public demonstration moves from an opening moment through the couple's story, event information, gallery, and RSVP-style interactions.",
+    "tradeoff": "Guest access and RSVP data are not persisted. Production use would require secure identity, a database, delivery monitoring, and privacy controls.",
+    "evidence": [
+      "Responsive cinematic invitation",
+      "Editorial and Javanese-inspired visual system",
+      "Simulated email and RSVP flow",
+      "Public repository and deployment"
+    ],
+    "publication": "curated",
+    "shot": "/project-shots/digital-wedding-invitation-1440.webp",
+    "featureOrder": 7,
+    "gallery": [
+      {
+        "path": "/project-shots/digital-wedding-invitation-1440.webp",
+        "route": "https://wedding-demo-kevins.vercel.app/i/sample-invitation",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/digital-wedding-invitation-390.webp",
+        "route": "https://wedding-demo-kevins.vercel.app/i/sample-invitation",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "audience": "Invited guests",
+    "features": [
+      "Invitation opening",
+      "Guest experience"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "slug": "bunayya-school",
+    "name": "Bunayya",
+    "title": "Bunayya",
+    "summary": "Explore two Islamic preschool campuses, their programmes and admissions resources.",
+    "category": "Islamic School Website",
+    "disciplines": [
+      "Website Design",
+      "Responsive Development"
+    ],
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vercel"
+    ],
+    "status": "Real Project",
+    "visual": "portal",
+    "featured": true,
+    "order": 9,
+    "visibility": "public",
+    "repositoryUrl": "https://github.com/zvenians/Bunayya",
+    "liveUrl": "https://bunayya-eight.vercel.app",
+    "challenge": "Help families navigate school-unit information and admissions materials on mobile and desktop.",
+    "approach": "Separate school-unit pages and organize bilingual information around admissions and school activities.",
+    "implementation": "Static HTML, CSS and JavaScript with structured content files, brochure downloads and browser tests.",
+    "outcome": "The public repository provides the school website, admissions calculator and downloadable brochure resources.",
+    "tradeoff": "The website is a static information service; it does not provide a student database or authenticated school administration.",
+    "evidence": [
+      "index.html",
+      "bunayya-i.html",
+      "bunayya-ii.html",
+      "tests/site.spec.mjs"
+    ],
+    "publication": "curated",
+    "shot": "/project-shots/bunayya-school-1440.webp",
+    "featureOrder": 8,
+    "gallery": [
+      {
+        "path": "/project-shots/bunayya-school-1440.webp",
+        "route": "https://bunayya-eight.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/bunayya-school-390.webp",
+        "route": "https://bunayya-eight.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/bunayya-school-admissions.webp",
+        "route": "https://bunayya-eight.vercel.app/#admissions",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Admissions"
+      },
+      {
+        "path": "/project-shots/bunayya-school-bunayya-i.webp",
+        "route": "https://bunayya-eight.vercel.app/bunayya-i",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Bunayya I"
+      },
+      {
+        "path": "/project-shots/bunayya-school-bunayya-ii.webp",
+        "route": "https://bunayya-eight.vercel.app/bunayya-ii",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Bunayya Ii"
+      }
+    ],
+    "audience": "Prospective families",
+    "features": [
+      "Campus profiles",
+      "Admissions",
+      "Brochures"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "slug": "majelis-galilea",
+    "title": "Majelis Galilea",
+    "name": "Majelis Galilea",
+    "summary": "Read public announcements while council administration stays behind a separate entry point.",
+    "category": "Governance & Administration",
+    "disciplines": [
+      "Cloud & APIs",
+      "Data & Automation"
+    ],
+    "technologies": [
+      "JavaScript",
+      "Google Apps Script",
+      "Google Sheets",
+      "Vercel",
+      "Google Drive"
+    ],
+    "status": "Real Project",
+    "visual": "governance",
+    "liveUrl": "https://majelis-galilea.vercel.app",
+    "challenge": "Administrative work crosses many boundaries: a meeting produces a decision, a decision produces an assignment, and an assignment may affect a budget or document.",
+    "approach": "Connect the workflow around shared records and explicit permissions, with a clearer interface for each responsibility.",
+    "implementation": "A browser administration shell calls a Vercel proxy and Apps Script business logic. Sheets hold related records; the backend contains role checks and document-generation workflows.",
+    "outcome": "The source includes meeting and governance workflows, finance, membership, assets, and official correspondence. No confidential administrative records are reproduced.",
+    "tradeoff": "Sheets is familiar to operators, but relational integrity, concurrent edits, and authorization require deliberate application logic.",
+    "evidence": [
+      "admin/js/core.js",
+      "admin/js/features.js",
+      "api/gas.js",
+      "apps-script/Code.gs",
+      "scripts/test-access-boundaries.js"
+    ],
+    "featured": true,
+    "order": 10,
+    "visibility": "public",
+    "repositoryUrl": "https://github.com/zvenians/majelis-galilea",
+    "publication": "curated",
+    "shot": "/project-shots/majelis-galilea-1440.webp",
+    "featureOrder": 9,
+    "gallery": [
+      {
+        "path": "/project-shots/majelis-galilea-1440.webp",
+        "route": "https://majelis-galilea.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/majelis-galilea-390.webp",
+        "route": "https://majelis-galilea.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "audience": "Congregation and council",
+    "features": [
+      "Public notices",
+      "Administration entry"
+    ],
+    "verified": "2026-12-14"
   },
   {
     "slug": "naomi-rouli",
-    "title": "The pace of a story.",
+    "title": "Naomi Rouli",
     "name": "Naomi Rouli",
-    "summary": "An editorial study in typography, quiet movement, and the space between chapters.",
-    "category": "Creative Experiments",
+    "summary": "A personal narrative told through nine chapters of typography, photography and movement.",
+    "category": "Personal Website & Digital Storytelling",
     "disciplines": [
       "UI/UX",
       "Visual Communication"
@@ -55,7 +788,7 @@
     "challenge": "A personal story needs pacing and emotional clarity without turning every screen into another effect.",
     "approach": "Structure the experience into nine scenes. Let typography, composition, and chapter changes carry the narrative.",
     "implementation": "Vanilla JavaScript uses IntersectionObserver for chapter navigation and pointer capture for a horizontal photo rail. CSS custom properties maintain the editorial system.",
-    "outcome": "The public repository supports the interaction techniques described here. This exhibit uses an original typographic illustration; private photographs and personal letters are not reused.",
+    "outcome": "The public repository supports the interaction techniques described here. The gallery covers the opening screen only.",
     "tradeoff": "The interface is intentionally bespoke. Reusing its technical patterns is more appropriate than republishing its personal content.",
     "evidence": [
       "script.js",
@@ -64,90 +797,302 @@
       "firebase.json"
     ],
     "featured": true,
-    "order": 1,
+    "order": 11,
     "visibility": "public",
     "repositoryUrl": "https://github.com/zvenians/naomirouli",
     "publication": "curated",
-    "shot": "/project-shots/naomi-rouli.webp",
-    "featureOrder": 1
+    "shot": "/project-shots/naomi-rouli-1440.webp",
+    "featureOrder": 10,
+    "gallery": [
+      {
+        "path": "/project-shots/naomi-rouli-1440.webp",
+        "route": "https://naomirouli.web.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/naomi-rouli-390.webp",
+        "route": "https://naomirouli.web.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "audience": "Readers",
+    "features": [
+      "Chapter navigation",
+      "Personal storytelling"
+    ],
+    "verified": "2026-12-14"
   },
   {
-    "slug": "digital-wedding-invitation",
-    "title": "An invitation that unfolds.",
-    "name": "Wedding Demo",
-    "summary": "A cinematic wedding website demo with editorial pacing, subtle Javanese references and simulated guest interactions.",
-    "category": "Websites",
-    "disciplines": [
-      "Website Design",
-      "Interactive Development",
-      "Responsive UX"
-    ],
     "technologies": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Motion"
+      "HTML",
+      "JavaScript"
     ],
+    "disciplines": [],
+    "visual": "",
+    "evidence": [],
+    "challenge": "A coffee menu needs to work for a quick choice and a slower read.",
+    "approach": "Keep the menu, brewing reference and visit planner independently reachable.",
+    "implementation": "Separate menu data and content modules feed a client-side interface.",
+    "outcome": "Visitors can browse drinks and explore recipes.",
+    "tradeoff": "A demonstration without verified order fulfilment or payment.",
+    "slug": "cafe-project",
+    "name": "Cafe Project",
+    "title": "Cafe Project",
+    "summary": "Browse a coffee menu, explore brewing guides and plan a visit.",
+    "category": "Food & Beverage Digital Experience",
+    "order": 12,
+    "featureOrder": 11,
     "status": "Real Project",
-    "visual": "wedding",
-    "featured": true,
-    "order": 2,
     "visibility": "public",
-    "liveUrl": "https://wedding-demo-kevins.vercel.app/",
-    "repositoryUrl": "https://github.com/zvenians/wedding-demo",
-    "challenge": "A digital invitation must feel personal and ceremonial while keeping essential event information easy to read on a phone.",
-    "approach": "Use editorial pacing, warm type, restrained motion, and cultural references to turn a practical invitation into a guided story.",
-    "implementation": "Next.js, React, TypeScript, Tailwind CSS, and Motion power the responsive scenes. Email entry, verification, RSVP, and wishes are clearly presented as simulated portfolio flows.",
-    "outcome": "The public demonstration moves from an opening moment through the couple's story, event information, gallery, and RSVP-style interactions.",
-    "tradeoff": "Guest access and RSVP data are not persisted. Production use would require secure identity, a database, delivery monitoring, and privacy controls.",
-    "evidence": [
-      "Responsive cinematic invitation",
-      "Editorial and Javanese-inspired visual system",
-      "Simulated email and RSVP flow",
-      "Public repository and deployment"
-    ],
     "publication": "curated",
-    "shot": "/project-shots/wedding-demo-live.png",
-    "featureOrder": 2
+    "repositoryUrl": "https://github.com/zvenians/cafe-project",
+    "liveUrl": "https://cafe-keren.vercel.app",
+    "gallery": [
+      {
+        "path": "/project-shots/cafe-project-1440.webp",
+        "route": "https://cafe-keren.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/cafe-project-390.webp",
+        "route": "https://cafe-keren.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/cafe-project-brew-guide.webp",
+        "route": "https://cafe-keren.vercel.app/#brew-guide",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Brew Guide"
+      },
+      {
+        "path": "/project-shots/cafe-project-menu.webp",
+        "route": "https://cafe-keren.vercel.app/#menu",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Menu"
+      },
+      {
+        "path": "/project-shots/cafe-project-visit.webp",
+        "route": "https://cafe-keren.vercel.app/#visit",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Visit"
+      }
+    ],
+    "shot": "/project-shots/cafe-project-1440.webp",
+    "audience": "Café visitors",
+    "features": [
+      "Menu",
+      "Brew guide",
+      "Visit planner"
+    ],
+    "verified": "2026-12-14"
   },
   {
-    "slug": "bunayya-school",
-    "name": "Bunayya",
-    "title": "A clear introduction to school life.",
-    "summary": "A bilingual school website with separate school-unit pages, admissions information and downloadable brochures.",
-    "category": "Websites",
+    "slug": "griseldalasut",
+    "name": "Griselda Lasut / ICEL",
+    "title": "Griselda Lasut / ICEL",
+    "summary": "A personal portfolio with interactive coursework alongside the profile.",
+    "category": "Personal Portfolio & Interactive Website",
+    "status": "Real Project",
+    "visibility": "public",
+    "technologies": [
+      "HTML",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
     "disciplines": [
       "Website Design",
       "Responsive Development"
     ],
-    "technologies": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Vercel"
-    ],
-    "status": "Real Project",
-    "visual": "portal",
-    "featured": true,
-    "order": 3,
-    "visibility": "public",
-    "repositoryUrl": "https://github.com/zvenians/Bunayya",
-    "liveUrl": "https://bunayya-eight.vercel.app",
-    "challenge": "Help families navigate school-unit information and admissions materials on mobile and desktop.",
-    "approach": "Separate school-unit pages and organize bilingual information around admissions and school activities.",
-    "implementation": "Static HTML, CSS and JavaScript with structured content files, brochure downloads and browser tests.",
-    "outcome": "The public repository provides the school website, admissions calculator and downloadable brochure resources.",
-    "tradeoff": "The website is a static information service; it does not provide a student database or authenticated school administration.",
     "evidence": [
-      "index.html",
-      "bunayya-i.html",
-      "bunayya-ii.html",
-      "tests/site.spec.mjs"
+      "Public GitHub repository",
+      "Live Vercel website"
     ],
+    "visual": "",
+    "challenge": "Bring a personal profile, portfolio and coursework into one navigable website.",
+    "approach": "Use a clear multi page structure with simple interactive exercises.",
+    "implementation": "Static HTML, Tailwind CSS and vanilla JavaScript.",
+    "outcome": "The production website is published on Vercel.",
+    "tradeoff": "Grade calculation and registration are local demonstrations using fictional data.",
+    "repositoryUrl": "https://github.com/zvenians/griseldalasut",
+    "liveUrl": "https://griseldalasut.vercel.app",
+    "order": 13,
+    "featured": true,
     "publication": "curated",
-    "shot": "/project-shots/bunayya-viewport.webp",
-    "featureOrder": 3
+    "shot": "/project-shots/griseldalasut-1440.webp",
+    "featureOrder": 12,
+    "gallery": [
+      {
+        "path": "/project-shots/griseldalasut-1440.webp",
+        "route": "https://griseldalasut.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/griseldalasut-390.webp",
+        "route": "https://griseldalasut.vercel.app/",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/griseldalasut-about.webp",
+        "route": "https://griseldalasut.vercel.app/about.html",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "About"
+      },
+      {
+        "path": "/project-shots/griseldalasut-grade.webp",
+        "route": "https://griseldalasut.vercel.app/grade.html",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Grade"
+      },
+      {
+        "path": "/project-shots/griseldalasut-portfolio.webp",
+        "route": "https://griseldalasut.vercel.app/portfolio.html",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Portfolio"
+      },
+      {
+        "path": "/project-shots/griseldalasut-registration.webp",
+        "route": "https://griseldalasut.vercel.app/registration.html",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Registration"
+      }
+    ],
+    "audience": "Portfolio visitors",
+    "features": [
+      "Portfolio",
+      "Grade calculator",
+      "Registration"
+    ],
+    "verified": "2026-12-14"
+  },
+  {
+    "technologies": [
+      "FastAPI",
+      "SQLite",
+      "JavaScript"
+    ],
+    "disciplines": [],
+    "visual": "",
+    "evidence": [],
+    "challenge": "Readers need to locate reports by year and category.",
+    "approach": "Combine a public index with a separate editorial approval workflow.",
+    "implementation": "FastAPI serves the public interface and SQLite stores editorial state.",
+    "outcome": "The local prototype supports browsing and filtering documents.",
+    "tradeoff": "Unofficial local demonstration. No company endorsement or public CMS access.",
+    "slug": "wbl-demo",
+    "name": "WBL Demo",
+    "title": "WBL Demo",
+    "summary": "An independent corporate website concept with a searchable investor document centre.",
+    "category": "Enterprise System Demonstration",
+    "order": 14,
+    "featureOrder": 13,
+    "status": "Real Project",
+    "visibility": "public",
+    "publication": "curated",
+    "repositoryUrl": "https://github.com/zvenians/wbl-demo",
+    "liveUrl": "",
+    "gallery": [
+      {
+        "path": "/project-shots/wbl-demo-1440.webp",
+        "route": "local sandbox /",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Desktop"
+      },
+      {
+        "path": "/project-shots/wbl-demo-390.webp",
+        "route": "local sandbox /",
+        "viewport": [
+          390,
+          844
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Mobile"
+      }
+    ],
+    "shot": "/project-shots/wbl-demo-1440.webp",
+    "audience": "Investor relations readers",
+    "features": [
+      "Investor index",
+      "Document filters",
+      "Editorial approval workflow"
+    ],
+    "verified": "2026-12-14"
   },
   {
     "slug": "home-care",
@@ -178,125 +1123,10 @@
     "outcome": "The public preview uses fictional services, prices and staff profiles.",
     "tradeoff": "The browser preview uses local storage and skips real authentication. It does not handle medical records or process payments.",
     "liveUrl": "https://home-care-zvenians.vercel.app",
-    "order": 4,
+    "order": 15,
     "featured": true,
     "shot": "/project-shots/home-care.webp",
-    "featureOrder": 4
-  },
-  {
-    "slug": "majelis-galilea",
-    "title": "Less fragmentation.",
-    "name": "Majelis Jemaat Galilea",
-    "summary": "Meetings, decisions, budgets, and documents connected through a shared administrative system.",
-    "category": "Business Systems",
-    "disciplines": [
-      "Cloud & APIs",
-      "Data & Automation"
-    ],
-    "technologies": [
-      "JavaScript",
-      "Google Apps Script",
-      "Google Sheets",
-      "Vercel",
-      "Google Drive"
-    ],
-    "status": "Real Project",
-    "visual": "governance",
-    "liveUrl": "https://majelis-galilea.vercel.app",
-    "challenge": "Administrative work crosses many boundaries: a meeting produces a decision, a decision produces an assignment, and an assignment may affect a budget or document.",
-    "approach": "Connect the workflow around shared records and explicit permissions, with a clearer interface for each responsibility.",
-    "implementation": "A browser administration shell calls a Vercel proxy and Apps Script business logic. Sheets hold related records; the backend contains role checks and document-generation workflows.",
-    "outcome": "The source includes meeting and governance workflows, finance, membership, assets, and official correspondence. No confidential administrative records are reproduced.",
-    "tradeoff": "Sheets is familiar to operators, but relational integrity, concurrent edits, and authorization require deliberate application logic.",
-    "evidence": [
-      "admin/js/core.js",
-      "admin/js/features.js",
-      "api/gas.js",
-      "apps-script/Code.gs",
-      "scripts/test-access-boundaries.js"
-    ],
-    "featured": true,
-    "order": 5,
-    "visibility": "public",
-    "repositoryUrl": "https://github.com/zvenians/majelis-galilea",
-    "publication": "curated",
-    "shot": "/project-shots/majelis-galilea.webp",
-    "featureOrder": 5
-  },
-  {
-    "slug": "galilea-digital-archive",
-    "title": "Files, with a place.",
-    "name": "GMAHK Galilea Digital Archive",
-    "summary": "A cloud-connected archive that makes recurring records easier to find and manage.",
-    "category": "Digital Products",
-    "disciplines": [
-      "Web Engineering",
-      "Cloud & APIs"
-    ],
-    "technologies": [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Firebase",
-      "Google Drive API"
-    ],
-    "status": "Real Project",
-    "visual": "archive",
-    "liveUrl": "https://drive-galilea.vercel.app",
-    "challenge": "Recurring documents and media need predictable organization without giving every visitor administrative access to cloud storage.",
-    "approach": "Organize records by category and time, then put authentication and folder boundaries between the interface and Google Drive.",
-    "implementation": "Next.js route handlers coordinate Drive API operations. Firebase verifies identity and stores records. Resumable upload helpers, a queue, cache utilities, and download routes separate the main responsibilities.",
-    "outcome": "Source inspection confirms archive browsing, upload handling, media endpoints, and administrative routes. The exhibit below is a local simulation using fictional records.",
-    "tradeoff": "OAuth credentials and Drive quotas remain external dependencies. A successful interface render alone does not prove every production upload path works.",
-    "evidence": [
-      "src/lib/drive.ts",
-      "src/lib/auth-server.ts",
-      "src/lib/resumable-upload.ts",
-      "src/app/api/upload/route.ts"
-    ],
-    "featured": true,
-    "order": 6,
-    "visibility": "public",
-    "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive",
-    "publication": "curated",
-    "shot": "/project-shots/galilea-digital-archive.webp",
-    "featureOrder": 6
-  },
-  {
-    "slug": "griseldalasut",
-    "name": "Griselda Lasut — Profile & Portfolio",
-    "title": "Griselda Lasut",
-    "summary": "A personal website with portfolio pages and browser based coursework demos.",
-    "category": "Websites",
-    "status": "Real Project",
-    "visibility": "public",
-    "technologies": [
-      "HTML",
-      "Tailwind CSS",
-      "JavaScript"
-    ],
-    "disciplines": [
-      "Website Design",
-      "Responsive Development"
-    ],
-    "evidence": [
-      "Public GitHub repository",
-      "Live Vercel website"
-    ],
-    "visual": "",
-    "challenge": "Bring a personal profile, portfolio and coursework into one navigable website.",
-    "approach": "Use a clear multi page structure with simple interactive exercises.",
-    "implementation": "Static HTML, Tailwind CSS and vanilla JavaScript.",
-    "outcome": "The production website is published on Vercel.",
-    "tradeoff": "Grade calculation and registration are local demonstrations using fictional data.",
-    "repositoryUrl": "https://github.com/zvenians/griseldalasut",
-    "liveUrl": "https://griseldalasut.vercel.app/",
-    "order": 7,
-    "featured": true,
-    "publication": "curated",
-    "shot": "/project-shots/griseldalasut.webp",
-    "featureOrder": 7
+    "featureOrder": 14
   },
   {
     "slug": "project-skripsi",
@@ -331,7 +1161,7 @@
     "liveUrl": "https://project-skripsi-kevin.vercel.app",
     "featured": true,
     "shot": "/project-shots/project-skripsi.webp",
-    "order": 8,
-    "featureOrder": 8
+    "order": 16,
+    "featureOrder": 15
   }
 ]

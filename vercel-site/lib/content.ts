@@ -3,7 +3,7 @@ import media from '../generated/project-media.json';
 import featured from '../curated/featured-projects.json';
 
 export const GAS_URL = 'https://script.google.com/macros/s/AKfycbzEszzwReW4V9uZCKTPvh6XEEAZzy1T-0L_JxliPaFDtliuIzO99PUx0qP-ufcXCO442w/exec';
-export type Project = { slug: string; publication?: string; shot?: string; featureOrder?: number; name: string; title: string; summary: string; category: string; status: string; visibility: string; technologies: string[]; disciplines: string[]; evidence: string[]; visual: string; challenge: string; approach: string; implementation: string; outcome: string; tradeoff: string; featured?: boolean; order?: number; repositoryUrl?: string; liveUrl?: string; coverUrl?: string; mediaId?: string; revision?: string };
+export type Project = { gallery?: {path:string;feature:string}[]; slug: string; publication?: string; shot?: string; featureOrder?: number; name: string; title: string; summary: string; category: string; status: string; visibility: string; technologies: string[]; disciplines: string[]; evidence: string[]; visual: string; challenge: string; approach: string; implementation: string; outcome: string; tradeoff: string; featured?: boolean; order?: number; repositoryUrl?: string; liveUrl?: string; coverUrl?: string; mediaId?: string; revision?: string };
 export type Content = { projects: Project[]; resume: null | { name: string; uploadedAt: string }; settings: Record<string, string>; version?: string; suppressed?: string[]; contentSource?: 'live' | 'snapshot' };
 
 // The requested real-project selection and browser demos ship with the frontend.
@@ -33,12 +33,14 @@ export function withBundledProjects(content: Content, live = true): Content {
   for (const record of candidates) {
     const seed = fallbackBySlug.get(record.slug);
     const curated = featuredBySlug.get(record.slug);
-    const item = {...record,...(curated ? {name:curated.name,status:curated.status,order:curated.order,publication:'curated'} : {}),shot:curated?.shot || seed?.shot,featureOrder:curated?.featureOrder ?? seed?.featureOrder};
+    const item = {...curated,...record,...(curated ? {name:curated.name,status:curated.status,order:curated.order,publication:'curated',gallery:curated.gallery,liveUrl:curated.liveUrl} : {}),shot:curated?.shot || seed?.shot,featureOrder:curated?.featureOrder ?? seed?.featureOrder};
     const id = repoId(item.repositoryUrl || seed?.repositoryUrl);
     const repo = id && approved.get(id) || '';
-    if (blocked.has(item.slug) || seenSlugs.has(item.slug) || (repo && (seenRepos.has(repo) || blockedRepos.has(id)))) continue;
+    // Two independently deployed YPAB products share one source repository.
+    const key = repo && /\/project-ypab$/i.test(repo) && curated ? repo + '/' + item.slug : repo;
+    if (blocked.has(item.slug) || seenSlugs.has(item.slug) || (repo && (seenRepos.has(key) || blockedRepos.has(id)))) continue;
     seenSlugs.add(item.slug);
-    if (repo) seenRepos.add(repo);
+    if (repo) seenRepos.add(key);
     published.push({...item,repositoryUrl:repo});
   }
   return { ...content, projects: published.sort((a, b) => (Number(a.order) || 0) - (Number(b.order) || 0)) };

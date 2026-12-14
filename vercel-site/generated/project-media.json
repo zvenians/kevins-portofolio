@@ -1,25 +1,26 @@
 [
   {
     "slug": "galilea-web-portal",
-    "shot": "/project-shots/galilea-web-portal.webp",
+    "shot": "/project-shots/galilea-web-portal-1440.webp",
+    "featureOrder": 4,
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea"
   },
   {
     "slug": "galilea-digital-archive",
-    "shot": "/project-shots/galilea-digital-archive.webp",
+    "shot": "/project-shots/galilea-digital-archive-1440.webp",
     "featureOrder": 6,
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea-digital-archive"
   },
   {
     "slug": "majelis-galilea",
-    "shot": "/project-shots/majelis-galilea.webp",
-    "featureOrder": 5,
+    "shot": "/project-shots/majelis-galilea-1440.webp",
+    "featureOrder": 9,
     "repositoryUrl": "https://github.com/zvenians/majelis-galilea"
   },
   {
     "slug": "naomi-rouli",
-    "shot": "/project-shots/naomi-rouli.webp",
-    "featureOrder": 1,
+    "shot": "/project-shots/naomi-rouli-1440.webp",
+    "featureOrder": 10,
     "repositoryUrl": "https://github.com/zvenians/naomirouli"
   },
   {
@@ -96,20 +97,20 @@
   },
   {
     "slug": "atlas-logistics-command-center",
-    "shot": "/project-shots/atlas-logistics-command-center.webp",
-    "featureOrder": 1,
+    "shot": "/project-shots/atlas-logistics-command-center-1440.webp",
+    "featureOrder": 5,
     "repositoryUrl": "https://github.com/zvenians/atlas-project"
   },
   {
     "slug": "digital-wedding-invitation",
-    "shot": "/project-shots/wedding-demo-live.png",
-    "featureOrder": 2,
+    "shot": "/project-shots/digital-wedding-invitation-1440.webp",
+    "featureOrder": 7,
     "repositoryUrl": "https://github.com/zvenians/wedding-demo"
   },
   {
     "slug": "bunayya-school",
-    "shot": "/project-shots/bunayya-viewport.webp",
-    "featureOrder": 3,
+    "shot": "/project-shots/bunayya-school-1440.webp",
+    "featureOrder": 8,
     "repositoryUrl": "https://github.com/zvenians/Bunayya"
   },
   {
@@ -118,20 +119,20 @@
   },
   {
     "slug": "project-konser",
-    "shot": "/project-shots/symphony-of-faith.webp",
+    "shot": "/project-shots/project-konser-1440.webp",
     "featureOrder": 0,
     "repositoryUrl": "https://github.com/zvenians/project-konser"
   },
   {
     "slug": "home-care",
     "shot": "/project-shots/home-care.webp",
-    "featureOrder": 4,
+    "featureOrder": 14,
     "repositoryUrl": "https://github.com/zvenians/home-care"
   },
   {
     "slug": "project-skripsi",
     "shot": "/project-shots/project-skripsi.webp",
-    "featureOrder": 8,
+    "featureOrder": 15,
     "repositoryUrl": "https://github.com/zvenians/project-skripsi"
   },
   {
@@ -143,9 +144,39 @@
     "repositoryUrl": "https://github.com/zvenians/kevins-portofolio"
   },
   {
+    "slug": "pokdakan-raharja-mandiri",
+    "shot": "/project-shots/pokdakan-raharja-mandiri-1440.webp",
+    "featureOrder": 1,
+    "repositoryUrl": "https://github.com/zvenians/pokdakanraharjamandiri"
+  },
+  {
+    "slug": "ypab-school-profile",
+    "shot": "/project-shots/ypab-school-profile-1440.webp",
+    "featureOrder": 2,
+    "repositoryUrl": "https://github.com/zvenians/project-ypab"
+  },
+  {
+    "slug": "ypab-academic",
+    "shot": "/project-shots/ypab-academic-1440.webp",
+    "featureOrder": 3,
+    "repositoryUrl": "https://github.com/zvenians/project-ypab"
+  },
+  {
+    "slug": "cafe-project",
+    "shot": "/project-shots/cafe-project-1440.webp",
+    "featureOrder": 11,
+    "repositoryUrl": "https://github.com/zvenians/cafe-project"
+  },
+  {
     "slug": "griseldalasut",
-    "shot": "/project-shots/griseldalasut.webp",
-    "featureOrder": 7,
+    "shot": "/project-shots/griseldalasut-1440.webp",
+    "featureOrder": 12,
     "repositoryUrl": "https://github.com/zvenians/griseldalasut"
+  },
+  {
+    "slug": "wbl-demo",
+    "shot": "/project-shots/wbl-demo-1440.webp",
+    "featureOrder": 13,
+    "repositoryUrl": "https://github.com/zvenians/wbl-demo"
   }
 ]

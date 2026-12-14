@@ -10,6 +10,7 @@ import { locales, names, translate } from './words.js';
 
 import { mountChoreography } from './choreography.js';
 import { novaPage } from './nova.js';
+import { mountGallery } from './gallery.js';
 import { caseStudy, mountCasePreview } from './cases.js';
 import { capabilities } from './capabilities.js';
 import { academicPage, mountAcademic } from './academic.js';
@@ -59,6 +60,27 @@ const flagship = [
 const demos = projects.filter(p => p.status === 'Interactive Demo');
 const publicCV = resume ? '/api/file?type=resume&download=1' : '';
 let demoIndex = 0;
+function openJump() {
+  if (document.querySelector('dialog[open]')) return;
+  const dialog=document.createElement('dialog');
+  dialog.className='quick-jump';
+  dialog.setAttribute('aria-label',t('menu'));
+  dialog.innerHTML=`<form method="dialog"><input type="search" autofocus aria-label="${t('menu')}" placeholder="${t('work')} / ${t('demos')}"><button type="button" aria-label="${t('close')}">×</button></form><nav><a href="/">${t('home')}</a>${nav()}${projects.map(p=>`<a href="/work/${encodeURIComponent(p.slug)}">${esc(p.name)}</a>`).join('')}</nav><p hidden>${t('empty')}</p>`;
+  document.body.append(dialog);
+  const links=[...dialog.querySelectorAll('a')];
+  dialog.querySelector('input').oninput=e=>{
+    const query=e.target.value.trim().toLowerCase();
+    links.forEach(a=>a.hidden=!a.textContent.toLowerCase().includes(query));
+    dialog.querySelector('p').hidden=links.some(a=>!a.hidden);
+  };
+  dialog.querySelector('form').onsubmit=e=>{e.preventDefault();links.find(a=>!a.hidden)?.click();};
+  dialog.querySelector('button').onclick=()=>dialog.close();
+  dialog.onclose=()=>dialog.remove();
+  dialog.showModal();
+}
+document.addEventListener('keydown',e=>{
+  if ((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k') {e.preventDefault();openJump();}
+});
 function projectRow(p, i) {
   return `<a class="project-row" href="/work/${encodeURIComponent(p.slug)}"><small>${String(i + 1).padStart(2, '0')}</small>${p.shot?`<img class="row-preview" src="${esc(p.shot)}" loading="lazy" width="320" height="200" alt="">`:""}<span><strong>${esc(p.name)}</strong><small>${(p.technologies || []).slice(0, 3).map(esc).join(' / ')}</small></span><b aria-hidden="true">${icon('outward')}</b></a>`;
 }
@@ -68,7 +90,7 @@ function picks() {
     const published = realProjects(projects);
     return published.length ? published.map(projectRow).join('') : '<p>'+t('workUnavailable')+'</p>';
   }
-  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-summary="${esc(p.summary)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-repo="${esc(p.repositoryUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p class="cover-summary"></p><small class="cover-stack"></small><div class="cover-links"><a data-case-link>${t('view')} ↗</a> <a data-live-link>Live website ↗</a> <a data-repo-link>GitHub ↗</a></div></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
+  return `<div class="coverflow" role="region" tabindex="0" aria-label="${t('work')}"><div class="covers">${selected.map((p,i)=>`<a class="cover" href="/work/${encodeURIComponent(p.slug)}" data-title="${esc(p.name)}" data-summary="${esc(p.summary)}" data-tech="${esc(p.technologies.join(' / '))}" data-live="${esc(p.liveUrl)}" data-status="${esc(p.status)}" ${i?'inert':''}><img loading="${i ? 'lazy' : 'eager'}" src="${esc(p.shot)}" alt="${esc(p.name)}" width="1200" height="745"></a>`).join('')}</div><div class="cover-footer"><div><strong></strong><p class="cover-summary"></p><small class="cover-stack"></small><div class="cover-links"><a data-case-link>${t('view')} ↗</a> <a data-live-link>Launch Live Demo ↗</a></div></div><div class="cover-controls"><button data-step="-1" aria-label="Previous project">←</button><output></output><button data-step="1" aria-label="Next project">→</button><select aria-label="Select project">${selected.map((p,i)=>`<option value="${i}">${esc(p.name)}</option>`).join('')}</select></div></div><progress max="${Math.max(1,selected.length-1)}" value="0"></progress></div>`;
 }
 const dataLabSlugs = ['operations-decision-workbench','research-data-preparation-studio','research-practice-toolkit','asset-field-companion','document-automation-studio','sera-commerce-operations-console'];
 function dataLab() {
@@ -109,13 +131,16 @@ function mountCatalog() {
     const item = f.get('view')==='List' ? projectRow : p=>`<a class="catalog-entry" href="/work/${encodeURIComponent(p.slug)}">${p.shot?`<img loading="lazy" src="${esc(p.shot)}" width="480" height="300" alt="">`:''}<small>${esc(p.category)}</small><strong>${esc(p.name)}</strong><p>${esc(p.summary)}</p></a>`;
     $('#catalog-results').innerHTML=rows.map(item).join('')||'<p>No matching projects.</p>';
   }
-  form.oninput=update;
+  form.oninput=()=> {
+    if(document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(update);
+    else update();
+  };
   form.onreset=()=>requestAnimationFrame(update);
   form.onsubmit=e=>e.preventDefault();
   update();
 }
 function home() {
- return `${heroMarkup(projects,t,esc)}<section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
+ return `${heroMarkup(projects,t,esc)}<section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block studio-feature">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')} ↗</a></section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
 function skillsSummary() { return toolkitMarkup(); }
 function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc,language); }
@@ -167,9 +192,6 @@ function mountProjectFolio() {
     const live = stage.querySelector('[data-live-link]');
     live.hidden = !/^https:\/\//.test(card.dataset.live);
     if (!live.hidden) live.href = card.dataset.live;
-    const repository = stage.querySelector('[data-repo-link]');
-    repository.hidden = !/^https:\/\/github\.com\//.test(card.dataset.repo);
-    if (!repository.hidden) repository.href = card.dataset.repo;
   }
   function select(index) {
     const n = Math.max(0,Math.min(cards.length-1,index));
@@ -326,9 +348,9 @@ function render() {
   document.documentElement.lang = language;
   $('.skip').textContent = t('skip');
   
-  $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
+  $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-jump aria-keyshortcuts="Control+k Meta+k" aria-label="${t('libraryFilter')}">⌘ K</button><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
 
-  $('#foot').innerHTML = `<a class="wordmark" href="/">Kevin<br><em>Simatupang.</em></a><nav>${nav()}</nav><div class="footer-links"><a href="mailto:${esc(email)}">Email ↗</a><a href="https://github.com/zvenians">GitHub ↗</a><a href="/resume">Resume ↗</a><a href="#content">Back to top ↑</a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button></div>`;
+  $('#foot').innerHTML = `<a class="wordmark" href="/">Kevin<br><em>Simatupang.</em></a><nav>${nav()}</nav><div class="footer-links"><a href="mailto:${esc(email)}">Email ↗</a><a href="/resume">Resume ↗</a><a href="#content">Back to top ↑</a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button></div>`;
   let body;
   switch (section) {
     case 'work':
@@ -387,6 +409,16 @@ function render() {
   if(!section) $('.closing').insertAdjacentHTML('beforeend',inquiry());
   if(section==='nova' || section.startsWith('nova/')) $('#bar nav').innerHTML=`<a href="/demos">← ${t('demos')}</a>`;
 
+  $('#bar [data-jump]').onclick=openJump;
+  if (section.startsWith('work/') && !$('.next-record')) {
+    const records=exhibitionProjects(projects);
+    const index=records.findIndex(p=>p.slug===section.slice(5));
+    if(index>=0 && records.length>1) {
+      const next=records[(index+1)%records.length];
+      $('#content').insertAdjacentHTML('beforeend',`<a class="next-record block" href="/work/${encodeURIComponent(next.slug)}">${t('work')} / ${esc(next.name)} ↗</a>`);
+    }
+  }
+  mountGallery();
   mountCatalog();
   const disposeCamera = mountChoreography();
   const disposeAcademic = mountAcademic(language,email);
@@ -412,14 +444,16 @@ function render() {
   if (section === 'capabilities') $('#capability-map').insertAdjacentHTML('afterend', `<aside class="academic-entry"><small>EXCEL / SPSS / DATA / DOCUMENTS</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   if (section === 'contact') $('#inquiry').closest('.flow').insertAdjacentHTML('afterend', `<aside class="academic-entry"><small>STUDENT / SUPPORT</small><h2>${t('academicSupport')}</h2><p>${t('academicLead')}</p><a class="solid" href="/academic-support">${t('academicCta')} ${icon('outward')}</a></aside>`);
   if ($('#search')) {
-    $('#search').insertAdjacentHTML('beforebegin', `<div class="library-filters" role="group" aria-label="${t('libraryFilter')}">${['all','appsGroup','excelData','researchGroup','creative'].map(key=>`<button data-library="${key}" aria-pressed="${libraryGroup===key}">${t(key)}</button>`).join('')}</div>`);
+    $('#search').insertAdjacentHTML('beforebegin', `<div class="library-filters" role="group" aria-label="${t('libraryFilter')}">${['all','webGroup','educationGroup','appsGroup','excelData','researchGroup','creativeGroup'].map(key=>`<button data-library="${key}" aria-pressed="${libraryGroup===key}">${t(key)}</button>`).join('')}</div>`);
     const search = () => {
       const q = $('#search').value.toLowerCase();
       document.querySelectorAll('.lab-directory nav a').forEach(link=>link.hidden=!(libraryGroup==='all'||libraryGroup==='excelData')||!link.textContent.toLowerCase().includes(q));
-      const types={appsGroup:['booking','commerce','commerceops','scopebuilder','fieldcompanion','attendance','archive','qualityroom'],excelData:['operations','dataprep','documents'],researchGroup:['researchtools'],creative:['morphslides','logostudio','wedding','manga']};
+      const types={webGroup:['booking','commerce','wedding'],educationGroup:['attendance','archive'],appsGroup:['commerceops','scopebuilder','fieldcompanion','qualityroom'],excelData:['operations','dataprep','documents'],researchGroup:['researchtools'],creativeGroup:['morphslides','logostudio','manga']};
       const rows = demos.filter(p => [p.name, ...p.technologies].join(' ').toLowerCase().includes(q) && (libraryGroup==='all'||types[libraryGroup]?.includes(p.visual))).sort((a,b)=>Number(b.slug==='koma-manga-reader')-Number(a.slug==='koma-manga-reader'));
       const groups=[
-        [t('creative'),types.creative],
+        [t('webGroup'),types.webGroup],
+        [t('educationGroup'),types.educationGroup],
+        [t('creativeGroup'),types.creativeGroup],
         [t('appsGroup'),types.appsGroup],
         [t('excelData'),types.excelData],
         [t('researchGroup'),types.researchGroup]

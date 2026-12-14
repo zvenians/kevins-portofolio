@@ -117,5 +117,6 @@ it('keeps the curated real projects available when the publication feed is offli
   const html=await response.text();
   expect(html).toContain('class="hero-plane plane-0"');
   expect(html).toContain('Symphony of Faith');
-  expect(html).not.toContain('GMAHK Galilea</a>');
+  expect(html).toContain('GMAHK Galilea</a>');
+  expect(html).not.toContain('href="https://github.com/zvenians/');
 });

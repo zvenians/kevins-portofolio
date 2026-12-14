@@ -20,6 +20,8 @@ export function renderIndex(section: string, content: Content) {
     section==='work'?realProjects(content.projects):
     section==='demos'?content.projects.filter(p=>p.status==='Interactive Demo'):content.projects;
   const social=`<meta property="og:type" content="website"><meta property="og:site_name" content="Kevin Simatupang"><meta property="og:image" content="${escapeHtml(image)}"><meta property="og:image:alt" content="${escapeHtml(title)}">${project?'':'<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'}<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escapeHtml(title)}"><meta name="twitter:description" content="${escapeHtml(summary)}"><meta name="twitter:image" content="${escapeHtml(image)}">`;
+  const selected=realProjects(content.projects).sort((a,b)=>Number(a.featureOrder)-Number(b.featureOrder));
+  const next=project && selected.includes(project) && selected.length>1 ? selected[(selected.indexOf(project)+1)%selected.length] : null;
   const data=JSON.stringify({
     section,labs:section==='demos'?demoRoutes.filter(route=>route.lab!==undefined):[],
     projects:project?[project]:
@@ -28,10 +30,10 @@ export function renderIndex(section: string, content: Content) {
     email:content.settings.email || 'simatupangkevin9@gmail.com',
     whatsapp:content.settings.whatsapp,
     linkedin:content.settings.linkedin
-  }).replace(/</g,'\\u003c');
+  },(key,value)=>key==='repositoryUrl'?undefined:value).replace(/</g,'\\u003c');
   const list=section==='work'||section==='demos'?pageProjects:realProjects(pageProjects);
   const homePreview=heroMarkup(content.projects,(key:string)=>translate(key,'en'),escapeHtml)+`<section class="block" id="work"><div class="heading"><h2>Real projects</h2></div>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('') || `<p>${translate('workUnavailable','en')}</p>`}</section>`;
-  const initial=project?caseStudy(project,'en',escapeHtml,(key:string)=>translate(key,'en')):
+  const initial=project?caseStudy(project,'en',escapeHtml,(key:string)=>translate(key,'en'))+(next?`<a class="next-record block" href="/work/${encodeURIComponent(next.slug)}">Next / ${escapeHtml(next.name)} ↗</a>`:''):
     section===''?homePreview:
     `<h1>${escapeHtml(pages[section] || (section.startsWith('nova/')?'NOVA Creative':'Portfolio'))}</h1><p>${escapeHtml(summary)}</p>${list.map(p=>`<p><a href="/work/${encodeURIComponent(p.slug)}">${escapeHtml(p.name)}</a></p>`).join('')}`;
   const person={ '@type':'Person',name:'Kevin Simatupang',jobTitle:'Full-stack developer',url:canonicalOrigin()+'/',sameAs:['https://github.com/zvenians'] };
