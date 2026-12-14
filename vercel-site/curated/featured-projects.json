@@ -25,7 +25,7 @@
     "challenge": "Handle venue attendance and livestream access for a hybrid charity concert.",
     "approach": "Keep reservations, payment review and ticket issuance as distinct steps.",
     "implementation": "The server checks available stock before creating a reservation. A finance review precedes ticket issuance. Demo records use a separate PostgreSQL database.",
-    "outcome": "The public concert site presents venue seats and livestream tickets in separate flows.",
+    "outcome": "The local demo supports ticket selection and checkout review. Separate test accounts opened the customer area, administrator dashboard and finance workspace using simulated records. No payment was submitted.",
     "tradeoff": "Payment review is manual. Official ticket assets, payment settings and notification integrations require separate verification before production.",
     "liveUrl": "https://symphonyoffaith.vercel.app",
     "order": 1,
@@ -98,6 +98,72 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Ticket details"
+      },
+      {
+        "path": "/project-shots/project-konser-checkout-1440.webp",
+        "route": "local sandbox /checkout",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Checkout review · desktop · local demo"
+      },
+      {
+        "path": "/project-shots/project-konser-checkout-390.webp",
+        "route": "local sandbox /checkout",
+        "viewport": [
+          390,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Checkout review · mobile · local demo"
+      },
+      {
+        "path": "/project-shots/project-konser-admin-1440.webp",
+        "route": "local sandbox /admin",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "Demo Administrator",
+        "feature": "Operations overview · desktop · local demo"
+      },
+      {
+        "path": "/project-shots/project-konser-admin-390.webp",
+        "route": "local sandbox /admin",
+        "viewport": [
+          390,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "Demo Administrator",
+        "feature": "Operations overview · mobile · local demo"
+      },
+      {
+        "path": "/project-shots/project-konser-finance-1440.webp",
+        "route": "local sandbox /admin/transactions",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "Demo Finance",
+        "feature": "Transaction review · desktop · local demo"
+      },
+      {
+        "path": "/project-shots/project-konser-finance-390.webp",
+        "route": "local sandbox /admin/transactions",
+        "viewport": [
+          390,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "Demo Finance",
+        "feature": "Transaction review · mobile · local demo"
       }
     ],
     "audience": "Concert guests",
