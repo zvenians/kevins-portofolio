@@ -36,8 +36,8 @@ export function mountGallery() {
     if(e.key==='ArrowLeft') prev.click();
     if(e.key==='ArrowRight') next.click();
   };
-  image.ontouchstart=e=>{origin=e.touches[0];};
-  image.ontouchend=e=>{
+  image.parentElement.ontouchstart=e=>{origin=e.touches[0];};
+  image.parentElement.ontouchend=e=>{
     if(!origin || viewer.classList.contains('zoomed')) return;
     const dx=e.changedTouches[0].clientX-origin.clientX;
     if(Math.abs(dx)>Math.max(50,Math.abs(e.changedTouches[0].clientY-origin.clientY))) show(current+(dx<0?1:-1));
