@@ -143,6 +143,22 @@ function mountCatalog() {
 function home() {
  return `${heroMarkup(projects,t,esc)}<section class="editorial-introduction block"><small>DESIGN / ENGINEERING / OPERATIONS</small><p>I build interfaces that make <em>complex work</em> easier to understand.</p><a href="/about">Meet the person behind the work ↗</a></section><section class="block" id="work">${heading('work')}${picks()}<a class="more" href="/work">${t('all')}</a></section><section class="block studio-feature">${heading('demos')}${brands()}<a class="more" href="/demos">${t('legacy')} ↗</a></section><section id="skills" class="block">${heading('capabilities')}${skillsSummary()}</section><section class="block" id="services">${serviceExplorer(projects,esc)}</section>`;
 }
+// Reuse measured section sizes so opening a modal does not lay out the
+// entire offscreen homepage. Leave the scroll-driven showcase uncontained.
+function deferMobileChapters() {
+  if (section || !window.ResizeObserver || !CSS.supports('content-visibility', 'auto')) return;
+  const chapters = document.querySelectorAll('#content > :is(.studio-feature,#skills,#services,.process,.bio-chapter,.closing)');
+  const observer = new ResizeObserver(entries => {
+    for (const {target, contentRect} of entries) {
+      if (contentRect.height > 0) {
+        target.style.setProperty('--chapter-height', contentRect.height + 'px');
+        target.classList.add('measured-chapter');
+      }
+    }
+  });
+  chapters.forEach(chapter => observer.observe(chapter));
+  return () => observer.disconnect();
+}
 function skillsSummary() { return toolkitMarkup(); }
 function mountSkills() { return mountToolkit(document.querySelector('#skills .engineering-toolkit'),projects,esc,language); }
 function mountProjectFolio() {
@@ -427,7 +443,8 @@ function render() {
   const disposeSkills = mountSkills();
   const disposeDemos = mountDemoTheatre();
   const disposeReveals = mountEditorialReveals();
-  dispose = () => { disposeCamera(); disposeAcademic?.(); disposeDemos(); disposeFolio(); disposeSkills(); disposeReveals(); };
+  const disposeChapters = deferMobileChapters();
+  dispose = () => { disposeCamera(); disposeAcademic?.(); disposeDemos(); disposeFolio(); disposeSkills(); disposeReveals(); disposeChapters?.(); };
   document.querySelectorAll('a[href="/edisi/skill.html"]').forEach(a => a.href = '/capabilities');
   if (section === 'demos') {
     document.querySelectorAll('.demo-panel').forEach((panel, i) => {

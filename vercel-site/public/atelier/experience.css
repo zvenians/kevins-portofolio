@@ -636,3 +636,42 @@ html .demo-theatre .demo-panel:not([hidden]) {animation:demo-cinematic-enter .62
  .proof-viewer footer{flex-wrap:wrap;justify-content:space-around}
  .proof-viewer output{order:-1;flex:0 0 100%;text-align:center;padding:6px}
 }
+
+@media screen and (max-width: 800px) {
+  #content > .measured-chapter {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--chapter-height);
+  }
+}
+
+/* Keep the masthead in normal flow so anchor jumps and keyboard focus stay clear. */
+#bar {
+  width:min(1320px,calc(100% - 32px));
+  margin:16px auto;
+  border-radius:999px;
+  padding:10px clamp(18px,2vw,32px);
+  box-shadow:0 10px 22px #15151318;
+}
+#bar nav a[href="/contact"] {
+  background:var(--paper);
+  border-radius:999px;
+  padding:11px 17px;
+  color:var(--ink);
+}
+#bar nav a[href="/contact"]:is(:hover,[aria-current]){background:var(--signal)}
+#content .spatial-hero{margin-inline:16px;border-radius:clamp(22px,3vw,48px)}
+@media(max-width:800px) {
+  #bar{width:calc(100% - 16px);margin-block:8px;padding:6px 15px;gap:5px}
+  #bar .wordmark{font-size:clamp(14px,4vw,17px)}
+  #bar [data-settings],#bar [data-menu]{white-space:nowrap}
+  #bar>div{gap:6px}
+  #content .spatial-hero{margin-inline:8px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #bar{animation:masthead-in .52s var(--curve) backwards}
+  @keyframes masthead-in{from{transform:translateY(-12px) scale(.985);opacity:.35}}
+  @media(min-width:801px){
+    .spatial-hero:before{animation:studio-light 4.8s ease-in-out forwards}
+    @keyframes studio-light{to{transform:translate3d(-3%,2%,0) rotate(16deg) scale(1.04)}}
+  }
+}
