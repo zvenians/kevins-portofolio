@@ -17,6 +17,7 @@ import { academicPage, mountAcademic } from './academic.js';
 const {
   section,
   projects,
+  directory=projects,
   labs,
   resume,
   email,
@@ -65,7 +66,7 @@ function openJump() {
   const dialog=document.createElement('dialog');
   dialog.className='quick-jump';
   dialog.setAttribute('aria-label',t('menu'));
-  dialog.innerHTML=`<form method="dialog"><input type="search" autofocus aria-label="${t('menu')}" placeholder="${t('work')} / ${t('demos')}"><button type="button" aria-label="${t('close')}">×</button></form><nav><a href="/">${t('home')}</a>${nav()}${projects.map(p=>`<a href="/work/${encodeURIComponent(p.slug)}">${esc(p.name)}</a>`).join('')}</nav><p hidden>${t('empty')}</p>`;
+  dialog.innerHTML=`<form method="dialog"><input type="search" autofocus aria-label="${t('menu')}" placeholder="${t('work')} / ${t('demos')}"><button type="button" aria-label="${t('close')}">×</button></form><nav><a href="/">${t('home')}</a>${nav()}${directory.map(p=>`<a href="/work/${encodeURIComponent(p.slug)}">${esc(p.name)}</a>`).join('')}</nav><p hidden>${t('empty')}</p>`;
   document.body.append(dialog);
   const links=[...dialog.querySelectorAll('a')];
   dialog.querySelector('input').oninput=e=>{
@@ -348,7 +349,7 @@ function render() {
   document.documentElement.lang = language;
   $('.skip').textContent = t('skip');
   
-  $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-jump aria-keyshortcuts="Control+k Meta+k" aria-label="${t('libraryFilter')}">⌘ K</button><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
+  $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-jump aria-keyshortcuts="Control+k Meta+k" aria-label="⌘ K · ${t('menu')}">⌘ K</button><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
 
   $('#foot').innerHTML = `<a class="wordmark" href="/">Kevin<br><em>Simatupang.</em></a><nav>${nav()}</nav><div class="footer-links"><a href="mailto:${esc(email)}">Email ↗</a><a href="/resume">Resume ↗</a><a href="#content">Back to top ↑</a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button></div>`;
   let body;
@@ -411,7 +412,7 @@ function render() {
 
   $('#bar [data-jump]').onclick=openJump;
   if (section.startsWith('work/') && !$('.next-record')) {
-    const records=exhibitionProjects(projects);
+    const records=directory.filter(p=>p.status==='Real Project');
     const index=records.findIndex(p=>p.slug===section.slice(5));
     if(index>=0 && records.length>1) {
       const next=records[(index+1)%records.length];

@@ -193,7 +193,7 @@ body{background:var(--bg)}.block{padding-block:clamp(76px,9.5vw,154px)}.block+.b
 }
 @keyframes ks-brief-arrive{from{opacity:.75;transform:translateY(12px)}to{opacity:1;transform:none}}
 #content #inquiry .brief-edition{
- display:block;margin:22px 0 10px;color:#68796f;
+ display:block;margin:22px 0 10px;color:#455548;
  font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.12em
 }
 #content #inquiry .brief-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
@@ -624,3 +624,15 @@ html .demo-theatre .demo-panel:not([hidden]) {animation:demo-cinematic-enter .62
 .quick-jump a:is(:hover,:focus-visible){background:var(--ink);color:white}
 @media(max-width:1220px){#bar [data-jump]{display:none}}
 @media(prefers-reduced-motion:reduce){#content .catalog-entry img{transition:none}}
+
+#content .studio-feature .demo-tabs button[aria-selected=false] :is(strong,small,span){color:#f6f5ef}
+
+.proof-viewer button{min-height:44px}
+.proof-viewer.zoomed img{max-width:none}
+.proof-viewer footer{background:#151513;color:white}
+.proof-viewer output{overflow-wrap:anywhere}
+@media(max-width:520px){
+ .proof-viewer>div{height:62dvh}
+ .proof-viewer footer{flex-wrap:wrap;justify-content:space-around}
+ .proof-viewer output{order:-1;flex:0 0 100%;text-align:center;padding:6px}
+}

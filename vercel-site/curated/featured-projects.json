@@ -76,6 +76,28 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Tickets"
+      },
+      {
+        "path": "/project-shots/project-konser-donate.webp",
+        "route": "https://symphonyoffaith.vercel.app/donate",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Donate"
+      },
+      {
+        "path": "/project-shots/project-konser-ticket-detail.webp",
+        "route": "https://symphonyoffaith.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Ticket details"
       }
     ],
     "audience": "Concert guests",
@@ -155,6 +177,50 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Tentang"
+      },
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-artikel.webp",
+        "route": "https://pokdakanraharjamandiri.online/artikel",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Artikel"
+      },
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-fasilitas.webp",
+        "route": "https://pokdakanraharjamandiri.online/fasilitas",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Fasilitas"
+      },
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-kerja-sama-pengajuan.webp",
+        "route": "https://pokdakanraharjamandiri.online/kerja-sama/pengajuan",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Pengajuan kerja sama"
+      },
+      {
+        "path": "/project-shots/pokdakan-raharja-mandiri-pencarian.webp",
+        "route": "https://pokdakanraharjamandiri.online/pencarian",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Pencarian"
       }
     ],
     "shot": "/project-shots/pokdakan-raharja-mandiri-1440.webp",
@@ -269,6 +335,17 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Spmb"
+      },
+      {
+        "path": "/project-shots/ypab-school-profile-spmb-status.webp",
+        "route": "https://sekolahadventbalikpapan.vercel.app/spmb/status/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Status SPMB"
       }
     ],
     "shot": "/project-shots/ypab-school-profile-1440.webp",
@@ -386,6 +463,39 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/galilea-web-portal-pusat-ibadah.webp",
+        "route": "https://gmahk-galilea.vercel.app/#today",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Pusat Ibadah"
+      },
+      {
+        "path": "/project-shots/galilea-web-portal-lagu-sion.webp",
+        "route": "https://gmahk-galilea.vercel.app/#hymnal",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Lagu Sion"
+      },
+      {
+        "path": "/project-shots/galilea-web-portal-reader.webp",
+        "route": "https://gmahk-galilea.vercel.app/#hymnal",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Hymn reader"
       }
     ],
     "shot": "/project-shots/galilea-web-portal-1440.webp",
@@ -443,6 +553,39 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/atlas-logistics-command-center-fleet-dashboard.webp",
+        "route": "https://atlas-project-blond.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Operations dashboard"
+      },
+      {
+        "path": "/project-shots/atlas-logistics-command-center-live-map.webp",
+        "route": "https://atlas-project-blond.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Fleet map · simulation"
+      },
+      {
+        "path": "/project-shots/atlas-logistics-command-center-three-d.webp",
+        "route": "https://atlas-project-blond.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "3D camera · simulation"
       }
     ],
     "shot": "/project-shots/atlas-logistics-command-center-1440.webp",
@@ -515,6 +658,17 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/galilea-digital-archive-upload.webp",
+        "route": "https://drive-galilea.vercel.app/upload",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Upload access"
       }
     ],
     "audience": "Archive visitors",
@@ -585,6 +739,17 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/digital-wedding-invitation-i-sample-invitation.webp",
+        "route": "https://wedding-demo-kevins.vercel.app/i/sample-invitation",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Sample invitation"
       }
     ],
     "audience": "Invited guests",
@@ -686,6 +851,28 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Bunayya Ii"
+      },
+      {
+        "path": "/project-shots/bunayya-school-learning.webp",
+        "route": "https://bunayya-eight.vercel.app/#learning",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Learning"
+      },
+      {
+        "path": "/project-shots/bunayya-school-english.webp",
+        "route": "https://bunayya-eight.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "English interface"
       }
     ],
     "audience": "Prospective families",
@@ -914,6 +1101,39 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Visit"
+      },
+      {
+        "path": "/project-shots/cafe-project-brew-recipes.webp",
+        "route": "https://cafe-keren.vercel.app/#brew-recipes",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Brew Recipes"
+      },
+      {
+        "path": "/project-shots/cafe-project-coffee-filter.webp",
+        "route": "https://cafe-keren.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Non-coffee filter"
+      },
+      {
+        "path": "/project-shots/cafe-project-drink.webp",
+        "route": "https://cafe-keren.vercel.app/",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Cart with selected item"
       }
     ],
     "shot": "/project-shots/cafe-project-1440.webp",
@@ -1047,7 +1267,7 @@
     "challenge": "Readers need to locate reports by year and category.",
     "approach": "Combine a public index with a separate editorial approval workflow.",
     "implementation": "FastAPI serves the public interface and SQLite stores editorial state.",
-    "outcome": "The local prototype supports browsing and filtering documents.",
+    "outcome": "In a temporary local sandbox, the administrator, corporate editor, investor editor and reviewer each signed in and opened the studio. The public site does not provide these test accounts.",
     "tradeoff": "Unofficial local demonstration. No company endorsement or public CMS access.",
     "slug": "wbl-demo",
     "name": "WBL Demo",
@@ -1083,6 +1303,105 @@
         "date": "2026-12-14",
         "role": "public",
         "feature": "Mobile"
+      },
+      {
+        "path": "/project-shots/wbl-demo-company.webp",
+        "route": "local sandbox /company",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Company"
+      },
+      {
+        "path": "/project-shots/wbl-demo-developments.webp",
+        "route": "local sandbox /developments",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Developments"
+      },
+      {
+        "path": "/project-shots/wbl-demo-documents.webp",
+        "route": "local sandbox /documents",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Documents"
+      },
+      {
+        "path": "/project-shots/wbl-demo-governance.webp",
+        "route": "local sandbox /governance",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Governance"
+      },
+      {
+        "path": "/project-shots/wbl-demo-investors-stock.webp",
+        "route": "local sandbox /investors/stock",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Investors Stock"
+      },
+      {
+        "path": "/project-shots/wbl-demo-investors.webp",
+        "route": "local sandbox /investors",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Investors"
+      },
+      {
+        "path": "/project-shots/wbl-demo-news.webp",
+        "route": "local sandbox /news",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "News"
+      },
+      {
+        "path": "/project-shots/wbl-demo-sustainability.webp",
+        "route": "local sandbox /sustainability",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "public",
+        "feature": "Sustainability"
+      },
+      {
+        "path": "/project-shots/wbl-demo-editor.webp",
+        "route": "local sandbox /studio",
+        "viewport": [
+          1440,
+          900
+        ],
+        "date": "2026-12-14",
+        "role": "Corporate Editor",
+        "feature": "Corporate editor · local test data"
       }
     ],
     "shot": "/project-shots/wbl-demo-1440.webp",

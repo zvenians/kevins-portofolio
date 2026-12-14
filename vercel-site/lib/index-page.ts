@@ -24,6 +24,7 @@ export function renderIndex(section: string, content: Content) {
   const next=project && selected.includes(project) && selected.length>1 ? selected[(selected.indexOf(project)+1)%selected.length] : null;
   const data=JSON.stringify({
     section,labs:section==='demos'?demoRoutes.filter(route=>route.lab!==undefined):[],
+    directory:[...selected,...content.projects.filter(p=>p.status==='Interactive Demo')].map(({name,slug,status})=>({name,slug,status})),
     projects:project?[project]:
       ['contact','academic-support','404','nova'].includes(section)||section.startsWith('nova/')?[]:pageProjects,
     resume:section==='resume'?content.resume:null,

@@ -1,11 +1,18 @@
 export function mountGallery() {
   const gallery = document.querySelector('.record-gallery');
   if (!gallery) return;
+  const labels = {
+    en:['Project images','Previous','Next','Zoom','Close'],
+    id:['Gambar proyek','Sebelumnya','Berikutnya','Perbesar','Tutup'],
+    fr:['Images du projet','Précédente','Suivante','Zoom','Fermer'],
+    es:['Imágenes del proyecto','Anterior','Siguiente','Zoom','Cerrar']
+  };
+  const [title,back,forward,magnify,dismiss]=labels[document.documentElement.lang] || labels.en;
   const photos = [...gallery.querySelectorAll('[data-photo]')];
   const viewer = document.createElement('dialog');
   viewer.className = 'proof-viewer';
-  viewer.setAttribute('aria-label','Project images');
-  viewer.innerHTML = `<div><img alt=""></div><footer><button aria-label="Previous">←</button><output aria-live="polite"></output><button aria-label="Next">→</button><button aria-label="Zoom" aria-pressed="false">±</button><button aria-label="Close" autofocus>×</button></footer>`;
+  viewer.setAttribute('aria-label',title);
+  viewer.innerHTML = `<div><img alt=""></div><footer><button aria-label="${back}">←</button><output aria-live="polite"></output><button aria-label="${forward}">→</button><button aria-label="${magnify}" aria-pressed="false">±</button><button aria-label="${dismiss}" autofocus>×</button></footer>`;
   gallery.append(viewer);
   const image = viewer.querySelector('img');
   const [prev,next,zoom,close] = viewer.querySelectorAll('button');
