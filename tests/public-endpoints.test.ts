@@ -3,7 +3,7 @@ import { NextRequest } from 'next/server';
 import { POST as inquiry } from '../vercel-site/app/api/inquiry/route';
 import { POST as events } from '../vercel-site/app/api/events/route';
 import { GET as file } from '../vercel-site/app/api/file/route';
-import { GET as page } from '../vercel-site/app/[[...path]]/route';
+import { GET as page } from '../vercel-site/app/edition/[...segments]/route';
 import sitemap from '../vercel-site/app/sitemap';
 import { publicPage } from '../vercel-site/lib/public-response';
 
@@ -70,12 +70,12 @@ it('blocks unpublished resume and performs no file request after revocation',asy
   const fetch=vi.fn().mockResolvedValue(Response.json({projects:[],settings:{},resume:null}));
   vi.stubGlobal('fetch',fetch);
   const response=await file(new NextRequest(origin+'/api/file?type=resume&download=1'));
-  expect(response.status).toBe(404);
+  expect(response.status).toBe(410);
   expect(response.headers.get('cache-control')).toContain('no-store');
-  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(fetch).not.toHaveBeenCalled();
 });
 
-it('streams only the verified published PDF and stops immediately after unpublish',async()=>{
+it('never republishes the personal PDF even when the owner feed still lists it',async()=>{
   const pdf=Buffer.from('%PDF-1.4\n%%EOF\n');
   const published={projects:[],settings:{},resume:{name:'Portfolio CV.pdf',uploadedAt:'2026-11-01'}};
   const fetch=vi.fn().mockResolvedValueOnce(Response.json(published))
@@ -84,11 +84,9 @@ it('streams only the verified published PDF and stops immediately after unpublis
   vi.stubGlobal('fetch',fetch);
   const request=new NextRequest(origin+'/api/file?type=resume&download=1');
   const available=await file(request);
-  expect(available.status).toBe(200);
-  expect(available.headers.get('content-disposition')).toBe('attachment; filename="Portfolio CV.pdf"');
-  expect(Buffer.from(await available.arrayBuffer())).toEqual(pdf);
-  expect((await file(request)).status).toBe(404);
-  expect(fetch).toHaveBeenCalledTimes(3);
+  expect(available.status).toBe(410);
+  expect(available.headers.has('content-disposition')).toBe(false);
+  expect(fetch).not.toHaveBeenCalled();
 });
 
 it('enforces CSP on public HTML without caching revocable records',()=>{
@@ -103,7 +101,7 @@ it('enforces CSP on public HTML without caching revocable records',()=>{
 it('uses the verified public domain for canonical URLs, Open Graph and the sitemap',async()=>{
   vi.stubEnv('PORTFOLIO_CANONICAL_ORIGIN',undefined);
   vi.stubGlobal('fetch',vi.fn(async()=>Response.json({projects:[],settings:{},resume:null})));
-  const response=await page(new NextRequest(origin+'/about'),{params:Promise.resolve({path:['about']})});
+  const response=await page(new NextRequest(origin+'/about'),{params:Promise.resolve({segments:['en','about']})});
   const html=await response.text();
   expect(html).toContain('<link rel="canonical" href="https://kevins-porfolio.my.id/about">');
   expect(html).toContain('<meta property="og:url" content="https://kevins-porfolio.my.id/about">');
@@ -113,9 +111,10 @@ it('uses the verified public domain for canonical URLs, Open Graph and the sitem
 it('keeps the curated real projects available when the publication feed is offline',async()=>{
   vi.spyOn(console,'warn').mockImplementation(()=>{});
   vi.stubGlobal('fetch',vi.fn(async()=>new Response(null,{status:503})));
-  const response=await page(new NextRequest(origin),{params:Promise.resolve({})});
+  const response=await page(new NextRequest(origin),{params:Promise.resolve({segments:['en','work']})});
   const html=await response.text();
-  expect(html).toContain('class="hero-plane plane-0"');
+  expect(fetch).not.toHaveBeenCalled();
+  expect(html).toContain('class="collection grid"');
   expect(html).toContain('Symphony of Faith');
   expect(html).toContain('GMAHK Galilea</a>');
   expect(html).toContain('Cafe Project</a>');

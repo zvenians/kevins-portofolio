@@ -8,9 +8,9 @@ const mobile=read('vercel-site/public/atelier/mobile-ui.css');
 const words=read('vercel-site/public/atelier/words.js');
 const render=read('vercel-site/lib/index-page.ts');
 describe('2026 cinematic completion contract',()=>{
- it('renders the full surname on the server before animation',()=>{
+ it('renders the studio brand on the server before animation',()=>{
     expect(render).toContain('heroMarkup(content.projects');
-    expect(read('vercel-site/public/atelier/spatial-hero.js')).toContain('<span><em>Simatupang</em></span>');
+    expect(read('vercel-site/lib/edition.ts')).toContain('<span>ksyncode</span>');
     expect(css).toContain('transform-style:preserve-3d');
     expect(css).toContain('font-size:clamp(48px,12vw,82px)');
   });

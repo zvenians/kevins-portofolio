@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { publicContent } from '../../../lib/content';
+import { projects } from '../../../lib/catalogue';
 
 export const runtime = 'nodejs';
 const headers = { 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' };
@@ -8,13 +8,11 @@ const headers = { 'cache-control': 'private, no-store', 'x-content-type-options'
 export async function GET(_: Request, context: { params: Promise<{ filename:string }> }) {
   const { filename } = await context.params;
   if (!/^[a-z0-9-]+\.(?:webp|png)$/.test(filename)) return new Response(null,{status:404,headers});
-  const content = await publicContent();
-  const shot = filename === 'bunayya-school.png' ? 'bunayya-viewport.webp' : filename;
-  if (!content.projects.some(project=>project.shot === '/project-shots/'+shot && (content.contentSource === 'live' || project.publication === 'curated'))) {
+  if (!projects.some(p=>p.gallery.some(g=>g.variants.some(v=>v.file===filename)))) {
     return new Response(null,{status:404,headers});
   }
   try {
     const bytes = await readFile(path.join(process.cwd(),'controlled-shots',filename));
-    return new Response(new Uint8Array(bytes),{headers:{...headers,'content-type':filename.endsWith('.png')?'image/png':'image/webp'}});
+    return new Response(new Uint8Array(bytes),{headers:{...headers,'cache-control':'public, max-age=0, s-maxage=60, must-revalidate','content-type':filename.endsWith('.png')?'image/png':'image/webp'}});
   } catch { return new Response(null,{status:404,headers}); }
 }

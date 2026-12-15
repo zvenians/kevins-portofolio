@@ -1,0 +1,167 @@
+[
+  {
+    "slug": "project-konser",
+    "name": "Symphony of Faith",
+    "technologies": [
+      "Next.js",
+      "PostgreSQL",
+      "TypeScript"
+    ],
+    "liveUrl": "https://symphonyoffaith.vercel.app"
+  },
+  {
+    "slug": "naomi-rouli",
+    "name": "Naomi Rouli",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Firebase Hosting"
+    ],
+    "liveUrl": "https://naomirouli.web.app"
+  },
+  {
+    "slug": "digital-wedding-invitation",
+    "name": "Wedding Demo",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Motion"
+    ],
+    "liveUrl": "https://wedding-demo-kevins.vercel.app/"
+  },
+  {
+    "slug": "bunayya-school",
+    "name": "Bunayya",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Vercel"
+    ],
+    "liveUrl": "https://bunayya-eight.vercel.app"
+  },
+  {
+    "slug": "home-care",
+    "name": "Home Care",
+    "technologies": [
+      "Laravel",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://home-care-zvenians.vercel.app"
+  },
+  {
+    "slug": "majelis-galilea",
+    "name": "Majelis Jemaat Galilea",
+    "technologies": [
+      "JavaScript",
+      "Google Apps Script",
+      "Google Sheets",
+      "Vercel",
+      "Google Drive"
+    ],
+    "liveUrl": "https://majelis-galilea.vercel.app"
+  },
+  {
+    "slug": "galilea-digital-archive",
+    "name": "GMAHK Galilea Digital Archive",
+    "technologies": [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Firebase",
+      "Google Drive API"
+    ],
+    "liveUrl": "https://drive-galilea.vercel.app"
+  },
+  {
+    "slug": "griseldalasut",
+    "name": "Griselda Lasut \u00e2\u20ac\u201d Profile & Portfolio",
+    "technologies": [
+      "HTML",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://griseldalasut.vercel.app/"
+  },
+  {
+    "slug": "project-skripsi",
+    "name": "Fasilitas UNAI",
+    "technologies": [
+      "Laravel",
+      "Vue",
+      "Vite",
+      "GSAP",
+      "MySQL"
+    ],
+    "liveUrl": "https://project-skripsi-kevin.vercel.app"
+  },
+  {
+    "slug": "pokdakan-raharja-mandiri",
+    "name": "POKDAKAN Raharja Mandiri",
+    "technologies": [
+      "Next.js",
+      "TypeScript"
+    ],
+    "liveUrl": "https://pokdakanraharjamandiri.vercel.app"
+  },
+  {
+    "slug": "ypab-school-profile",
+    "name": "YPAB School Profile",
+    "technologies": [
+      "HTML",
+      "JavaScript",
+      "Python"
+    ],
+    "liveUrl": "https://sekolahadventbalikpapan.vercel.app"
+  },
+  {
+    "slug": "galilea-web-portal",
+    "name": "GMAHK Galilea",
+    "technologies": [
+      "JavaScript",
+      "Apps Script"
+    ],
+    "liveUrl": "https://gmahk-galilea.vercel.app"
+  },
+  {
+    "slug": "atlas-logistics-command-center",
+    "name": "ATLAS",
+    "technologies": [
+      "JavaScript",
+      "WebGL"
+    ],
+    "liveUrl": "https://atlas-project-blond.vercel.app"
+  },
+  {
+    "slug": "cafe-project",
+    "name": "Cafe Project",
+    "technologies": [
+      "HTML",
+      "JavaScript"
+    ],
+    "liveUrl": "https://cafe-keren.vercel.app"
+  },
+  {
+    "slug": "ypab-academic",
+    "name": "YPAB Academic System",
+    "technologies": [
+      "Rust",
+      "SQL"
+    ],
+    "liveUrl": "https://nilai-ypab.vercel.app/akademik/"
+  },
+  {
+    "slug": "ypab-spmb",
+    "name": "YPAB SPMB",
+    "technologies": [
+      "HTML",
+      "JavaScript"
+    ],
+    "liveUrl": "https://sekolahadventbalikpapan.vercel.app/spmb/"
+  }
+]

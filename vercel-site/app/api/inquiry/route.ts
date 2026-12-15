@@ -33,16 +33,16 @@ export async function POST(request: Request): Promise<Response> {
     return reply(400,'INVALID_JSON');
   }
   const brief=Object.fromEntries(fields.map(field=>[field,clean(raw[field],field==='scope'?2500:160)])) as Brief;
-  if(fields.some(field=>!brief[field])) return reply(400,'INCOMPLETE_BRIEF');
+  if(fields.some(field=>!brief[field] && (!['budget','time'].includes(field) || (raw[field]!==undefined && raw[field]!=='')))) return reply(400,'INCOMPLETE_BRIEF');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(brief.email)) return reply(400,'INVALID_EMAIL');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(brief.time) || !Number.isFinite(Date.parse(brief.time))
-    || new Date(brief.time).toISOString().slice(0,10) !== brief.time) return reply(400,'INVALID_DATE');
+  if (brief.time && (!/^\d{4}-\d{2}-\d{2}$/.test(brief.time) || !Number.isFinite(Date.parse(brief.time))
+    || new Date(brief.time).toISOString().slice(0,10) !== brief.time)) return reply(400,'INVALID_DATE');
   brief.email = brief.email.toLowerCase();
   const apiKey=process.env.RESEND_API_KEY;
   const from=process.env.INQUIRY_FROM_EMAIL;
   const to=process.env.INQUIRY_TO_EMAIL;
   if(!apiKey || !from || !to) return reply(503,'MAIL_NOT_CONFIGURED');
-  const text=['New portfolio project inquiry','',...fields.map(field=>`${field.toUpperCase()}\n${brief[field]}`)].join('\n\n');
+  const text=['New ksyncode project inquiry','',...fields.map(field=>`${field.toUpperCase()}\n${brief[field]}`)].join('\n\n');
   try {
     await enforceRateLimit(request,'inquiry',5,600);
     // The same normalized brief yields the same delivery key across instances.
@@ -52,7 +52,7 @@ export async function POST(request: Request): Promise<Response> {
       headers:{Authorization:`Bearer ${apiKey}`,'Content-Type':'application/json','Idempotency-Key':idempotencyKey},
       body:JSON.stringify({
         from,to:[to],reply_to:brief.email,
-        subject:`Portfolio inquiry — ${brief.type.slice(0,75)}`,
+        subject:`ksyncode inquiry — ${brief.type.slice(0,75)}`,
         text
       }),
       signal:AbortSignal.timeout(8500)
