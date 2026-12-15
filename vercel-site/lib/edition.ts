@@ -1,3 +1,4 @@
+import selection from "../curated/featured-projects.json";
 import { projects, languages, genres, demos, type Entry } from "./catalogue";
 import { services, stack, processSteps } from "./chapters";
 import { escapeHtml as e } from "./content";
@@ -9,6 +10,7 @@ const labels: Record<string, string> = {
   services: "Services|Layanan|Services|Servicios",
   about: "About|Tentang|À propos|Estudio",
   lab: "Lab",
+  "academic-support": "Academic Support|Dukungan Akademik|Soutien universitaire|Apoyo académico",
   contact: "Contact|Kontak|Contact|Contacto",
   process: "Process|Proses|Méthode|Proceso",
   capabilities: "Capabilities|Keahlian|Compétences|Capacidades",
@@ -65,6 +67,7 @@ export function render(lang: string, path: string) {
       "services",
       "about",
       "lab",
+      "academic-support",
       ...(full ? ["process", "capabilities", "contact"] : []),
     ]
       .map(
@@ -96,7 +99,7 @@ export function render(lang: string, path: string) {
     return `<img draggable="false" width="${v.w}" height="${v.h}" src="/project-shots/${v.file}" srcset="${a.map((x) => "/project-shots/" + x.file + " " + x.w + "w").join(",")}" sizes="${size}" alt="${e(p.name)} · ${e(p.gallery[i].label)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
   };
   const card = (p: Entry, i: number) =>
-    `<article data-id="${p.slug}" data-genre="${p.genre}" style="--tone:${p.tint}"><a class="shot" href="${u("work/" + p.slug)}">${img(p, 0, page === "work" && i === 0)}</a><div class="caption"><small>${number(p.i + 1)} / ${t(genres[p.genre])}</small><h3><a href="${u("work/" + p.slug)}">${e(p.name)}</a></h3><p>${e(t(p.problem))}</p><div class="links"><a href="${u("work/" + p.slug)}">${detail} →</a>${action(p)}</div></div></article>`;
+    `<article data-id="${p.slug}" data-genre="${p.genre}" style="--tone:${p.tint}"><a class="shot" href="${u("work/" + p.slug)}">${img(p, 0, page === "work" && i === 0)}</a><div class="caption"><small>${number((page === "home" ? i : p.i) + 1)} / ${t(genres[p.genre])}</small><h3><a href="${u("work/" + p.slug)}">${e(p.name)}</a></h3><p>${e(t(p.problem))}</p><div class="links"><a href="${u("work/" + p.slug)}">${detail} →</a>${action(p)}</div></div></article>`;
   const work = `<div class="tools"><div>${["Exhibition|Pameran|Exposition|Exposición", "Grid|Kisi|Grille|Cuadrícula", "Index|Indeks|Index|Índice"].map((l, i) => `<button data-view="${i}">${t(l)}</button>`).join("")}</div><input type="search" aria-label="${t("Search|Cari|Rechercher|Buscar")}" placeholder="${t("Search|Cari|Rechercher|Buscar")}…"><select aria-label="${t("Category|Kategori|Catégorie|Categoría")}"><option value="">${t("All|Semua|Tous|Todo")}</option>${genres.map((g, i) => `<option value="${i}">${t(g)}</option>`).join("")}</select></div><section class="collection grid">${projects.map(card).join("")}</section><div class="controls" hidden><button data-move="-1" aria-label="${t("Previous|Sebelumnya|Précédent|Anterior")}">←</button><output></output><button data-move="1" aria-label="${t("Next|Berikutnya|Suivant|Siguiente")}">→</button></div><p hidden role="status">${t("No matches|Tidak ada hasil|Aucun résultat|Sin resultados")}</p>`;
   function study(p: Entry) {
     const next = projects[(projects.indexOf(p) + 1) % projects.length];
@@ -137,12 +140,17 @@ export function render(lang: string, path: string) {
       "Visual communication|Komunikasi visual|Communication visuelle|Comunicación visual",
     Websites: "Websites|Situs web|Sites web|Sitios web",
   };
-  const lab = `<section class="experiments">${Array.from(
+  const support = "academic-support";
+  const consult = t("Start a consultation|Mulai konsultasi|Demander conseil|Iniciar consulta");
+  const guidance = t("Bring a research question, a dataset or a piece of code. Get guidance on your next step.|Bawa pertanyaan riset, data, atau kode Anda. Diskusikan langkah berikutnya bersama kami.|Une question de recherche, des données ou du code ? Parlons de la prochaine étape.|¿Una pregunta de investigación, datos o código? Hablemos del siguiente paso.");
+  const invitation = `<section class="ink mentoring">${heading(support, "06")}<div><p>${guidance}</p>${cta(support, consult)}</div></section>`;
+  const first = demos[0];
+  const lab = `<section class="experiments">${first ? `<figure class="monitor"><small>ksyncode / Lab</small><a href="/work/${first.slug}?launch=1"><img alt="" width="800" height="500" loading="lazy" src="${e(first.shot)}"><span>${e(first.name)} ↗</span></a></figure>` : ""}<section class="playlist">${Array.from(
     new Set(demos.map((d) => d.category)),
   )
     .map(
-      (category) =>
-        `<div><h3>${e(t(groups[category] || category))}</h3>${demos
+      (category, i) =>
+        `<div><small>${number(i+1)} /</small><h3>${e(t(groups[category] || category))}</h3>${demos
           .filter((d) => d.category === category)
           .map(
             (d) =>
@@ -152,7 +160,7 @@ export function render(lang: string, path: string) {
     )
     .join(
       "",
-    )}<div><a href="/demos#library">${t("Full library|Pustaka lengkap|Bibliothèque|Biblioteca")} ↗</a><a href="/nova">NOVA ↗</a><a href="/academic-support">${t("Academic support|Dukungan akademik|Aide scolaire|Apoyo académico")} ↗</a></div></section>`;
+    )}<div><a href="/demos#library">${t("Full library|Pustaka lengkap|Bibliothèque|Biblioteca")} ↗</a><a href="/nova">NOVA ↗</a><a href="${u(support)}">${t(labels[support])} ↗</a></div></section></section>`;
 
   const contact = `<form method="post" action="/api/inquiry">${[
     ["name", "Name|Nama|Nom|Nombre", "text"],
@@ -186,21 +194,23 @@ export function render(lang: string, path: string) {
       "",
     )}<datalist id="categories">${["Company profile|Profil perusahaan|Profil d’entreprise|Perfil de empresa", "School website|Situs sekolah|Site scolaire|Sitio escolar", "Information system|Sistem informasi|Système d’information|Sistema de información", "Dashboard|Dasbor|Tableau de bord|Panel", "E-commerce", "Automation|Otomatisasi|Automatisation|Automatización", "Creative website|Situs kreatif|Site créatif|Sitio creativo", "Other|Lainnya|Autre|Otro"].map((x) => `<option value="${t(x)}"></option>`).join("")}</datalist><details><summary>${t("Budget & timing (optional)|Biaya dan jadwal (opsional)|Budget et délai (facultatif)|Presupuesto y plazo (opcional)")}</summary><label>${t("Budget range|Kisaran anggaran|Budget|Presupuesto")}<input name="budget" maxlength="160"></label><label>${t("Target date|Tanggal target|Date cible|Fecha prevista")}<input name="time" type="date"></label></details><p>${t("Used to answer your inquiry. Leave out passwords and private records.|Data digunakan untuk menjawab pertanyaan. Jangan sertakan sandi atau catatan pribadi.|Pour répondre à votre demande. Évitez mots de passe et données privées.|Para responder a tu consulta. Omite claves y datos privados.")}</p><button class="cta">${t("Send inquiry|Kirim permintaan|Envoyer|Enviar")} ↗</button><output data-ok="${t("Sent|Terkirim|Envoyé|Enviado")}" data-error="${t("Not sent. Retry or contact us on WhatsApp.|Belum terkirim. Coba lagi atau hubungi melalui WhatsApp.|Échec. Réessayez ou utilisez WhatsApp.|No enviado. Reintenta o usa WhatsApp.")}"></output></form>`;
   const about = `<section class="intro"><small>ksyncode / Indonesia</small><p>${intro}</p></section>`;
-  const featured = [7, 0, 13, 12]
-    .map((i) => projects.find((p) => p.i === i))
+  const priority = ["project-konser", "galilea-web-portal", "pokdakan-raharja-mandiri"];
+  const featured = [...new Set([...priority, ...selection.map((p) => p.slug)])]
+    .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is Entry => !!p);
   const flow = `<div class="flow"><svg viewBox="0 0 900 100" preserveAspectRatio="none" aria-hidden="true">${[12, 50, 88].map((y) => `<path pathLength="1" d="M0 ${y} H200 Q241 ${y} 280 50 H580 Q630 50 700 ${y} H900"/>`).join("")}</svg>${["Input|Masukan|Entrée|Entrada", "Processing|Pemrosesan|Traitement|Procesamiento", "Integration|Integrasi|Intégration|Integración", "Product|Produk|Produit|Producto"].map((l) => `<small>${t(l)}</small>`).join("")}</div>`;
-  const scenes = featured
+  const hero = featured.slice(0, 4);
+  const scenes = hero
     .map(
       (p, i) =>
         `<a class="panel" data-id="${p.slug}" href="${u("work/" + p.slug)}" style="--i:${i};--tone:${p.tint}"><div>${img(p, 0, i === 0, i ? "35vw" : "(max-width:700px) 80vw, 46vw")}</div><small>${number(i + 1)} / ${e(p.name.split(" —")[0])} ↗</small></a>`,
     )
     .join("");
   const rack = `<div class="rack">${scenes}</div>`;
-  const home = `<div class="reel"><section class="hero"><div class="type"><small>Digital Development<br>&amp; Creative Engineering</small><h1><span><b>Beyond</b></span><span><b><em>the</em> Interface<i>.</i></b></span></h1><div class="links">${cta("work", t("Explore work|Jelajahi karya|Voir les projets|Ver proyectos"))}<a href="${u("contact")}">${start} ↗</a></div></div>${rack}<div class="rail"><a href="#selected">↓ &nbsp; ${t("Selected work|Karya pilihan|Sélection|Selección")}</a>${featured.map((p, i) => `<button data-film="${i}" aria-pressed="${!i}">${img(p, 0, false, "80px")}<small>${number(i + 1)} / ${e(p.name.split(" —")[0])}</small></button>`).join("")}</div></section></div><div class="ink" id="selected"><div class="showhead">${heading("work", "01")}${cta("work", t("All projects|Semua proyek|Tous les projets|Todos los proyectos") + " (" + projects.length + ")")}</div><div class="runway"><section class="frames">${featured.map(card).join("")}</section></div></div>${about}${flow}${heading("services", "02")}${list(
+  const home = `<div class="reel"><section class="hero"><div class="type"><small>Digital Development<br>&amp; Creative Engineering</small><h1><span><b>Beyond</b></span><span><b><em>the</em> Interface<i>.</i></b></span></h1><div class="links">${cta("work", t("Explore work|Jelajahi karya|Voir les projets|Ver proyectos"))}<a href="${u("contact")}">${start} ↗</a></div></div>${rack}<div class="rail"><a href="#selected">↓ &nbsp; ${t("Selected work|Karya pilihan|Sélection|Selección")}</a>${hero.map((p, i) => `<button data-film="${i}" aria-pressed="${!i}">${img(p, 0, false, "80px")}<small>${number(i + 1)} / ${e(p.name.split(" —")[0])}</small></button>`).join("")}</div></section></div><div class="ink" id="selected"><div class="showhead">${heading("work", "01")}${cta("work", t("All projects|Semua proyek|Tous les projets|Todos los proyectos") + " (" + projects.length + ")")}</div><div class="runway" style="--changes:${Math.max(1,featured.length-1)}"><section class="frames">${featured.map(card).join("")}</section></div></div>${about}${flow}${heading("services", "02")}${list(
     "services",
     services.map(([a, b]) => [a, b]),
-  )}${heading("capabilities", "03")}${list("capabilities", stack)}<div class="ink">${heading("process", "04")}${list("process", processSteps)}</div>${heading("lab", "05")}${lab}`;
+  )}${heading("capabilities", "03")}${list("capabilities", stack)}<div class="ink">${heading("process", "04")}${list("process", processSteps)}</div>${heading("lab", "05")}${lab}${invitation}`;
   const body =
     page === "home"
       ? home
@@ -225,11 +235,12 @@ export function render(lang: string, path: string) {
                   list("process", processSteps) +
                   heading("capabilities", "02") +
                   list("capabilities", stack),
+                [support]: `<p class="guide">${guidance}</p><div id="academic-app"><a href="https://wa.me/6287810933977">${consult} ↗</a></div>`,
                 contact,
                 lab,
                 process: list("process", processSteps),
               } as Record<string, string>
             )[page]
           }`;
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">${languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${canonicalOrigin() + url(l, path)}">`).join("")}<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${social}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${social}"><meta name="theme-color" content="#f2f1e9"><link rel="icon" href="/sync/emerald-64.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sync/studio.css?v=3"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="module" src="/sync/studio.js?v=3"></script></head><body><a class="skip" href="#content">${t("Skip to content|Ke konten|Aller au contenu|Ir al contenido")}</a><div id="progress"></div><header><a class="brand" href="${u("home")}">${logo}</a><nav>${nav()}<a href="${u("contact")}">${t(labels.contact)} ↗</a></nav><select aria-label="${t("Language|Bahasa|Langue|Idioma")}">${languages.map((l) => `<option value="${url(l, path)}" ${lang === l ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button class="menu" aria-expanded="false">Menu</button></header><aside hidden class="directory"><nav>${nav(true)}</nav><figure></figure></aside><div id="bridge" aria-hidden="true"></div><main tabindex="-1" id="content" class="${page}${item ? " case" : ""}">${body}</main><footer>${page === "contact" ? "" : `<h2>${t("Have something in mind?|Punya ide?|Un projet en tête ?|¿Tienes una idea?")}</h2>${cta("contact", start)}`}<nav>${nav(true)}<a href="https://wa.me/6287810933977" rel="noopener noreferrer">WhatsApp ↗</a><button data-motion>${t("Motion|Gerak|Mouvement|Movimiento")}</button></nav><a class="brand" href="${u("home")}">${logo.replace("52px", "20vw")}</a></footer></body></html>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">${languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${canonicalOrigin() + url(l, path)}">`).join("")}<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${social}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${social}"><meta name="theme-color" content="#f2f1e9"><link rel="icon" href="/sync/emerald-64.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sync/studio.css?v=4"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="module" src="/sync/studio.js?v=4"></script></head><body><a class="skip" href="#content">${t("Skip to content|Ke konten|Aller au contenu|Ir al contenido")}</a><div id="progress"></div><header><a class="brand" href="${u("home")}">${logo}</a><nav>${nav()}<a href="${u("contact")}">${t(labels.contact)} ↗</a></nav><select aria-label="${t("Language|Bahasa|Langue|Idioma")}">${languages.map((l) => `<option value="${url(l, path)}" ${lang === l ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button class="menu" aria-expanded="false">Menu</button></header><aside hidden class="directory"><nav>${nav(true)}</nav><figure></figure></aside><div id="bridge" aria-hidden="true"></div><main tabindex="-1" id="content" class="${page}${item ? " case" : ""}">${body}</main><footer>${page === "contact" ? "" : `<h2>${t("Have something in mind?|Punya ide?|Un projet en tête ?|¿Tienes una idea?")}</h2>${cta("contact", start)}`}<nav>${nav(true)}<a href="https://wa.me/6287810933977" rel="noopener noreferrer">WhatsApp ↗</a><button data-motion>${t("Motion|Gerak|Mouvement|Movimiento")}</button></nav><a class="brand" href="${u("home")}">${logo.replace("52px", "20vw")}</a></footer></body></html>`;
 }

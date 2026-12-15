@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     "/project-shots/\\[filename\\]": ["./controlled-shots/**/*"],
   },
   async rewrites() {
-    const sections = "(work|about|process|lab|services|capabilities|contact)";
+    const sections = "(work|about|process|lab|services|capabilities|academic-support|contact)";
     const beforeFiles = ["", "/:lang(id|fr|es)"].flatMap((prefix) => {
       const target = "/edition/" + (prefix ? ":lang" : "en");
       return [
