@@ -380,7 +380,7 @@
       "challenge": "A first message often contains either too little information or a long list of disconnected features. Both make it difficult to understand the actual problem, handover, and boundary.",
       "approach": "Ask only for the choices that improve the first conversation: work area, current stage, working environment, useful deliverables, the immediate problem, and what should stay outside the first scope.",
       "implementation": "The builder changes its handover options by service area, validates the brief, creates a readable summary, copies it to the clipboard, and prepares a WhatsApp or email handoff using the published contact settings. Nothing is stored by the page.",
-      "outcome": "A prospective client can arrive with an unclear need and leave with a concise message that Kevin can review. Cost and timing remain discussion points instead of fabricated instant calculations.",
+      "outcome": "A prospective client can arrive with an unclear need and leave with a concise message that ksyncode can review. Cost and timing remain discussion points instead of fabricated instant calculations.",
       "tradeoff": "The generated brief is not a contract, proposal, quotation, or technical discovery. Sensitive files should only be shared through an agreed channel after the initial review.",
       "evidence": [
         "Service-specific handover choices",
@@ -621,8 +621,8 @@
   ],
   "resume": null,
   "settings": {
-    "email": "simatupangkevin9@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/kevinoloann",
+    "email": "",
+    "linkedin": "",
     "whatsapp": "6287810933977"
   },
   "version": "snapshot"

@@ -103,26 +103,16 @@ jobs:
             cat /tmp/portfolio-server.log
             exit 1
           fi
-          node scripts/verify-folio.cjs
-          node scripts/verify-video-lock.cjs
+          node scripts/verify-edition.cjs
           node scripts/verify-studio.cjs
-          node scripts/verify-about.cjs
-          FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-white.cjs
-          FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-mobile-hero.cjs
           FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-data-lab.cjs
-          FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-hardening.cjs
       - name: Retain desktop, mobile, and scroll choreography visual evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: real-project-visual-${{ github.run_id }}
           path: |
-            artifacts/folio-fidelity/
-            artifacts/video-lock/
-            artifacts/white-release/
-            artifacts/atelier/
-            artifacts/mobile-hero/
+            artifacts/edition/
             artifacts/data-lab-fidelity/
-            artifacts/hardening-motion/
           if-no-files-found: warn
           retention-days: 14

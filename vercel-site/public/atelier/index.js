@@ -47,7 +47,7 @@ let language = read('language', 'en');
 if (!locales.includes(language)) language = 'en';
 const t = key => translate(key, language);
 const categories = ['work', 'demos', 'capabilities', 'about', 'services', 'contact'];
-const nav = () => [...categories,'resume','academic-support'].map(id => `<a href="/${id}" ${section.split('/')[0] === id ? 'aria-current="page"' : ''}>${t(id==='academic-support'?'academicSupport':id==='resume'?'resumeTitle':id)}</a>`).join('');
+const nav = () => [...categories,'academic-support'].map(id => `<a href="/${id}" ${section.split('/')[0] === id ? 'aria-current="page"' : ''}>${t(id==='academic-support'?'academicSupport':id==='resume'?'resumeTitle':id)}</a>`).join('');
 const flagship = [
   ['KOMA Manga Reader', 'creative', '/work/koma-manga-reader', 'web-manga'],
   ['Daun & Bara', 'restaurant', '/edisi/resto.html', 'showcase/dining'],
@@ -326,9 +326,9 @@ function render() {
   document.documentElement.lang = language;
   $('.skip').textContent = t('skip');
   
-  $('#bar').innerHTML = `<a href="/" class="wordmark">Kevin Simatupang</a><nav>${nav()}</nav><div><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
+  $('#bar').innerHTML = `<a href="/" class="wordmark">ksyncode</a><nav>${nav()}</nav><div><button data-settings>${language.toUpperCase()} ${icon('down')}</button><button data-menu>${t('menu')} ${icon('menu')}</button></div>`;
 
-  $('#foot').innerHTML = `<a class="wordmark" href="/">Kevin<br><em>Simatupang.</em></a><nav>${nav()}</nav><div class="footer-links"><a href="mailto:${esc(email)}">Email ↗</a><a href="https://github.com/zvenians">GitHub ↗</a><a href="/resume">Resume ↗</a><a href="#content">Back to top ↑</a><small>© 2026 Kevin Oloan Simatupang · Balikpapan</small><button data-settings>${t('prefs')}</button></div>`;
+  $('#foot').innerHTML = `<a class="wordmark" href="/">ksyncode</a><nav>${nav()}</nav><div class="footer-links"><a href="#content">Back to top ↑</a><small>© 2026 ksyncode · Balikpapan</small><button data-settings>${t('prefs')}</button></div>`;
   let body;
   switch (section) {
     case 'work':
@@ -348,10 +348,10 @@ function render() {
       break;
     case 'contact':
       body = `<nav class="contact-channels" aria-label="${t('contact')}">
-        <a href="mailto:${esc(email)}">Email</a>
+
         ${/^\d{8,15}$/.test(whatsapp || '') ? `<a href="https://wa.me/${whatsapp}">WhatsApp</a>` : ''}
         ${/^https:\/\/www\.linkedin\.com\/in\/[\w%-]+\/?$/.test(linkedin || '') ? `<a href="${esc(linkedin)}">LinkedIn</a>` : ''}
-        <a href="https://github.com/zvenians">GitHub</a><a href="/resume">${t('resumeTitle')}</a>
+
       </nav>` + inquiry();
       break;
     case 'resume':
@@ -377,7 +377,7 @@ function render() {
     [...main.children].slice(1).forEach(section=>section.remove());
     main.append(template.content);
   } else if (!(section.startsWith('work/') && !dispose && language==='en' && $('#content .study'))) {
-    $('#content').innerHTML = categories.includes(section) ? `<section class="block sub"><small>Kevin Simatupang / ${t('edition')}</small><h1>${t(section)}</h1>${body}</section>` : body;
+    $('#content').innerHTML = categories.includes(section) ? `<section class="block sub"><small>ksyncode / ${t('edition')}</small><h1>${t(section)}</h1>${body}</section>` : body;
   }
   if (!section) {
     const notes = t('processNotes').split(' · ');

@@ -10,7 +10,21 @@ const projects = JSON.parse(script.match(/\nconst SEED_PROJECTS = (.*);\nconst A
 const assets = JSON.parse(script.match(/\nconst ASSETS = (.*);\n?$/s)?.[1] || '{}');
 if (!assets.html || !assets.css || !assets.client) throw new Error('Build apps-script/Code.gs first.');
 
-let client = assets.client;
+// Keep owner identity and Apps Script administration outside the public demo bundle.
+function studio(text) {
+  return text.replaceAll('https://portfolio-kevins.vercel.app','')
+    .replaceAll('simatupangkevin9@gmail.com','')
+    .replaceAll('https://github.com/zvenians','/work')
+    .replaceAll('Explore GitHub','Explore work')
+    .replaceAll('href="#resume"','href="/about"')
+    .replaceAll('CV / PDF','About')
+    .replaceAll('View resume','About')
+    .replaceAll('The Living Index','Beyond the Interface')
+    .replaceAll('full-stack developer working across web systems, operational data, automation, and interface design.', 'Digital Development & Creative Engineering')
+    .replace(/<a [^>]*href="https:\/\/github.com\/zvenians"[^>]*>[^<]*<\/a>/gi,'')
+    .replace(/kevin(?: oloan)? simatupang|kevin|simatupang/gi,'ksyncode');
+}
+let client = studio(assets.client);
 // The Google owner workspace keeps its Apps Script RPC. Only the Vercel output
 // receives path-based public project links and shareable canonical URLs.
 client = client.replaceAll('href="#project/${esc(p.slug)}"', 'href="${projectHref(p.slug)}"');
@@ -28,6 +42,7 @@ const compiled = await Promise.all([
 ]);
 const filenames = [];
 for (const [i, result] of compiled.entries()) {
+  if(i===1) result.code=studio(result.code);
   const filename = 'portfolio-' + createHash('sha256').update(result.code).digest('hex').slice(0, 12) + (i === 0 ? '.css' : '.js');
   await writeFile(path.join(bundleDir, filename), result.code);
   filenames.push(filename);
@@ -37,7 +52,7 @@ for (const filename of await readdir(bundleDir)) {
     await unlink(path.join(bundleDir, filename));
   }
 }
-const template = assets.html
+const template = studio(assets.html)
   .replace('<style>/*STYLES*/</style>', `<link rel="stylesheet" href="/assets/${filenames[0]}">`)
   .replace('<script>/*CLIENT*/</script>', `<script defer src="/assets/${filenames[1]}"></script>`);
 const generated = path.join(site, 'generated');
@@ -54,11 +69,11 @@ for (const project of featured) if (!projectMedia.some(media => media.slug === p
 await writeFile(path.join(generated, 'project-media.json'), JSON.stringify(projectMedia,null,2)+'\n');
 await writeFile(path.join(generated, 'template.ts'), 'export const template = ' + JSON.stringify(template) + ';\n');
 await writeFile(path.join(generated, 'fallback.json'), JSON.stringify({
-  projects: approved.filter(p=>p.publication==='curated' && p.status==='Interactive Demo'),
+  projects: approved.filter(p=>p.publication==='curated' && p.status==='Interactive Demo').map(p=>JSON.parse(studio(JSON.stringify(p)))),
   resume: null,
   settings: {
-    email: 'simatupangkevin9@gmail.com',
-    linkedin: 'https://www.linkedin.com/in/kevinoloann',
+    email: '',
+    linkedin: '',
     whatsapp: '6287810933977'
   },
   version: 'snapshot'

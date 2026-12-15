@@ -1,0 +1,2408 @@
+{
+  "project-konser": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-konser-4d41c854f2385aed.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5102
+        },
+        {
+          "file": "project-konser-cc7ff500f1cb5ef1.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 12784
+        },
+        {
+          "file": "project-konser-5d453620f08ab8a8.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 23100
+        },
+        {
+          "file": "project-konser-0676c271363eecf3.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 41238
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-konser-eadc890ffb82e0ec.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 20324
+        },
+        {
+          "file": "project-konser-db54ccab41a0987f.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 27212
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-konser-02630ff59500ea04.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 8062
+        },
+        {
+          "file": "project-konser-e484e06ca593a949.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 19654
+        },
+        {
+          "file": "project-konser-eb65c2b64f55702e.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 24962
+        }
+      ]
+    },
+    {
+      "label": "Claim Ticket",
+      "date": "2026-12-14",
+      "route": "/claim-ticket",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-konser-18f9f0a2a1bdfd16.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 3126
+        },
+        {
+          "file": "project-konser-818a5616a3fa00d0.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 7626
+        },
+        {
+          "file": "project-konser-a2f196102ec96328.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 13248
+        },
+        {
+          "file": "project-konser-4bdc7000ce82a604.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 23528
+        }
+      ]
+    },
+    {
+      "label": "Tickets",
+      "date": "2026-12-14",
+      "route": "/#tickets",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-konser-ddeef71288ebac9a.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 2982
+        },
+        {
+          "file": "project-konser-63e408057c415953.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 7814
+        },
+        {
+          "file": "project-konser-a08bf6b728eabb89.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 13860
+        },
+        {
+          "file": "project-konser-3513eb459135853e.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 24020
+        }
+      ]
+    },
+    {
+      "label": "Donate",
+      "date": "2026-12-14",
+      "route": "/donate",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-konser-4bcba54712a6a6ae.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 4258
+        },
+        {
+          "file": "project-konser-9d3debbeca4b8867.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 11838
+        },
+        {
+          "file": "project-konser-6ec1a2eaef98bd7e.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 21362
+        },
+        {
+          "file": "project-konser-d6935c2a4392f572.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 35224
+        }
+      ]
+    },
+    {
+      "label": "Ticket details",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-konser-5d308b1fd8f056e6.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 2354
+        },
+        {
+          "file": "project-konser-cb10a9c78a8ab88a.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 7126
+        },
+        {
+          "file": "project-konser-2cabb41d0d019337.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 12654
+        },
+        {
+          "file": "project-konser-808fce79f04a5bda.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 22844
+        }
+      ]
+    }
+  ],
+  "naomi-rouli": [
+    {
+      "label": "1440",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "naomi-rouli-f2beacb996afdc03.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 7488
+        },
+        {
+          "file": "naomi-rouli-144590cc03bee5ea.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 18714
+        },
+        {
+          "file": "naomi-rouli-c240dc9c6de30c13.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 33812
+        },
+        {
+          "file": "naomi-rouli-8094c63c6ea2f248.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 60264
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "naomi-rouli-8095322c176dceff.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 19636
+        },
+        {
+          "file": "naomi-rouli-2adae6c28750e145.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 30170
+        }
+      ]
+    }
+  ],
+  "digital-wedding-invitation": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "digital-wedding-invitation-ec926ee2dd511efc.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 2232
+        },
+        {
+          "file": "digital-wedding-invitation-cf66e181840c420b.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 6646
+        },
+        {
+          "file": "digital-wedding-invitation-e1b5be9e441b2a3b.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 12120
+        },
+        {
+          "file": "digital-wedding-invitation-762a14fac401e263.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 22412
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "digital-wedding-invitation-18e280fa834c88f4.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 14258
+        },
+        {
+          "file": "digital-wedding-invitation-6e4c3b3552782976.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 18890
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "digital-wedding-invitation-0792fe1c34447dcb.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 5470
+        },
+        {
+          "file": "digital-wedding-invitation-9c21383fc579d056.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 16064
+        },
+        {
+          "file": "digital-wedding-invitation-7a44ec54b3262eb9.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 21056
+        }
+      ]
+    }
+  ],
+  "bunayya-school": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-1e0e78cf5fd6007d.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 11604
+        },
+        {
+          "file": "bunayya-school-5691077c8b1ab17b.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 30688
+        },
+        {
+          "file": "bunayya-school-798b27431cb02482.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 52458
+        },
+        {
+          "file": "bunayya-school-51a9ff13384475c6.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 86836
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-33458e74917d71cd.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 24598
+        },
+        {
+          "file": "bunayya-school-385462b5fc1b2b3a.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 30538
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-c07dc4b8b6dad68c.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 18632
+        },
+        {
+          "file": "bunayya-school-6e93557ff4211b5a.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 48730
+        },
+        {
+          "file": "bunayya-school-6461fab5d1011b05.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 59762
+        }
+      ]
+    },
+    {
+      "label": "Admissions",
+      "date": "2026-12-14",
+      "route": "/#admissions",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-848c0f6b6c1793a3.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 6046
+        },
+        {
+          "file": "bunayya-school-f528d250662689ad.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 16764
+        },
+        {
+          "file": "bunayya-school-136ae9d1aad47180.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 30058
+        },
+        {
+          "file": "bunayya-school-4a0f08fd2558e628.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 50926
+        }
+      ]
+    },
+    {
+      "label": "Bunayya I",
+      "date": "2026-12-14",
+      "route": "/bunayya-i",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-52d47bf213829f4e.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10570
+        },
+        {
+          "file": "bunayya-school-986efdf8cc72c2ea.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 29850
+        },
+        {
+          "file": "bunayya-school-148199141bffdf3c.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 53668
+        },
+        {
+          "file": "bunayya-school-bbf083401c5c3b61.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 98518
+        }
+      ]
+    },
+    {
+      "label": "Bunayya Ii",
+      "date": "2026-12-14",
+      "route": "/bunayya-ii",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-20c7466c4afa93a4.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10732
+        },
+        {
+          "file": "bunayya-school-1a6c046d8f33bb63.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 29702
+        },
+        {
+          "file": "bunayya-school-8be917f84334e6f3.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 50280
+        },
+        {
+          "file": "bunayya-school-563e3261a5c3ca21.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 88940
+        }
+      ]
+    },
+    {
+      "label": "Learning",
+      "date": "2026-12-14",
+      "route": "/#learning",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-871bc3c52472ec05.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 4876
+        },
+        {
+          "file": "bunayya-school-6a3529ffa63ead49.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 12596
+        },
+        {
+          "file": "bunayya-school-8ebb810d18b8c4d9.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 21672
+        },
+        {
+          "file": "bunayya-school-b6e4b0fbf5fcbb81.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 36726
+        }
+      ]
+    },
+    {
+      "label": "English interface",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "bunayya-school-40f5572d3826fc89.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10404
+        },
+        {
+          "file": "bunayya-school-069bc4df494de4f6.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 29726
+        },
+        {
+          "file": "bunayya-school-842102467cba56ec.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 51732
+        },
+        {
+          "file": "bunayya-school-e95e27ee7e8fa7b6.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 94440
+        }
+      ]
+    }
+  ],
+  "home-care": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "home-care-aedeb973f6fa4b8a.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8182
+        },
+        {
+          "file": "home-care-c63cfd74db7b8d31.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 21120
+        },
+        {
+          "file": "home-care-16cb01cbac6f927c.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 37284
+        },
+        {
+          "file": "home-care-15debe6fd81384b3.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 63554
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "home-care-9544dbb02ff6bbe1.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 23762
+        },
+        {
+          "file": "home-care-3eafe06fe07cb485.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 31118
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "home-care-ed459a19fcf71841.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 16222
+        },
+        {
+          "file": "home-care-d49944592ba005c9.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 43326
+        },
+        {
+          "file": "home-care-5854844f4c963e6d.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 55594
+        }
+      ]
+    }
+  ],
+  "majelis-galilea": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "majelis-galilea-43064dd103575ea3.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 4696
+        },
+        {
+          "file": "majelis-galilea-e16ff597132f6e48.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 12788
+        },
+        {
+          "file": "majelis-galilea-6d787df9eaa1bc00.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 22390
+        },
+        {
+          "file": "majelis-galilea-23973cadbe58e43e.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 38186
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "majelis-galilea-f5bd21d242673d42.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 18750
+        },
+        {
+          "file": "majelis-galilea-87fa913db1166407.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 24896
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "majelis-galilea-1d0ea48aa36cbea4.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 10472
+        },
+        {
+          "file": "majelis-galilea-e89ed62be67aa8c4.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 30718
+        },
+        {
+          "file": "majelis-galilea-2d0e03668310378b.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 38934
+        }
+      ]
+    }
+  ],
+  "galilea-digital-archive": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-digital-archive-aba000b2010a2bbb.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 2870
+        },
+        {
+          "file": "galilea-digital-archive-1922d7c6b0503f35.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 8042
+        },
+        {
+          "file": "galilea-digital-archive-77f02115c942c916.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 14086
+        },
+        {
+          "file": "galilea-digital-archive-128d60089812b237.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 26390
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-digital-archive-9cc1e4e59e3c4b34.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 10758
+        },
+        {
+          "file": "galilea-digital-archive-0893afc547fb889f.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 14768
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-digital-archive-835a68b54c4a6c6f.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 5874
+        },
+        {
+          "file": "galilea-digital-archive-a284cc0b7a14bb83.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 15990
+        },
+        {
+          "file": "galilea-digital-archive-176b61afeb174dba.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 20786
+        }
+      ]
+    },
+    {
+      "label": "Upload access",
+      "date": "2026-12-14",
+      "route": "/upload",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-digital-archive-ee228b96f89e1856.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 1968
+        },
+        {
+          "file": "galilea-digital-archive-4df31ca6b2e4f0c9.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 5402
+        },
+        {
+          "file": "galilea-digital-archive-d7d6ca8e5b39d69d.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 9640
+        },
+        {
+          "file": "galilea-digital-archive-4cc5949493025554.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 17684
+        }
+      ]
+    }
+  ],
+  "griseldalasut": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "griseldalasut-a679f9223c5a9c21.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5016
+        },
+        {
+          "file": "griseldalasut-4de61f3e279ade7e.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 12538
+        },
+        {
+          "file": "griseldalasut-8aea600eb90386ac.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 21924
+        },
+        {
+          "file": "griseldalasut-c1835866d69646dc.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 36164
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "griseldalasut-37f6e441c2ac9980.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 17308
+        },
+        {
+          "file": "griseldalasut-b7128f669cce5ccd.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 21374
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "griseldalasut-e68d82210a13bc79.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 9980
+        },
+        {
+          "file": "griseldalasut-124a266d2b36751e.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 26872
+        },
+        {
+          "file": "griseldalasut-f3f5066b96596f00.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 33366
+        }
+      ]
+    },
+    {
+      "label": "About",
+      "date": "2026-12-14",
+      "route": "/about.html",
+      "role": "public",
+      "variants": [
+        {
+          "file": "griseldalasut-28ee9f43c42f2db5.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5514
+        },
+        {
+          "file": "griseldalasut-9cbc42dd33747998.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 15026
+        },
+        {
+          "file": "griseldalasut-2d3394e3bbb5963a.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 26022
+        },
+        {
+          "file": "griseldalasut-572069bd0c796f0b.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 43760
+        }
+      ]
+    },
+    {
+      "label": "Grade",
+      "date": "2026-12-14",
+      "route": "/grade.html",
+      "role": "public",
+      "variants": [
+        {
+          "file": "griseldalasut-b80b3d02474854b4.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 6436
+        },
+        {
+          "file": "griseldalasut-d330fc6ed87e779e.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 15280
+        },
+        {
+          "file": "griseldalasut-37c83da5d0619d84.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 23970
+        },
+        {
+          "file": "griseldalasut-2114de7c664e6686.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 37946
+        }
+      ]
+    },
+    {
+      "label": "Portfolio",
+      "date": "2026-12-14",
+      "route": "/portfolio.html",
+      "role": "public",
+      "variants": [
+        {
+          "file": "griseldalasut-255fe451e83e39e9.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 6498
+        },
+        {
+          "file": "griseldalasut-933ab28b1f2e4943.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 16726
+        },
+        {
+          "file": "griseldalasut-6ea9413ca8e289f2.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 30260
+        },
+        {
+          "file": "griseldalasut-80aa274fb53653b1.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 55956
+        }
+      ]
+    },
+    {
+      "label": "Registration",
+      "date": "2026-12-14",
+      "route": "/registration.html",
+      "role": "public",
+      "variants": [
+        {
+          "file": "griseldalasut-f42b9c3cf1935aa2.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 4402
+        },
+        {
+          "file": "griseldalasut-d627fb0b32e0d4b9.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 10980
+        },
+        {
+          "file": "griseldalasut-e9a7274e45e304e1.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 18646
+        },
+        {
+          "file": "griseldalasut-8e9d6a1a0c2f3a7c.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 31236
+        }
+      ]
+    }
+  ],
+  "project-skripsi": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-skripsi-b738bad610c12ad6.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8524
+        },
+        {
+          "file": "project-skripsi-81324777cc82f351.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 24080
+        },
+        {
+          "file": "project-skripsi-76b6676f91355dae.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 42112
+        },
+        {
+          "file": "project-skripsi-d608fc84a7a3e6da.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 70070
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-skripsi-c9dbd7bb3efd25fa.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 15626
+        },
+        {
+          "file": "project-skripsi-9edf77f78bef282d.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 20462
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "project-skripsi-6a88b810d8ff04d6.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 6180
+        },
+        {
+          "file": "project-skripsi-04f5eb6950fb86ed.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 17860
+        },
+        {
+          "file": "project-skripsi-801938e85221cb61.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 23100
+        }
+      ]
+    }
+  ],
+  "pokdakan-raharja-mandiri": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-6afb3c36c62c389a.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10656
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-f8fccd29cfe93968.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 33004
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-3e48cc33dd15bc0c.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 62474
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-b4209cd6896446f2.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 116688
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-da9a6802131453b3.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 43364
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-9b815255a99e3d07.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 59914
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-df94284799c385d4.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 23758
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-120bb1765641016d.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 70350
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-55b8a92b428f717d.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 94680
+        }
+      ]
+    },
+    {
+      "label": "Galeri",
+      "date": "2026-12-14",
+      "route": "/galeri",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-e60c31e170947a9e.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10246
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-c467006f11e08f00.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 29974
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-f422bf9887ea429f.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 54648
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-481abb3eacc8cdb5.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 98394
+        }
+      ]
+    },
+    {
+      "label": "Tentang",
+      "date": "2026-12-14",
+      "route": "/tentang",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-d552171a4b6b5852.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8804
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-2d43e5a3c7306259.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 28980
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-11cae585c212d223.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 56120
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-4a12d36fb6a4129a.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 104550
+        }
+      ]
+    },
+    {
+      "label": "Artikel",
+      "date": "2026-12-14",
+      "route": "/artikel",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-7aef285d4732a370.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 11030
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-8553c5b13ca29d33.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 35172
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-d961d890d9bb7abd.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 70614
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-65f85f1c1815d4a5.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 144478
+        }
+      ]
+    },
+    {
+      "label": "Fasilitas",
+      "date": "2026-12-14",
+      "route": "/fasilitas",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-8d5e1220fc494ff6.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 7566
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-fc1b80a5ca0745ba.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 26160
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-ba241bbc4602f9db.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 53452
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-60e0e18b35ef683e.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 114102
+        }
+      ]
+    },
+    {
+      "label": "Pengajuan kerja sama",
+      "date": "2026-12-14",
+      "route": "/kerja-sama/pengajuan",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-d7a197143fac2bb8.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 4022
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-22b35d1b9cec212f.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 10974
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-2202df39823b3784.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 19828
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-1ab5b0908893b6cd.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 34120
+        }
+      ]
+    },
+    {
+      "label": "Pencarian",
+      "date": "2026-12-14",
+      "route": "/pencarian",
+      "role": "public",
+      "variants": [
+        {
+          "file": "pokdakan-raharja-mandiri-a47dc7e0e2392f6b.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5712
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-254903ed45b2b52a.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 17892
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-ac967e6981df2c6e.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 34344
+        },
+        {
+          "file": "pokdakan-raharja-mandiri-65b20e6264b19f15.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 61488
+        }
+      ]
+    }
+  ],
+  "ypab-school-profile": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-school-profile-1884c25e9ac0a919.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 11120
+        },
+        {
+          "file": "ypab-school-profile-e8f8503423b50386.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 26638
+        },
+        {
+          "file": "ypab-school-profile-4c9744443e5549e4.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 41716
+        },
+        {
+          "file": "ypab-school-profile-b64422da1f41f08d.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 66314
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-school-profile-0e73edbcad05f14b.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 21296
+        },
+        {
+          "file": "ypab-school-profile-0b6f5a95aa1e8995.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 26070
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-school-profile-b2332ec14900c08d.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 16212
+        },
+        {
+          "file": "ypab-school-profile-fed257c6402b9301.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 38382
+        },
+        {
+          "file": "ypab-school-profile-995b7f43929988f4.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 47044
+        }
+      ]
+    },
+    {
+      "label": "Biaya Pendidikan",
+      "date": "2026-12-14",
+      "route": "/biaya-pendidikan/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-school-profile-7a686658288608c7.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 6302
+        },
+        {
+          "file": "ypab-school-profile-5cc49cef6d8b183c.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 16390
+        },
+        {
+          "file": "ypab-school-profile-4bdfeb809ee80d30.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 29048
+        },
+        {
+          "file": "ypab-school-profile-1d91ef16525e8082.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 50078
+        }
+      ]
+    },
+    {
+      "label": "Pendidikan Sd",
+      "date": "2026-12-14",
+      "route": "/pendidikan/sd/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-school-profile-02451dbcd83105ce.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10576
+        },
+        {
+          "file": "ypab-school-profile-140bb78f0a6f7fb8.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 24296
+        },
+        {
+          "file": "ypab-school-profile-f7237122cd629ec2.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 38668
+        },
+        {
+          "file": "ypab-school-profile-2b1c92689e5b8c11.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 61844
+        }
+      ]
+    },
+    {
+      "label": "Pendidikan Sma",
+      "date": "2026-12-14",
+      "route": "/pendidikan/sma/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-school-profile-b536a6ea96b338ec.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 9290
+        },
+        {
+          "file": "ypab-school-profile-b98ecf93b0cfddd1.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 20792
+        },
+        {
+          "file": "ypab-school-profile-090f7b8ae82187a6.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 33730
+        },
+        {
+          "file": "ypab-school-profile-859127cb7e046af4.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 52238
+        }
+      ]
+    },
+    {
+      "label": "Pendidikan Smp",
+      "date": "2026-12-14",
+      "route": "/pendidikan/smp/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-school-profile-bc29366339e3a3a3.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8134
+        },
+        {
+          "file": "ypab-school-profile-9b2ec958d905a7af.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 18916
+        },
+        {
+          "file": "ypab-school-profile-7ee6aadf670d8ebf.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 30262
+        },
+        {
+          "file": "ypab-school-profile-d2bd1a511819fbac.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 47772
+        }
+      ]
+    }
+  ],
+  "galilea-web-portal": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-web-portal-f0717517b7e28329.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 3466
+        },
+        {
+          "file": "galilea-web-portal-cbe3250d177dabb0.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 9288
+        },
+        {
+          "file": "galilea-web-portal-80a228854e4af7d5.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 15468
+        },
+        {
+          "file": "galilea-web-portal-39b1b52bd02655f4.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 23982
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-web-portal-7e573d15b760a910.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 11194
+        },
+        {
+          "file": "galilea-web-portal-0ce390e1e44f2c0a.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 15086
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-web-portal-48b29651fb964283.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 3800
+        },
+        {
+          "file": "galilea-web-portal-ecf1269c6ae3306d.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 11660
+        },
+        {
+          "file": "galilea-web-portal-3e3eba03d72882e9.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 14432
+        }
+      ]
+    },
+    {
+      "label": "Pusat Ibadah",
+      "date": "2026-12-14",
+      "route": "/#today",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-web-portal-93ee89564c3c53bf.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 6430
+        },
+        {
+          "file": "galilea-web-portal-b52864382815d1d9.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 16512
+        },
+        {
+          "file": "galilea-web-portal-2d3ac15e5afbb6be.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 28398
+        },
+        {
+          "file": "galilea-web-portal-4adc1fff6cb77066.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 46474
+        }
+      ]
+    },
+    {
+      "label": "Lagu Sion",
+      "date": "2026-12-14",
+      "route": "/#hymnal",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-web-portal-16d3b5e645fe8d4b.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5846
+        },
+        {
+          "file": "galilea-web-portal-9151555ed30ad48d.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 15146
+        },
+        {
+          "file": "galilea-web-portal-29e5506bd9d923bd.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 24290
+        },
+        {
+          "file": "galilea-web-portal-abc3299766082cfa.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 41070
+        }
+      ]
+    },
+    {
+      "label": "Hymn reader",
+      "date": "2026-12-14",
+      "route": "/#hymnal",
+      "role": "public",
+      "variants": [
+        {
+          "file": "galilea-web-portal-5c0e1d095d5d307c.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5402
+        },
+        {
+          "file": "galilea-web-portal-3f710503c2ad1dc0.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 14324
+        },
+        {
+          "file": "galilea-web-portal-ce49f137bb1fc24f.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 24276
+        },
+        {
+          "file": "galilea-web-portal-0d0f02a0493d56fe.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 40322
+        }
+      ]
+    }
+  ],
+  "atlas-logistics-command-center": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "atlas-logistics-command-center-a1d17a7f88d5bb59.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5332
+        },
+        {
+          "file": "atlas-logistics-command-center-1cd270d5b0015542.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 14892
+        },
+        {
+          "file": "atlas-logistics-command-center-d23c00300067c917.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 25536
+        },
+        {
+          "file": "atlas-logistics-command-center-3c4c830226d68bc4.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 41564
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "atlas-logistics-command-center-65d4f1da7697c860.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 21292
+        },
+        {
+          "file": "atlas-logistics-command-center-a4416f26afa956b4.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 27138
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "atlas-logistics-command-center-b3c4e23dcaf784be.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 10832
+        },
+        {
+          "file": "atlas-logistics-command-center-14e555f8265ae0ff.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 28144
+        },
+        {
+          "file": "atlas-logistics-command-center-1d0504e8ac12c6e8.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 34500
+        }
+      ]
+    },
+    {
+      "label": "Operations dashboard",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "atlas-logistics-command-center-eabcdc2722d681df.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5954
+        },
+        {
+          "file": "atlas-logistics-command-center-feed2491e2283fe2.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 17122
+        },
+        {
+          "file": "atlas-logistics-command-center-8ba78a42f294aaa9.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 29286
+        },
+        {
+          "file": "atlas-logistics-command-center-e3f88ac83334b5bc.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 52240
+        }
+      ]
+    },
+    {
+      "label": "Fleet map \u00b7 simulation",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "atlas-logistics-command-center-d03ae69073c3076b.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8926
+        },
+        {
+          "file": "atlas-logistics-command-center-3f1889909a578482.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 28486
+        },
+        {
+          "file": "atlas-logistics-command-center-8afd107c86e28f43.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 53870
+        },
+        {
+          "file": "atlas-logistics-command-center-9cba83704f7e6b9e.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 108704
+        }
+      ]
+    },
+    {
+      "label": "3D camera \u00b7 simulation",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "atlas-logistics-command-center-e160db44c1a3ec25.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8802
+        },
+        {
+          "file": "atlas-logistics-command-center-993c05a284352ff1.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 24144
+        },
+        {
+          "file": "atlas-logistics-command-center-7669d532fb2e8631.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 41792
+        },
+        {
+          "file": "atlas-logistics-command-center-07c3794c93e46172.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 73060
+        }
+      ]
+    }
+  ],
+  "cafe-project": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-5a8a3badd2e0f9c3.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10170
+        },
+        {
+          "file": "cafe-project-7a4f621b18e3467a.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 27068
+        },
+        {
+          "file": "cafe-project-6914aadde98953b0.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 46660
+        },
+        {
+          "file": "cafe-project-97a558f0136b3bd4.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 77638
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-07e9ccbb1538df30.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 29244
+        },
+        {
+          "file": "cafe-project-23c8cdd4024c3938.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 38328
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-8e852177497e710d.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 13986
+        },
+        {
+          "file": "cafe-project-34ce399a139edd23.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 36016
+        },
+        {
+          "file": "cafe-project-9b6249643fdbf4e6.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 45270
+        }
+      ]
+    },
+    {
+      "label": "Brew Guide",
+      "date": "2026-12-14",
+      "route": "/#brew-guide",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-07ebffbf26a19168.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5718
+        },
+        {
+          "file": "cafe-project-cba40227674163a4.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 15712
+        },
+        {
+          "file": "cafe-project-c8ee9eb840fee1ca.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 28132
+        },
+        {
+          "file": "cafe-project-ba0593069f9e6269.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 51386
+        }
+      ]
+    },
+    {
+      "label": "Menu",
+      "date": "2026-12-14",
+      "route": "/#menu",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-a439c60ca7a320ce.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 6504
+        },
+        {
+          "file": "cafe-project-04f34765f7c3b18f.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 16436
+        },
+        {
+          "file": "cafe-project-b1d8a35ed76394a1.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 29046
+        },
+        {
+          "file": "cafe-project-f9dd97fdd1f7a151.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 56450
+        }
+      ]
+    },
+    {
+      "label": "Visit",
+      "date": "2026-12-14",
+      "route": "/#visit",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-7ca5d0107958e4b3.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 6554
+        },
+        {
+          "file": "cafe-project-b6b7a038a2d4b44b.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 18562
+        },
+        {
+          "file": "cafe-project-b59eb7db8c4e2393.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 33264
+        },
+        {
+          "file": "cafe-project-37d2d266ad67b3f1.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 61954
+        }
+      ]
+    },
+    {
+      "label": "Brew Recipes",
+      "date": "2026-12-14",
+      "route": "/#brew-recipes",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-21bd545cc5f52058.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5002
+        },
+        {
+          "file": "cafe-project-313a1c5e0e5b9bbf.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 14544
+        },
+        {
+          "file": "cafe-project-19756d7690b9c496.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 26254
+        },
+        {
+          "file": "cafe-project-12149e7f27188585.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 46946
+        }
+      ]
+    },
+    {
+      "label": "Non-coffee filter",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-48e5d4ed09a3b987.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5110
+        },
+        {
+          "file": "cafe-project-1aa700895f8925db.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 15428
+        },
+        {
+          "file": "cafe-project-3e99ff8ea8f290f3.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 28624
+        },
+        {
+          "file": "cafe-project-98751e527e909c42.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 62608
+        }
+      ]
+    },
+    {
+      "label": "Cart with selected item",
+      "date": "2026-12-14",
+      "route": "/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "cafe-project-834ee2eb588a2073.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 3422
+        },
+        {
+          "file": "cafe-project-919b19ec697623eb.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 9376
+        },
+        {
+          "file": "cafe-project-c6612573387e5f72.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 16186
+        },
+        {
+          "file": "cafe-project-313cbc3344932b3a.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 28420
+        }
+      ]
+    }
+  ],
+  "ypab-academic": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/akademik/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-academic-3cab4727def20cb9.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5808
+        },
+        {
+          "file": "ypab-academic-4893d94776369a27.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 15042
+        },
+        {
+          "file": "ypab-academic-01dd15281173fac2.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 25816
+        },
+        {
+          "file": "ypab-academic-556a4b00dd367ecd.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 42594
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/akademik/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-academic-8bcc61cdc3f8d428.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 14230
+        },
+        {
+          "file": "ypab-academic-8e7b7731867636b5.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 19128
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/akademik/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-academic-b870cc4394edd400.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 6302
+        },
+        {
+          "file": "ypab-academic-89b36263372d2651.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 17584
+        },
+        {
+          "file": "ypab-academic-d454a0594b0294a4.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 22004
+        }
+      ]
+    }
+  ],
+  "ypab-spmb": [
+    {
+      "label": "1440",
+      "date": "2026-12-15",
+      "route": "/spmb/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-spmb-4b6ba2a256e1780a.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 4064
+        },
+        {
+          "file": "ypab-spmb-531acddc2ea4e56b.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 11232
+        },
+        {
+          "file": "ypab-spmb-1730025abe16fdcd.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 20754
+        },
+        {
+          "file": "ypab-spmb-413a38e1103b684b.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 37812
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-15",
+      "route": "/spmb/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-spmb-838a25a65a8d1951.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 18936
+        },
+        {
+          "file": "ypab-spmb-81eb44fd8b0b4682.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 26044
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-15",
+      "route": "/spmb/",
+      "role": "public",
+      "variants": [
+        {
+          "file": "ypab-spmb-3350108d3470dea0.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 10278
+        },
+        {
+          "file": "ypab-spmb-6b4efec9bda4d729.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 30542
+        },
+        {
+          "file": "ypab-spmb-11c1d597ae2baa8c.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 39230
+        }
+      ]
+    }
+  ]
+}

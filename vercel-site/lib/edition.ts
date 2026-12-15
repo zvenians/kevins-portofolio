@@ -1,0 +1,220 @@
+import { projects, languages, genres, demos, type Entry } from "./catalogue";
+import { services, stack, processSteps } from "./chapters";
+import { escapeHtml as e } from "./content";
+import { canonicalOrigin } from "./site-origin";
+
+const labels: Record<string, string> = {
+  home: "ksyncode",
+  work: "Work|Karya|Projets|Proyectos",
+  services: "Services|Layanan|Services|Servicios",
+  about: "About|Tentang|À propos|Estudio",
+  lab: "Lab",
+  contact: "Contact|Kontak|Contact|Contacto",
+  process: "Process|Proses|Méthode|Proceso",
+  capabilities: "Capabilities|Keahlian|Compétences|Capacidades",
+};
+const number = (n: number) => String(n).padStart(2, "0");
+const logo =
+  '<img src="/sync/mark.svg" width="36" height="36" alt=""><span>ksyncode</span>';
+const url = (lang: string, path: string) =>
+  (lang === "en" ? "" : "/" + lang) + (path === "home" ? "" : "/" + path) ||
+  "/";
+export function render(lang: string, path: string) {
+  const t = (key: string) => {
+    const a = key.split("|");
+    return a[languages.indexOf(lang)] || a[0];
+  };
+  const u = (key: string) => url(lang, key);
+  const page = path.split("/")[0];
+  const item = projects.find((p) => "work/" + p.slug === path);
+  const name = item?.name || t(labels[page]);
+  const title = e(
+    page === "home" ? "ksyncode — Beyond the Interface" : name + " — ksyncode",
+  );
+  const intro = t(
+    "We build websites, information systems and digital products. Our work connects expressive interfaces to the data and automation behind them.|Kami membangun situs web, sistem informasi dan produk digital. Kami menyatukan antarmuka ekspresif dengan pengolahan data dan otomatisasi di baliknya.|Nous créons des sites, des systèmes d’information et des produits numériques. Nous relions les interfaces aux données et aux processus automatisés.|Creamos sitios, sistemas de información y productos digitales. Conectamos interfaces expresivas con datos y procesos automatizados.",
+  );
+  const description = e(
+    item ? t(item.problem) + " " + t(item.outcome) : name + ". " + intro,
+  );
+  const canonical = canonicalOrigin() + u(path);
+  const social =
+    canonicalOrigin() +
+    (item ? "/project-shots/" + item.gallery[0].variants.at(-1)!.file : "/og");
+  const org = {
+    "@type": "Organization",
+    name: "ksyncode",
+    url: canonicalOrigin() + "/",
+    logo: canonicalOrigin() + "/sync/mark.svg",
+  };
+  const schema = {
+    "@context": "https://schema.org",
+    ...(item
+      ? {
+          "@type": "CreativeWork",
+          name: item.name,
+          creator: org,
+          url: canonical,
+          image: social,
+        }
+      : org),
+  };
+  const nav = (full = false) =>
+    [
+      "work",
+      "services",
+      "about",
+      "lab",
+      ...(full ? ["process", "capabilities", "contact"] : []),
+    ]
+      .map(
+        (k) =>
+          `<a href="${u(k)}" ${page === k ? 'aria-current="page"' : ""}>${t(labels[k])}</a>`,
+      )
+      .join("");
+  const start = t(
+    "Start a project|Mulai proyek|Lancer un projet|Iniciar proyecto",
+  );
+  const detail = t("View case study|Lihat detail|Voir l’étude|Ver caso");
+  const live = t(
+    "Visit live website|Kunjungi website|Visiter le site|Visitar sitio",
+  );
+  const action = (p: Entry) =>
+    `<a class="live" href="/visit/${p.slug}" target="_blank" rel="noopener noreferrer">${live} ↗</a>`;
+  const cta = (key: string, text: string) =>
+    `<a class="cta" href="${u(key)}">${text} <span>↗</span></a>`;
+  const heading = (key: string, n: string) =>
+    `<div class="chapter"><small>( ${n} )</small><h2><a href="${u(key)}">${t(labels[key])}</a></h2></div>`;
+  const img = (
+    p: Entry,
+    i = 0,
+    priority = false,
+    size = "(max-width:750px) 90vw, 50vw",
+  ) => {
+    const a = p.gallery[i].variants,
+      v = a.at(-1)!;
+    return `<img draggable="false" width="${v.w}" height="${v.h}" src="/project-shots/${v.file}" srcset="${a.map((x) => "/project-shots/" + x.file + " " + x.w + "w").join(",")}" sizes="${size}" alt="${e(p.name)} · ${e(p.gallery[i].label)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  };
+  const card = (p: Entry, i: number) =>
+    `<article data-id="${p.slug}" data-genre="${p.genre}" style="--tone:${p.tint}"><a class="shot" href="${u("work/" + p.slug)}">${img(p, 0, page === "work" && i === 0)}</a><div class="caption"><small>${number(p.i + 1)} / ${t(genres[p.genre])}</small><h3><a href="${u("work/" + p.slug)}">${e(p.name)}</a></h3><p>${t(p.problem)}</p><div class="links"><a href="${u("work/" + p.slug)}">${detail} →</a>${action(p)}</div></div></article>`;
+  const work = `<div class="tools"><div>${["Exhibition|Pameran|Exposition|Exposición", "Grid|Kisi|Grille|Cuadrícula", "Index|Indeks|Index|Índice"].map((l, i) => `<button data-view="${i}">${t(l)}</button>`).join("")}</div><input type="search" aria-label="${t("Search|Cari|Rechercher|Buscar")}" placeholder="${t("Search|Cari|Rechercher|Buscar")}…"><select aria-label="${t("Category|Kategori|Catégorie|Categoría")}"><option value="">${t("All|Semua|Tous|Todo")}</option>${genres.map((g, i) => `<option value="${i}">${t(g)}</option>`).join("")}</select></div><section class="collection grid">${projects.map(card).join("")}</section><div class="controls" hidden><button data-move="-1" aria-label="${t("Previous|Sebelumnya|Précédent|Anterior")}">←</button><output></output><button data-move="1" aria-label="${t("Next|Berikutnya|Suivant|Siguiente")}">→</button></div><p hidden role="status">${t("No matches|Tidak ada hasil|Aucun résultat|Sin resultados")}</p>`;
+  function study(p: Entry) {
+    const next = projects[(projects.indexOf(p) + 1) % projects.length];
+    const captions: Record<string, string> = {
+      "1440": "Desktop",
+      "390": "Mobile|Ponsel|Mobile|Móvil",
+      "768": "Tablet|Tablet|Tablette|Tableta",
+    };
+    return `<div class="study" style="--tone:${p.tint}" data-id="${p.slug}"><small>${number(p.i + 1)} / ${t(genres[p.genre])}</small><h1>${e(p.name)}</h1><p>${e(t(p.problem))}</p><div class="links">${action(p)} <a href="#gallery">${t("Gallery|Galeri|Galerie|Galería")} ↓</a></div><button class="shot" data-photo="0">${img(p, 0, true, "90vw")}</button></div><section class="facts">${[
+      ["Architecture|Arsitektur|Architecture|Arquitectura", p.architecture],
+      ["Approach|Pendekatan|Approche|Enfoque", p.approach],
+      ["Result|Hasil|Résultat|Resultado", p.outcome],
+      ["Stack", p.technologies.join(" · ")],
+    ]
+      .map(([k, v]) => `<div><small>${t(k)}</small><p>${e(t(v))}</p></div>`)
+      .join(
+        "",
+      )}</section><section class="photos" id="gallery">${p.gallery.map((g, i) => `<button data-photo="${i}">${img(p, i)}<small>${number(i + 1)} / ${t(captions[g.label] || g.label)} ↗</small></button>`).join("")}</section><dialog aria-label="${e(p.name)}"><button data-close aria-label="${t("Close|Tutup|Fermer|Cerrar")}">×</button><div></div><button data-step="-1">←</button><button data-zoom>Zoom +</button><button data-step="1">→</button></dialog><section><small>${t("Next project|Proyek selanjutnya|Projet suivant|Próximo proyecto")}</small>${card(next, 0)}</section>`;
+  }
+  const list = (key: string, rows: string[][]) =>
+    `<section class="rows ${key}">${rows
+      .map(([label, copy], i) => {
+        const p =
+          key === "services" && projects.find((p) => p.i === services[i][2]);
+        return `<details name="${key}" ${!i ? "open" : ""}><summary><small>${number(i + 1)}</small>${t(label)}</summary><div><p>${t(copy)}</p>${p ? `<a href="${u("work/" + p.slug)}">${img(p, 0, false, "180px")}${e(p.name)} ↗</a>` : ""}</div></details>`;
+      })
+      .join("")}</section>`;
+  const groups: Record<string, string> = {
+    "Business Systems":
+      "Business systems|Sistem bisnis|Systèmes de gestion|Sistemas de gestión",
+    "Creative Experiments":
+      "Creative experiments|Eksperimen kreatif|Expériences créatives|Experimentos creativos",
+    "Data & Automation":
+      "Data & automation|Data dan otomatisasi|Données et automatisation|Datos y automatización",
+    "Digital Products":
+      "Digital products|Produk digital|Produits numériques|Productos digitales",
+    "Visual Communication":
+      "Visual communication|Komunikasi visual|Communication visuelle|Comunicación visual",
+    Websites: "Websites|Situs web|Sites web|Sitios web",
+  };
+  const lab = `<section class="experiments">${Array.from(
+    new Set(demos.map((d) => d.category)),
+  )
+    .map(
+      (category) =>
+        `<div><h3>${e(t(groups[category] || category))}</h3>${demos
+          .filter((d) => d.category === category)
+          .map((d) => `<a href="/work/${d.slug}?launch=1">${e(d.name)} ↗</a>`)
+          .join("")}</div>`,
+    )
+    .join(
+      "",
+    )}<div><a href="/demos#library">${t("Full library|Pustaka lengkap|Bibliothèque|Biblioteca")} ↗</a><a href="/nova">NOVA ↗</a><a href="/academic-support">${t("Academic support|Dukungan akademik|Aide scolaire|Apoyo académico")} ↗</a></div></section>`;
+
+  const contact = `<form method="post" action="/api/inquiry">${[
+    ["name", "Name|Nama|Nom|Nombre", "text"],
+    ["email", "Email|Email|Courriel|Correo", "email"],
+    [
+      "type",
+      "Project type|Jenis proyek|Type de projet|Tipo de proyecto",
+      "text",
+    ],
+    [
+      "existing",
+      "Company / existing site|Perusahaan / situs saat ini|Entreprise / site|Empresa / sitio",
+      "text",
+    ],
+    [
+      "audience",
+      "Who will use it?|Siapa penggunanya?|Pour quel public ?|¿Para quién?",
+      "text",
+    ],
+    [
+      "scope",
+      "What should change?|Apa yang ingin diubah?|Que faut-il changer ?|¿Qué debe cambiar?",
+      "textarea",
+    ],
+  ]
+    .map(
+      ([key, label, type]) =>
+        `<label>${t(label)}${type === "textarea" ? '<textarea name="scope" maxlength="2500" required></textarea>' : `<input name="${key}" type="${type}" autocomplete="${["name", "email"].includes(key) ? key : "off"}" maxlength="160" ${key==="type"?'list="categories"':""} required>`}</label>`,
+    )
+    .join(
+      "",
+    )}<datalist id="categories">${["Company profile|Profil perusahaan|Profil d’entreprise|Perfil de empresa","School website|Situs sekolah|Site scolaire|Sitio escolar","Information system|Sistem informasi|Système d’information|Sistema de información","Dashboard|Dasbor|Tableau de bord|Panel","E-commerce","Automation|Otomatisasi|Automatisation|Automatización","Creative website|Situs kreatif|Site créatif|Sitio creativo","Other|Lainnya|Autre|Otro"].map(x=>`<option value="${t(x)}"></option>`).join("")}</datalist><details><summary>${t("Budget & timing (optional)|Biaya dan jadwal (opsional)|Budget et délai (facultatif)|Presupuesto y plazo (opcional)")}</summary><label>${t("Budget range|Kisaran anggaran|Budget|Presupuesto")}<input name="budget" maxlength="160"></label><label>${t("Target date|Tanggal target|Date cible|Fecha prevista")}<input name="time" type="date"></label></details><p>${t("Used to answer your inquiry. Leave out passwords and private records.|Data digunakan untuk menjawab pertanyaan. Jangan sertakan sandi atau catatan pribadi.|Pour répondre à votre demande. Évitez mots de passe et données privées.|Para responder a tu consulta. Omite claves y datos privados.")}</p><button class="cta">${t("Send inquiry|Kirim permintaan|Envoyer|Enviar")} ↗</button><output data-ok="${t("Sent|Terkirim|Envoyé|Enviado")}" data-error="${t("Not sent. Retry or contact us on WhatsApp.|Belum terkirim. Coba lagi atau hubungi melalui WhatsApp.|Échec. Réessayez ou utilisez WhatsApp.|No enviado. Reintenta o usa WhatsApp.")}"></output></form>`;
+  const about = `<section class="intro"><small>ksyncode / Indonesia</small><p>${intro}</p></section>`;
+  const featured = [7, 0, 13, 12]
+    .map((i) => projects.find((p) => p.i === i))
+    .filter((p): p is Entry => !!p);
+  const home = `<section class="hero"><div class="type"><small>Digital Development<br>&amp; Creative Engineering</small><h1>Beyond<br><em>the</em> Interface.</h1><div class="links">${cta("work", t("Explore work|Jelajahi karya|Voir les projets|Ver proyectos"))}<a href="${u("contact")}">${start} ↗</a></div></div><div class="object"><img src="/sync/knot.webp" alt="" srcset="/sync/knot-small.webp 570w, /sync/knot.webp 1080w" sizes="(max-width:700px) 75vw, 44vw" width="1080" height="1063" fetchpriority="high"></div></section><div class="rail"><small>01 — ${number(featured.length)} / ${t("Selected work|Karya pilihan|Sélection|Selección")}</small><span></span><a href="#selected">↓</a></div><div class="strip">${featured.map((p) => `<a href="${u("work/" + p.slug)}" data-id="${p.slug}" class="shot">${img(p, 0, false, "(max-width:750px) 46vw, 24vw")}</a>`).join("")}</div>${about}<div class="ink" id="selected">${heading("work", "01")}<section class="grid">${featured.map(card).join("")}</section>${cta("work", t("All projects|Semua proyek|Tous les projets|Todos los proyectos") + " (" + projects.length + ")")}</div>${heading("services", "02")}${list(
+    "services",
+    services.map(([a, b]) => [a, b]),
+  )}${heading("capabilities", "03")}${list("capabilities", stack)}<div class="ink">${heading("process", "04")}${list("process", processSteps)}</div>${heading("lab", "05")}${lab}`;
+  const body =
+    page === "home"
+      ? home
+      : item
+        ? study(item)
+        : `<h1>${name}.</h1>${
+            (
+              {
+                work,
+                services: list(
+                  "services",
+                  services.map(([a, b]) => [a, b]),
+                ),
+                capabilities: list("capabilities", stack),
+                about:
+                  about +
+                  heading("process", "01") +
+                  list("process", processSteps) +
+                  heading("capabilities", "02") +
+                  list("capabilities", stack),
+                contact,
+                lab,
+                process: list("process", processSteps),
+              } as Record<string, string>
+            )[page]
+          }`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">${languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${canonicalOrigin() + url(l, path)}">`).join("")}<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${social}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${social}"><meta name="theme-color" content="#f2f1e9"><link rel="icon" href="/sync/mark.svg"><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sync/studio.css"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="module" src="/sync/studio.js"></script></head><body><a class="skip" href="#content">${t("Skip to content|Ke konten|Aller au contenu|Ir al contenido")}</a><header><a class="brand" href="${u("home")}">${logo}</a><nav>${nav()}<a href="${u("contact")}">${t(labels.contact)} ↗</a></nav><select aria-label="${t("Language|Bahasa|Langue|Idioma")}">${languages.map((l) => `<option value="${url(l, path)}" ${lang === l ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button class="menu" aria-expanded="false">Menu</button></header><main tabindex="-1" id="content" class="${page}">${body}</main><footer>${page === "contact" ? "" : `<h2>${t("Have something in mind?|Punya ide?|Un projet en tête ?|¿Tienes una idea?")}</h2>${cta("contact", start)}`}<nav>${nav(true)}<a href="https://wa.me/6287810933977" rel="noopener noreferrer">WhatsApp ↗</a><button data-motion>${t("Motion|Gerak|Mouvement|Movimiento")}</button></nav><a class="brand" href="${u("home")}">${logo}</a></footer></body></html>`;
+}
