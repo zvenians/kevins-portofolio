@@ -1,7 +1,8 @@
 [
   {
     "slug": "galilea-web-portal",
-    "shot": "/project-shots/galilea-web-portal.webp",
+    "shot": "/project-shots/galilea-web-portal-1440.webp",
+    "featureOrder": 11,
     "repositoryUrl": "https://github.com/zvenians/gmahk-galilea"
   },
   {
@@ -96,8 +97,8 @@
   },
   {
     "slug": "atlas-logistics-command-center",
-    "shot": "/project-shots/atlas-logistics-command-center.webp",
-    "featureOrder": 1,
+    "shot": "/project-shots/atlas-logistics-command-center-1440.webp",
+    "featureOrder": 12,
     "repositoryUrl": "https://github.com/zvenians/atlas-project"
   },
   {
@@ -147,5 +148,23 @@
     "shot": "/project-shots/griseldalasut.webp",
     "featureOrder": 7,
     "repositoryUrl": "https://github.com/zvenians/griseldalasut"
+  },
+  {
+    "slug": "pokdakan-raharja-mandiri",
+    "shot": "/project-shots/pokdakan-raharja-mandiri-1440.webp",
+    "featureOrder": 9,
+    "repositoryUrl": "https://github.com/zvenians/pokdakanraharjamandiri"
+  },
+  {
+    "slug": "ypab-school-profile",
+    "shot": "/project-shots/ypab-school-profile-1440.webp",
+    "featureOrder": 10,
+    "repositoryUrl": "https://github.com/zvenians/project-ypab"
+  },
+  {
+    "slug": "cafe-project",
+    "shot": "/project-shots/cafe-project-1440.webp",
+    "featureOrder": 13,
+    "repositoryUrl": "https://github.com/zvenians/cafe-project"
   }
 ]
