@@ -103,6 +103,8 @@ jobs:
             exit 1
           fi
           node scripts/verify-edition.cjs
+          node scripts/verify-project-bridge.cjs
+          node scripts/verify-hero-lock.cjs
           node scripts/verify-studio.cjs
           FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-data-lab.cjs
       - name: Retain desktop, mobile, and scroll choreography visual evidence

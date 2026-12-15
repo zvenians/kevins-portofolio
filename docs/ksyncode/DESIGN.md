@@ -1,7 +1,16 @@
-# ksyncode · Beyond the Interface.
+# ksyncode · Interface in Motion
 
-Geist sets the wordmark and interface. A serif “the” breaks the rhythm of the opening. The sync mark and original ribbed knot share two directions of movement. Carbon #111310 and ivory #F2F1E9 carry text. Lime #D9F76A marks actions. Project tint stays local to each study.
+The entry composition uses real project screens, a responsive drawing grid and the Emerald Shadow mark on carbon. A film selector changes which interface is in front. Scroll moves the selected screen into focus. The next stage trades panels horizontally on wide displays and vertically on phones. The complete catalogue remains one click away.
 
-The desktop gallery uses a twelve-column alternating grid or a curved, five-position stage. Mobile preserves vertical scrolling and uses flat transforms. Fine pointers get GSAP and ScrollTrigger. Touch uses intersection reveals. Reduced motion bypasses both. Native links remain available when enhancement fails.
+## Design sources and implementation
 
-Reference contributions include Podium image continuity, Mathias Adolfsson spatial navigation, Fromanother typography, Dennis Snellenberg previews, Arnaud Rocca colour, Au-rel.io asymmetric composition, Cuberto service lists, Bruno Simon experiments and Aigocy rhythm. Several reference captures stopped at an opening screen. No reference code or media ships here.
+- Anti-Slop and Frontend Design informed the use of real work as the identity, the asymmetric exhibition and page-specific layouts. The case study compares actual desktop and mobile captures.
+- GSAP performance and ScrollTrigger guidance informed the shared ticker, transform-based scrub and reversible scene scope. The Lenis integration runs only for fine pointers. Native touch scrolling drives the same sequence.
+- Emil Kowalski’s design engineering guidance informed the reversible viewer, interruptible navigation, short feedback on press and transform origins at the source.
+- Vercel Agent Skills informed the intent prefetch, versioned images and separation of static content from optional animation. Web Interface Guidelines informed focus return, visible controls, keyboard alternatives, reduced motion and native form validation.
+
+## Reference limits
+
+Chrome captured the Awwwards and GSAP showcases, the curved stage on Mathias Adolfsson, the large title on Dennis Snellenberg, Arnaud Rocca’s editorial image entrance and Cuberto’s service hierarchy. Fromanother and Au-rel.io remained near their opening frames. Podium timed out during capture. Aigocy and Codrops served verification screens on this run. No third-party code or design assets from these sites ship with the exhibition.
+
+See [motion inventory](MOTION-SYSTEM.md) for triggers, devices and cleanup.
