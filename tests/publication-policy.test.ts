@@ -4,11 +4,12 @@ import snapshot from '../vercel-site/generated/fallback.json';
 import seed from '../apps-script/source/projects.json';
 import {exhibitionProjects} from '../vercel-site/public/atelier/spatial-hero.js';
 const atlas=seed.find(p=>p.slug==='atlas-logistics-command-center')!;
-it('shows the nine requested real projects in order',()=>{
+it('shows the fourteen requested real projects in order',()=>{
   const projects=exhibitionProjects(withBundledProjects({...snapshot,projects:[]}).projects);
   expect(projects.map(p=>p.name)).toEqual([
     'Symphony of Faith','Naomi Rouli','Wedding Demo','Bunayya','Home Care',
-    'Majelis Jemaat Galilea','GMAHK Galilea Digital Archive','Griselda Lasut — Profile & Portfolio','Fasilitas UNAI'
+    'Majelis Jemaat Galilea','GMAHK Galilea Digital Archive','Griselda Lasut — Profile & Portfolio','Fasilitas UNAI',
+    'POKDAKAN Raharja Mandiri','YPAB School Profile','GMAHK Galilea','ATLAS','Cafe Project'
   ]);
 });
 it('preserves owner fields and publishes a curated record once across repository aliases',()=>{
@@ -20,16 +21,16 @@ it('preserves owner fields and publishes a curated record once across repository
 });
 it('fails closed after a successful publication when the feed becomes unavailable',async()=>{
   const resume={name:'cv.pdf',uploadedAt:'2026-11-01'};
-  const fetch=vi.fn().mockResolvedValueOnce(Response.json({...snapshot,projects:[atlas],resume}))
+  const fetch=vi.fn().mockResolvedValueOnce(Response.json({...snapshot,projects:[{...atlas,slug:'owner-only-atlas'}],resume}))
     .mockRejectedValueOnce(new Error('offline'));
   vi.stubGlobal('fetch',fetch);
   try {
-    expect((await publicContent()).projects.some(p=>p.slug===atlas.slug)).toBe(true);
+    expect((await publicContent()).projects.some(p=>p.slug==='owner-only-atlas')).toBe(true);
     const offline=await publicContent();
-    expect(offline.projects.some(p=>p.slug===atlas.slug)).toBe(false);
+    expect(offline.projects.some(p=>p.slug==='owner-only-atlas')).toBe(false);
     expect(offline.resume).toBeNull();
-    expect(offline.projects).toHaveLength(25);
-    expect(offline.projects.filter(p=>p.status==='Real Project')).toHaveLength(9);
+    expect(offline.projects).toHaveLength(30);
+    expect(offline.projects.filter(p=>p.status==='Real Project')).toHaveLength(14);
   } finally {vi.unstubAllGlobals();}
 });
 it('rejects malformed publication and projects with non-public visibility',()=>{
