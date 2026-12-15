@@ -13,6 +13,7 @@ export const pages = [
   "lab",
   "contact",
   "capabilities",
+  "academic-support",
   "process",
 ];
 export const genres = [

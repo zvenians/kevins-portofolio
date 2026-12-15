@@ -58,6 +58,7 @@ const out = process.env.EVIDENCE_DIR || "artifacts/edition";
         "/contact",
         "/capabilities",
         "/process",
+        "/academic-support",
       ]) {
         await at(route);
         await page.evaluate(() => document.fonts.ready);

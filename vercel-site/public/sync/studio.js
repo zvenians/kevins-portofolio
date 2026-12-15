@@ -52,7 +52,7 @@ function link(e) {
     a.origin !== location.origin ||
     a.search ||
     a.hash ||
-    !/^\/(?:id\/|fr\/|es\/)?(?:work(?:\/[a-z0-9-]+)?|about|services|process|contact|capabilities|lab|id|es|fr)?$/.test(
+    !/^\/(?:id\/|fr\/|es\/)?(?:work(?:\/[a-z0-9-]+)?|about|services|process|contact|capabilities|academic-support|lab|id|es|fr)?$/.test(
       a.pathname,
     )
   )
@@ -378,7 +378,14 @@ function mount() {
     save("quiet", read("quiet") !== "true");
     refresh();
   });
-  on($("form"), "submit", async (e) => {
+  if ($("#academic-app")) {
+    import("/atelier/academic.js?v=4").then(({ mountAcademic }) => {
+      if (signal.aborted) return;
+      const dispose = mountAcademic(root.lang, "", "6287810933977");
+      signal.addEventListener("abort", dispose, { once: true });
+    }).catch(console.error);
+  }
+  on($(".contact form"), "submit", async (e) => {
     e.preventDefault();
     const form = e.target,
       out = $("output", form),
@@ -665,11 +672,20 @@ function interact(on) {
     panels.forEach((a, j) => {
       const d = (j - i + panels.length) % panels.length;
       a.dataset.depth = d;
-      a.inert = d !== 0;
+      a.inert = d > 2;
+      a.setAttribute("aria-current", String(d === 0));
     });
     film.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
   }
   focusFilm(Number(returnState?.film) || 0);
+  panels.forEach((a, i) => {
+    on(a, "click", (event) => {
+      if (a.dataset.depth === "0" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      focusFilm(i);
+    });
+    on(a, "dragstart", (event) => event.preventDefault());
+  });
   film.forEach((b, i) => on(b, "click", () => focusFilm(i)));
   if (panels.length)
     swipe($(".rack"), on, (d) =>
@@ -678,6 +694,44 @@ function interact(on) {
           panels.length,
       ),
     );
+  const monitor = $(".monitor a");
+  if (monitor) {
+    const poster = $("img", monitor);
+    const rows = all(".playlist a:has(img)");
+    let selected = null;
+    function project(row) {
+      if (row === selected) return;
+      selected?.removeAttribute("data-playing");
+      selected = row;
+      row.dataset.playing = "";
+      monitor.href = row.href;
+      $("span", monitor).textContent = row.textContent;
+      poster.src = $("img", row).src;
+      if (root.dataset.profile !== "lite") {
+        poster.getAnimations().forEach((a) => a.cancel());
+        poster.animate([{ clipPath: "inset(0 0 100%)", transform: "scale(1.08)" },
+          { clipPath: "inset(0)", transform: "scale(1)" }],
+          { duration: 460, easing: "cubic-bezier(.2,.7,.18,1)" });
+      }
+    }
+    rows.forEach((row) => {
+      on(row, "pointerenter", () => project(row));
+      on(row, "focus", () => project(row));
+    });
+    let observer;
+    function observePlaylist() {
+      observer?.disconnect();
+      if (innerWidth <= 800) return;
+      observer = new IntersectionObserver((entries) => {
+        const row = entries.find((entry) => entry.isIntersecting)?.target;
+        if (row && !$(".playlist a:is(:hover,:focus-visible)")) project(row);
+      }, { rootMargin: `-${innerHeight * .45}px 0px` });
+      rows.forEach((row) => observer.observe(row));
+    }
+    observePlaylist();
+    on(window, "resize", observePlaylist);
+    scope.signal.addEventListener("abort", () => observer?.disconnect(), { once: true });
+  }
   function preview(i) {
     const img = images[i % images.length]?.cloneNode();
     if (!img) return;
@@ -980,13 +1034,22 @@ async function refresh() {
         }),
       );
     });
-    all(".experiments>div,.facts>div").forEach((el, i) =>
+    all(".playlist>div,.facts>div").forEach((el, i) =>
       g.from(el, {
-        xPercent: i % 2 ? 5 : -5,
+        y: i % 2 ? 24 : 36,
         clipPath: "inset(0 0 18%)",
         scrollTrigger: scrub(el, "top 95%", "top 51%"),
       }),
     );
+    if (innerWidth <= 800) {
+      all(".playlist a:first-of-type img").forEach((el) =>
+        g.from(el, {
+          clipPath: "inset(12% 6%)",
+          scale: .94,
+          scrollTrigger: scrub(el, "top 94%", "center 64%"),
+        }),
+      );
+    }
     if ($(".study")) {
       g.from(".study h1", {
         clipPath: "inset(100% 0 0)",
