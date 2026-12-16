@@ -228,8 +228,8 @@ h3 {
   transition: transform 0.75s var(--ease);
 }
 @media (hover: hover) {
-  .shot:hover img {
-    transform: scale(1.04);
+  .grid .shot:hover img {
+    transform: scale(1.025);
   }
 }
 .intro,
@@ -1085,7 +1085,7 @@ button:active {
   overflow: hidden;
   border-radius: 9px;
   border: 1px solid #ffffff45;
-  box-shadow: 0 25px 70px #0008;
+  box-shadow: 0 14px 32px #0005;
   animation: assemble 0.92s var(--ease) backwards;
   animation-delay: calc(0.08s * var(--i));
   background: var(--tone);
@@ -1096,7 +1096,7 @@ button:active {
   transition: scale 0.7s var(--ease);
 }
 .panel:hover img {
-  scale: 1.045;
+  scale: 1.025;
 }
 .panel small {
   position: absolute;
@@ -1193,7 +1193,7 @@ button:active {
   gap: 3rem;
 }
 [data-motion-ready] .runway {
-  height: calc(100svh + 60svh * var(--changes));
+  height: calc(100svh + 40svh * var(--changes));
   position: relative;
 }
 [data-motion-ready] .frames {
@@ -1204,7 +1204,7 @@ button:active {
 }
 .frames article {
   display: grid;
-  grid-template-columns: 60% 1fr;
+  grid-template-columns: 62% 1fr;
   gap: 4vw;
   align-items: center;
 }
@@ -1213,7 +1213,7 @@ button:active {
   inset: 0;
 }
 .frames .shot {
-  padding: 6%;
+  padding: 3%;
   background: var(--tone);
 }
 .frames h3 {
@@ -1275,7 +1275,7 @@ button:active {
 .rows summary {
   position: relative;
   transition:
-    padding 0.35s,
+    translate 0.3s,
     color 0.3s;
 }
 .rows summary:before {
@@ -1292,7 +1292,7 @@ button:active {
   transform: scaleX(1);
 }
 .rows summary:is(:hover, :focus-visible) {
-  padding-left: 1.25vw;
+  translate: .45vw 0;
 }
 .rows.services details {
   position: relative;
@@ -1776,10 +1776,10 @@ body:has(.home) header {
     padding: 1rem 0;
   }
   .frames .shot {
-    padding: 5%;
+    padding: 3%;
   }
   [data-motion-ready] .runway {
-    height: calc(100svh + 52svh * var(--changes));
+    height: calc(100svh + 36svh * var(--changes));
   }
   .rows.capabilities {
     display: block;
@@ -2049,7 +2049,7 @@ body:has(.directory:not([hidden])) .menu:after {
 }
 /* Only painted surfaces intercept a press in the stack. */
 .rack .panel { pointer-events: none; }
-.rack .panel:not([inert]) div, .rack .panel small { pointer-events: auto; }
+.rack .panel:not([inert]) div, .rack .panel:not([inert]) small { pointer-events: auto; }
 .rack .panel:is([data-depth="1"],[data-depth="2"]):is(:hover,:focus-visible) {
   translate: -1% -4%;
 }
@@ -2161,3 +2161,22 @@ body:has(.directory:not([hidden])) .menu:after {
   animation: consult-in .65s var(--ease);
 }
 .lab .experiments { padding-top: 2vw; }
+
+.frames [hidden] {display:none!important}
+.frames .shot img,.study .shot img {object-fit:contain;transition:none;clip-path:none}
+.frames .shot:after,.deck .shot:after {display:none}
+.frames .caption {min-width:0;overflow-wrap:anywhere}
+.frames article {pointer-events:none}
+.frames article:not([inert]) :is(a,button) {pointer-events:auto}
+[data-routing] header {cursor:progress}
+[data-routing] header:after {content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--lime);transform-origin:left;animation:route-load 1.2s ease-out both}
+@keyframes route-load {from{transform:scaleX(0)} to{transform:scaleX(.94)}}
+@media(max-height:540px) {
+  [data-motion-ready] .frames article {grid-template-columns:48% 1fr;gap:2vw}
+  .frames h3 {font-size:min(4vw,7vh)}
+  .frames .caption p {font-size:14px;margin:.5rem 0}
+  .frames .shot img {max-height:60svh}
+}
+@media(hover:none),(pointer:coarse) {
+  .panel:hover img,.grid .shot:hover img {transform:none;scale:1;clip-path:none}
+}
