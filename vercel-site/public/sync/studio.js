@@ -954,8 +954,8 @@ function mountStage(frames, ST, signal) {
         : "";
       if (j === next) {
         const distance = pair ? (j === i ? -mix : 1 - mix) : 0;
-        caption.style.transform = `translateY(${distance * 36}px)`;
-        caption.style.opacity = 1 - Math.abs(distance) * 1.6;
+        caption.style.transform = `translateY(${distance * 18}px)`;
+        caption.style.opacity = 1 - Math.abs(distance) * 0.35;
       }
     }
     if (active !== next) {

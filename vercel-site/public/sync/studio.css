@@ -2180,3 +2180,20 @@ body:has(.directory:not([hidden])) .menu:after {
 @media(hover:none),(pointer:coarse) {
   .panel:hover img,.grid .shot:hover img {transform:none;scale:1;clip-path:none}
 }
+
+/* Both layers share a viewport-relative origin, independent of caption height. */
+@media (max-width:700px) and (min-height:541px) {
+  [data-motion-ready] .frames article {
+    display:block;
+    align-content:start;
+    padding-top:clamp(4px, calc(48svh - 29vw - 155px), 20svh);
+  }
+  [data-motion-ready] .frames .shot img {max-height:39svh}
+  [data-motion-ready] .frames .caption {padding:1.25rem 0 0}
+  [data-motion-ready] .frames .caption h3 {font-size:min(8vw, 5.2svh)}
+  [data-motion-ready] .frames .caption p {font-size:clamp(14px,2svh,19px);margin:.65rem 0}
+  [data-motion-ready] .frames .caption .links {margin-top:.75rem}
+}
+@media(max-height:540px) {
+  [data-motion-ready] .frames article {display:grid}
+}
