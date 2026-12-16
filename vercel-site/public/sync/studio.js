@@ -20,11 +20,17 @@ const cache = new Map();
 const positions = new Map();
 let current = location.href;
 history.scrollRestoration = "manual";
-let degraded = false, intent, request;
+let degraded = false,
+  intent,
+  request;
 const decoded = async (img) => {
   img.loading = "eager";
-  try { await img.decode(); return img.naturalWidth > 0; }
-  catch { return false; }
+  try {
+    await img.decode();
+    return img.naturalWidth > 0;
+  } catch {
+    return false;
+  }
 };
 function profile() {
   const lite =
@@ -32,7 +38,11 @@ function profile() {
     read("quiet") === "true" ||
     navigator.connection?.saveData ||
     (battery?.level < 0.16 && !battery.charging);
-  root.dataset.profile = lite ? "lite" : fine.matches && !degraded ? "high" : "balanced";
+  root.dataset.profile = lite
+    ? "lite"
+    : fine.matches && !degraded
+      ? "high"
+      : "balanced";
   $("[data-motion]").setAttribute("aria-pressed", String(!lite));
   return !lite;
 }
@@ -40,13 +50,20 @@ function warm(url, signal) {
   if (cache.has(url)) return cache.get(url);
   if (cache.size >= 2) cache.delete(cache.keys().next().value);
   const timeout = AbortSignal.timeout(8000);
-  const result = fetch(url, {signal: signal ? AbortSignal.any([signal, timeout]) : timeout})
-    .then(r => r.ok ? r.text() : null).catch(() => null);
+  const result = fetch(url, {
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+  })
+    .then((r) => (r.ok ? r.text() : null))
+    .catch(() => null);
   cache.set(url, result);
-  const expire = () => { if (cache.get(url) === result) cache.delete(url); };
-  result.then(text => { if (!text) expire(); });
+  const expire = () => {
+    if (cache.get(url) === result) cache.delete(url);
+  };
+  result.then((text) => {
+    if (!text) expire();
+  });
   setTimeout(expire, 20000);
-  signal?.addEventListener("abort",expire,{once:true});
+  signal?.addEventListener("abort", expire, { once: true });
   return result;
 }
 function link(e) {
@@ -65,12 +82,21 @@ function link(e) {
     return;
   return a;
 }
-for (const event of ["pointerover","focusin","pointerout","focusout"])
-  document.addEventListener(event, e => {
+for (const event of ["pointerover", "focusin", "pointerout", "focusout"])
+  document.addEventListener(event, (e) => {
     clearTimeout(intent);
     const a = link(e);
-    if (!a || event.endsWith("out") || root.dataset.profile !== "high" || a.href === location.href) return;
-    intent = setTimeout(() => { if (a.isConnected && a.matches(":hover,:focus")) warm(a.href,scope.signal); },150);
+    if (
+      !a ||
+      event.endsWith("out") ||
+      root.dataset.profile !== "high" ||
+      a.href === location.href
+    )
+      return;
+    intent = setTimeout(() => {
+      if (a.isConnected && a.matches(":hover,:focus"))
+        warm(a.href, scope.signal);
+    }, 150);
   });
 let routeID = history.state?.motion || crypto.randomUUID();
 history.replaceState({ motion: routeID }, "");
@@ -204,13 +230,20 @@ function begin(source, slug) {
         scale = Math.min(sx, dest.height / from.height);
       hidden = target;
       hidden.style.visibility = "hidden";
-      tween(clone, [
-        { transform: "none" },
-        { transform: `translate(${dx}px,${dy}px) scale(${scale})` },
-      ], 420).onfinish = done;
+      tween(
+        clone,
+        [
+          { transform: "none" },
+          { transform: `translate(${dx}px,${dy}px) scale(${scale})` },
+        ],
+        420,
+      ).onfinish = done;
     } else {
       done();
-      $("main").animate([{transform:"translateY(12px)"},{}],{duration:240,easing:"ease-out"});
+      $("main").animate([{ transform: "translateY(12px)" }, {}], {
+        duration: 240,
+        easing: "ease-out",
+      });
     }
   };
 }
@@ -246,11 +279,14 @@ async function go(url, back = false, source = null) {
     location.href = url;
     return;
   }
-  const dest = $(".study .shot img",next);
+  const dest = $(".study .shot img", next);
   if (dest && profile()) {
-    const image = document.importNode(dest,false);
-    await Promise.race([decoded(image),new Promise(resolve=>setTimeout(resolve,1200))]);
-    if(token !== pending) return;
+    const image = document.importNode(dest, false);
+    await Promise.race([
+      decoded(image),
+      new Promise((resolve) => setTimeout(resolve, 1200)),
+    ]);
+    if (token !== pending) return;
   }
   delete root.dataset.routing;
   const finish = begin(source, slug);
@@ -274,7 +310,9 @@ async function go(url, back = false, source = null) {
     $(".tools input").value = state.query || "";
     $(".tools select").value = state.genre || "";
   }
-  mount();
+  const mounted = mount();
+  if (back && state?.y && $(".frames")) await mounted;
+  if (pending !== token) return;
   $("main").focus({ preventScroll: true });
   scrollTo(0, state?.y || 0);
   smooth?.resize();
@@ -282,6 +320,8 @@ async function go(url, back = false, source = null) {
   window.ScrollTrigger?.update();
   if (location.hash)
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (back && slug)
+    thumb(slug)?.closest("a,button")?.focus({ preventScroll: true });
   finish();
 }
 
@@ -300,6 +340,8 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   if (a.href === location.href) {
     pending = null;
+    request?.abort();
+    delete root.dataset.routing;
     journey?.abort();
     closeMenu();
     scrollTo(0, 0);
@@ -329,11 +371,13 @@ function mount() {
     refresh();
   });
   if ($("#academic-app")) {
-    import("/atelier/academic.js?v=4").then(({ mountAcademic }) => {
-      if (signal.aborted) return;
-      const dispose = mountAcademic(root.lang, "", "6287810933977");
-      signal.addEventListener("abort", dispose, { once: true });
-    }).catch(console.error);
+    import("/atelier/academic.js?v=4")
+      .then(({ mountAcademic }) => {
+        if (signal.aborted) return;
+        const dispose = mountAcademic(root.lang, "", "6287810933977");
+        signal.addEventListener("abort", dispose, { once: true });
+      })
+      .catch(console.error);
   }
   on($(".contact form"), "submit", async (e) => {
     e.preventDefault();
@@ -361,10 +405,11 @@ function mount() {
   });
   if ($(".collection")) collection(on);
   if ($("dialog")) gallery(on);
-  refresh();
+  return refresh();
 }
 function swipe(el, on, fn) {
-  let dragFrame, x,
+  let dragFrame,
+    x,
     y,
     block = false;
   on(el, "pointerdown", (e) => {
@@ -382,11 +427,22 @@ function swipe(el, on, fn) {
     el.style.removeProperty("--drag");
   }
   on(el, "pointermove", (e) => {
-    if (x == null || !el.matches(".deck") || root.dataset.profile === "lite") return;
-    const dx = e.clientX - x, dy = e.clientY - y;
-    if (Math.abs(dy)>8 && Math.abs(dy)>Math.abs(dx)) { release(); x=null; return; }
+    if (x == null || !el.matches(".deck") || root.dataset.profile === "lite")
+      return;
+    const dx = e.clientX - x,
+      dy = e.clientY - y;
+    if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+      release();
+      x = null;
+      return;
+    }
     cancelAnimationFrame(dragFrame);
-    dragFrame=requestAnimationFrame(()=>el.style.setProperty("--drag", Math.max(-120,Math.min(120,dx*.46))+"px"));
+    dragFrame = requestAnimationFrame(() =>
+      el.style.setProperty(
+        "--drag",
+        Math.max(-120, Math.min(120, dx * 0.46)) + "px",
+      ),
+    );
   });
   scope.signal.addEventListener("abort", release);
   on(window, "pointercancel", () => {
@@ -519,7 +575,14 @@ function collection(on) {
 }
 const scripts = new Map();
 function script(src) {
-  if (!scripts.has(src)) scripts.set(src, load(src).catch(e=>{scripts.delete(src);throw e;}));
+  if (!scripts.has(src))
+    scripts.set(
+      src,
+      load(src).catch((e) => {
+        scripts.delete(src);
+        throw e;
+      }),
+    );
   return scripts.get(src);
 }
 function load(src) {
@@ -558,17 +621,29 @@ function gallery(on) {
     );
     return anim;
   }
-  let revision = 0;
+  let revision = 0,
+    committed = 0;
   const signal = scope.signal;
-  signal.addEventListener("abort",()=>{revision++;anim?.cancel();if(modal.open)modal.close();});
+  signal.addEventListener("abort", () => {
+    revision++;
+    anim?.cancel();
+    if (modal.open) modal.close();
+  });
   async function show(i, trigger) {
-    const version = ++revision, dir = Math.sign(i-current);
+    const version = ++revision,
+      dir = Math.sign(i - current);
     anim?.cancel();
     current = (i + photos.length) % photos.length;
     const img = $("img", photos[current]).cloneNode();
     img.loading = "eager";
     img.sizes = "100vw";
-    if (!await decoded(img) || version !== revision || signal.aborted) return;
+    const ok = await decoded(img);
+    if (version !== revision || signal.aborted) return;
+    if (!ok) {
+      current = committed;
+      return;
+    }
+    committed = current;
     area.replaceChildren(img);
     area.classList.remove("zoom");
     $("output", modal).textContent = $("small", photos[current]).textContent;
@@ -579,13 +654,9 @@ function gallery(on) {
       smooth?.stop();
       flight(false);
     } else if (profile())
-      anim = img.animate(
-        [
-          { transform: `translateX(${dir * 6}%)` },
-          {},
-        ],
-        { duration: 290 },
-      );
+      anim = img.animate([{ transform: `translateX(${dir * 6}%)` }, {}], {
+        duration: 290,
+      });
   }
   function close() {
     revision++;
@@ -644,7 +715,14 @@ function interact(on) {
   focusFilm(Number(returnState?.film) || 0);
   panels.forEach((a, i) => {
     on(a, "click", (event) => {
-      if (a.dataset.depth === "0" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        a.dataset.depth === "0" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       event.preventDefault();
       focusFilm(i);
     });
@@ -662,12 +740,19 @@ function interact(on) {
   if (monitor) {
     const poster = $("img", monitor);
     const rows = all(".playlist a:has(img)");
-    let selected = null, wanted;
+    let selected = null,
+      wanted;
     const signal = scope.signal;
     async function project(row) {
       wanted = row;
-      if (selected === row || !await decoded($("img",row)) || signal.aborted || wanted!==row) return;
-      poster.alt = $("img",row).alt;
+      if (
+        selected === row ||
+        !(await decoded($("img", row))) ||
+        signal.aborted ||
+        wanted !== row
+      )
+        return;
+      poster.alt = $("img", row).alt;
       if (row === selected) return;
       selected?.removeAttribute("data-playing");
       selected = row;
@@ -677,9 +762,13 @@ function interact(on) {
       poster.src = $("img", row).src;
       if (root.dataset.profile !== "lite") {
         poster.getAnimations().forEach((a) => a.cancel());
-        poster.animate([{ clipPath: "inset(0 0 100%)", transform: "scale(1.08)" },
-          { clipPath: "inset(0)", transform: "scale(1)" }],
-          { duration: 460, easing: "cubic-bezier(.2,.7,.18,1)" });
+        poster.animate(
+          [
+            { clipPath: "inset(0 0 100%)", transform: "scale(1.08)" },
+            { clipPath: "inset(0)", transform: "scale(1)" },
+          ],
+          { duration: 460, easing: "cubic-bezier(.2,.7,.18,1)" },
+        );
       }
     }
     rows.forEach((row) => {
@@ -690,15 +779,20 @@ function interact(on) {
     function observePlaylist() {
       observer?.disconnect();
       if (innerWidth <= 800) return;
-      observer = new IntersectionObserver((entries) => {
-        const row = entries.find((entry) => entry.isIntersecting)?.target;
-        if (row && !$(".playlist a:is(:hover,:focus-visible)")) project(row);
-      }, { rootMargin: `-${innerHeight * .45}px 0px` });
+      observer = new IntersectionObserver(
+        (entries) => {
+          const row = entries.find((entry) => entry.isIntersecting)?.target;
+          if (row && !$(".playlist a:is(:hover,:focus-visible)")) project(row);
+        },
+        { rootMargin: `-${innerHeight * 0.45}px 0px` },
+      );
       rows.forEach((row) => observer.observe(row));
     }
     observePlaylist();
     on(window, "resize", observePlaylist);
-    scope.signal.addEventListener("abort", () => observer?.disconnect(), { once: true });
+    scope.signal.addEventListener("abort", () => observer?.disconnect(), {
+      once: true,
+    });
   }
   function preview(i) {
     const img = images[i % images.length]?.cloneNode();
@@ -808,62 +902,102 @@ function interact(on) {
 let libs;
 // Scroll owns geometry. An undecoded request may never displace the committed frame.
 function mountStage(frames, ST, signal) {
-  const rows = frames.map(el=>({el,shot:$(".shot",el),img:$(".shot img",el),caption:$(".caption",el)}));
-  let progress=0, visible=[], active=-1;
-  const ready = new Set(), queue = new Set();
+  const rows = frames.map((el) => ({
+    el,
+    shot: $(".shot", el),
+    img: $(".shot img", el),
+    caption: $(".caption", el),
+  }));
+  let progress = 0,
+    visible = [],
+    active = -1;
+  const ready = new Set(),
+    queue = new Set();
   function prepare(i) {
     if (!rows[i] || ready.has(i) || queue.has(i)) return;
     queue.add(i);
-    decoded(rows[i].img).then(ok=>{
+    decoded(rows[i].img).then((ok) => {
       if (signal.aborted) return;
-      if(ok){ ready.add(i); render(); }
+      if (ok) {
+        ready.add(i);
+        render();
+      }
     });
   }
   function render() {
-    const i=Math.floor(progress), t=progress-i;
-    const amount=Math.max(0, Math.min(1,(t-.14)/.72));
-    const mix=amount*amount*(3-2*amount);
-    const next=i+Number(mix>=.5);
+    const i = Math.floor(progress),
+      t = progress - i;
+    const amount = Math.max(0, Math.min(1, (t - 0.14) / 0.72));
+    const mix = amount * amount * (3 - 2 * amount);
+    const next = i + Number(mix >= 0.5);
     prepare(next);
-    if(!ready.has(next)) return;
-    const pair=mix>0 && mix<1 && ready.has(i) && ready.has(i+1);
-    const show=pair?[i,i+1]:[next];
-    for(const j of visible){
-      if(show.includes(j)) continue;
-      rows[j].el.hidden=true;
-      rows[j].el.inert=true;
+    if (!ready.has(next)) return;
+    const pair = mix > 0 && mix < 1 && ready.has(i) && ready.has(i + 1);
+    const show = pair ? [i, i + 1] : [next];
+    for (const j of visible) {
+      if (show.includes(j)) continue;
+      rows[j].el.hidden = true;
+      rows[j].el.inert = true;
     }
-    visible=show;
-    for(const j of show){
-      const {el,shot,caption}=rows[j];
-      el.hidden=false;
-      el.inert=j!==next;
-      el.style.zIndex=j===i?"1":"2";
-      caption.hidden=j!==next;
-      const shift=pair && j!==i ? (1-mix)*101 : 0;
-      shot.style.clipPath=shift ? (innerWidth<=700 ? `inset(${shift}% 0 0)` : `inset(0 0 0 ${shift}%)`) : "";
-      if(j===next) {
-        const distance=pair ? (j===i?-mix:1-mix):0;
-        caption.style.transform=`translateY(${distance*36}px)`;
-        caption.style.opacity=1-Math.abs(distance)*1.6;
+    visible = show;
+    for (const j of show) {
+      const { el, shot, caption } = rows[j];
+      el.hidden = false;
+      el.inert = j !== next;
+      el.style.zIndex = j === i ? "1" : "2";
+      caption.hidden = j !== next;
+      const shift = pair && j !== i ? (1 - mix) * 101 : 0;
+      shot.style.clipPath = shift
+        ? innerWidth <= 700
+          ? `inset(${shift}% 0 0)`
+          : `inset(0 0 0 ${shift}%)`
+        : "";
+      if (j === next) {
+        const distance = pair ? (j === i ? -mix : 1 - mix) : 0;
+        caption.style.transform = `translateY(${distance * 36}px)`;
+        caption.style.opacity = 1 - Math.abs(distance) * 1.6;
       }
     }
-    if(active!==next){
-      active=next;
-      rows[next].el.parentNode.dataset.active=rows[next].el.dataset.id;
+    if (active !== next) {
+      active = next;
+      rows[next].el.parentNode.dataset.active = rows[next].el.dataset.id;
     }
-    prepare(i+1);
+    if (progress > 0) prepare(i + 1);
   }
-  rows.forEach(({el},i)=>{el.hidden=el.inert=i!==0;});
+  rows.forEach(({ el }, i) => {
+    el.hidden = el.inert = i !== 0;
+  });
+  const near = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        prepare(1);
+        near.disconnect();
+      }
+    },
+    { rootMargin: "65% 0px" },
+  );
+  near.observe(rows[0].el.parentNode);
+  signal.addEventListener("abort", () => near.disconnect());
   ready.add(0);
   render();
-  ST.create({trigger:".runway", start:()=>"top "+$("header").offsetHeight,end:"bottom bottom",
-    onUpdate:self=>{progress=self.progress*(rows.length-1);render();}});
-  signal.addEventListener("abort",()=>{
+  ST.create({
+    trigger: ".runway",
+    start: () => "top " + $("header").offsetHeight,
+    end: "bottom bottom",
+    onUpdate: (self) => {
+      progress = self.progress * (rows.length - 1);
+      render();
+    },
+  });
+  signal.addEventListener("abort", () => {
     delete rows[0].el.parentNode.dataset.active;
-    rows.forEach(({el,caption,shot})=>{
-      el.hidden=el.inert=caption.hidden=false;
-      el.style.zIndex=shot.style.clipPath=caption.style.transform=caption.style.opacity="";
+    rows.forEach(({ el, caption, shot }) => {
+      el.hidden = el.inert = caption.hidden = false;
+      el.style.zIndex =
+        shot.style.clipPath =
+        caption.style.transform =
+        caption.style.opacity =
+          "";
     });
   });
 }
@@ -885,8 +1019,8 @@ async function refresh() {
   }
   if (signal.aborted || id !== refreshID) return;
   const first = $(".frames .shot img");
-  if (first && !first.naturalWidth && !await decoded(first)) return;
-  if(signal.aborted) return;
+  if (first && !(await decoded(first))) return;
+  if (signal.aborted) return;
   root.dataset.motionReady = "";
   const { gsap: g, ScrollTrigger: ST } = window;
   g.registerPlugin(ST);
@@ -898,21 +1032,23 @@ async function refresh() {
       .catch(() => {});
   else if (high) connect();
   function connect() {
-    if (!window.Lenis || signal.aborted) return;
+    if (!window.Lenis || signal.aborted || degraded) return;
     const lenis = (smooth = new window.Lenis({
       autoRaf: false,
       lerp: 0.14,
       smoothWheel: true,
       prevent: (el) => el.closest?.("dialog,.photos,.directory,textarea"),
     }));
-    const tick = (time) => { if (!document.hidden && smooth===lenis) lenis.raf(time*1000); };
+    const tick = (time) => {
+      if (!document.hidden && smooth === lenis) lenis.raf(time * 1000);
+    };
     lenis.on("scroll", ST.update);
     g.ticker.add(tick);
     signal.addEventListener(
       "abort",
       () => {
         g.ticker.remove(tick);
-        if(smooth===lenis) lenis.destroy();
+        if (smooth === lenis) lenis.destroy();
         smooth = null;
       },
       { once: true },
@@ -977,7 +1113,13 @@ async function refresh() {
         scrollTrigger: scrub(el, "top 98%", "top 67%"),
       }),
     );
-    all(".intro p").forEach(el=>g.from(el,{y:18,opacity:.65,scrollTrigger:scrub(el,"top 88%","center 55%")}));
+    all(".intro p").forEach((el) =>
+      g.from(el, {
+        y: 18,
+        opacity: 0.65,
+        scrollTrigger: scrub(el, "top 88%", "center 55%"),
+      }),
+    );
     all(".flow").forEach((el) => {
       g.from(all("path", el), {
         strokeDashoffset: 1,
@@ -1020,7 +1162,7 @@ async function refresh() {
       all(".playlist a:first-of-type img").forEach((el) =>
         g.from(el, {
           clipPath: "inset(12% 6%)",
-          scale: .94,
+          scale: 0.94,
           scrollTrigger: scrub(el, "top 94%", "center 64%"),
         }),
       );
@@ -1042,19 +1184,37 @@ async function refresh() {
         scrollTrigger: scrub(".study", "top top", "center 25%"),
       });
       const screens = all(".photos img");
-      const features = screens.filter(img => img.width >= img.height && !/390|768/.test(img.alt)).slice(1);
+      const features = screens
+        .filter(
+          (img) =>
+            Number(img.getAttribute("width")) >=
+            Number(img.getAttribute("height")),
+        )
+        .slice(1);
       let selection;
       all(".facts>div").forEach((el, i) => {
         const pick = async () => {
-          const target = $(".walk figure img"), src = features[i] || screens[0];
+          const target = $(".walk figure img"),
+            src = features[i] || screens[0];
           selection = src;
-          if (!target || !src || !await decoded(src) || signal.aborted || selection !== src || target.src===src.src) return;
+          if (
+            !target ||
+            !src ||
+            !(await decoded(src)) ||
+            signal.aborted ||
+            selection !== src ||
+            target.src === src.src
+          )
+            return;
           target.srcset = src.srcset;
           target.src = src.src;
           target.alt = src.alt;
           $(".walk small").textContent = src.alt;
-          target.getAnimations().forEach(a=>a.cancel());
-          target.animate([{transform:"translateY(12px)"},{}],{duration:270,easing:"ease-out"});
+          target.getAnimations().forEach((a) => a.cancel());
+          target.animate([{ transform: "translateY(12px)" }, {}], {
+            duration: 270,
+            easing: "ease-out",
+          });
         };
         ST.create({
           trigger: el,
@@ -1079,8 +1239,11 @@ async function refresh() {
       scrollTrigger: scrub("footer", "top 96%", "bottom bottom"),
     });
     let timer;
-    const sync = () => { clearTimeout(timer); timer=setTimeout(()=>ST.refresh(),100); };
-    signal.addEventListener("abort",()=>clearTimeout(timer));
+    const sync = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => ST.refresh(), 100);
+    };
+    signal.addEventListener("abort", () => clearTimeout(timer));
     document.addEventListener("toggle", sync, true);
     signal.addEventListener("abort", () =>
       document.removeEventListener("toggle", sync, true),
@@ -1090,21 +1253,21 @@ async function refresh() {
       bounds,
       slow = 0;
     function sample(time, ms) {
-      if (ms > 33) slow++;
+      if (ms > 33 && !document.hidden) slow++;
       else slow = Math.max(0, slow - 1);
       if (slow > 7 && !degraded) {
         degraded = true;
         root.dataset.profile = "balanced";
         smooth?.destroy();
         smooth = null;
-        if(hot) hot.style.translate=hot.style.transform="";
+        if (hot) hot.style.translate = hot.style.transform = "";
       }
       if (!event) return;
       const { clientX: x, clientY: y } = event;
       event = null;
       const f = $(".float");
       if (f.style.display === "block")
-        f.style.transform = `translate(${Math.min(innerWidth - f.offsetWidth - 8, x + 16)}px,${Math.max(0, Math.min(innerHeight-f.offsetHeight-8,y-innerWidth*.08))}px)`;
+        f.style.transform = `translate(${Math.min(innerWidth - f.offsetWidth - 8, x + 16)}px,${Math.max(0, Math.min(innerHeight - f.offsetHeight - 8, y - innerWidth * 0.08))}px)`;
       if (!hot || !bounds || root.dataset.profile !== "high") return;
       const dx = (x - bounds.left) / bounds.width - 0.5,
         dy = (y - bounds.top) / bounds.height - 0.5;
