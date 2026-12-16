@@ -1,0 +1,480 @@
+{
+  "atlas-logistics-command-center_0": {
+    "sha256": "ef57f9cfe57fbe3c3021093b669033adf036253e4c8279c76d5e5de37675c13c",
+    "label": "1440",
+    "previous": "atlas-logistics-command-center-3c4c830226d68bc4.webp"
+  },
+  "atlas-logistics-command-center_1": {
+    "sha256": "65a12c050dd01aca9e4f8747b21815c059bdb2b1ba50acaa784827d004fd2a2f",
+    "label": "390",
+    "previous": "atlas-logistics-command-center-a4416f26afa956b4.webp"
+  },
+  "atlas-logistics-command-center_2": {
+    "sha256": "89ec4f14bfa376861e9f841d0738981a3ddb128d25d70cb4605649222f27ff9b",
+    "label": "768",
+    "previous": "atlas-logistics-command-center-1d0504e8ac12c6e8.webp"
+  },
+  "atlas-logistics-command-center_3": {
+    "sha256": "5bd8e633fe90d22d93e60833c02fcf61d890195816d23eed92451b84087adf7d",
+    "label": "Operations dashboard",
+    "previous": "atlas-logistics-command-center-e3f88ac83334b5bc.webp"
+  },
+  "atlas-logistics-command-center_4": {
+    "sha256": "26e6eba37cafc69efa4a588b7e128fbe41487db3f9c37640f79bcefb4d937ca7",
+    "label": "Fleet map \u00b7 simulation",
+    "previous": "atlas-logistics-command-center-9cba83704f7e6b9e.webp"
+  },
+  "atlas-logistics-command-center_5": {
+    "sha256": "ab0d44f273cfbd80fcb7355c85c7733049e10eaa7f8ba8bcf2f5855047928cf9",
+    "label": "3D camera \u00b7 simulation",
+    "previous": "atlas-logistics-command-center-07c3794c93e46172.webp"
+  },
+  "bunayya-school_0": {
+    "sha256": "b12e5872066f091542f159a97cb0182c3e8b0fbd5f2f4ff6d9f09138df27d558",
+    "label": "1440",
+    "previous": "bunayya-school-51a9ff13384475c6.webp"
+  },
+  "bunayya-school_1": {
+    "sha256": "77931a124d6a0883c679ea91f93aae8a52eb4c9e0168125ff38e5cdf478141eb",
+    "label": "390",
+    "previous": "bunayya-school-385462b5fc1b2b3a.webp"
+  },
+  "bunayya-school_2": {
+    "sha256": "27c4fdaca97364045ca30971c9e755c2aa10e5ac6e0fdba2ac9158ab7a7102b3",
+    "label": "768",
+    "previous": "bunayya-school-6461fab5d1011b05.webp"
+  },
+  "bunayya-school_3": {
+    "sha256": "b3d36e4bf6665df2c8829e3c4584ee43c33f91379202eab428616157d42405fb",
+    "label": "Admissions",
+    "previous": "bunayya-school-4a0f08fd2558e628.webp"
+  },
+  "bunayya-school_4": {
+    "sha256": "cf33835123a678189ec8200cbeb2658c422a6db243e2bfb024958e12643d429c",
+    "label": "Bunayya I",
+    "previous": "bunayya-school-bbf083401c5c3b61.webp"
+  },
+  "bunayya-school_5": {
+    "sha256": "56a6d5573751c0963eea3485f3b613e9d88a7fbc46829a3306ce0915e6c125d1",
+    "label": "Bunayya Ii",
+    "previous": "bunayya-school-563e3261a5c3ca21.webp"
+  },
+  "bunayya-school_6": {
+    "sha256": "b9eb7d2e3adb5ae2b5cde83e131d3e4b5f7b04df963efaba3bd9802e96a1b3c0",
+    "label": "Learning",
+    "previous": "bunayya-school-b6e4b0fbf5fcbb81.webp"
+  },
+  "bunayya-school_7": {
+    "sha256": "9d952de3b541f9012051c268bffbb2f74a4f26ef5d8b41099ddb29a0bedaf066",
+    "label": "English interface",
+    "previous": "bunayya-school-e95e27ee7e8fa7b6.webp"
+  },
+  "cafe-project_0": {
+    "sha256": "4274ce0e6bebac95735f0cfabb6cc61f738bc5bc441db094286a0aed875a56e2",
+    "label": "1440",
+    "previous": "cafe-project-97a558f0136b3bd4.webp"
+  },
+  "cafe-project_1": {
+    "sha256": "280a8723b46fde36a3507dc7bf20bd25bdad73c5d75912fe6f3d5f4067d0f645",
+    "label": "390",
+    "previous": "cafe-project-23c8cdd4024c3938.webp"
+  },
+  "cafe-project_2": {
+    "sha256": "1ed5cb1b81c8318e8d2792dbd743c79c4d321c18b8ab9bb12fd896df47ec4f0d",
+    "label": "768",
+    "previous": "cafe-project-9b6249643fdbf4e6.webp"
+  },
+  "cafe-project_3": {
+    "sha256": "0b4afd1f5e362c5f75501e3af3bfc6d90cb444c2fae8bf843931885be61e07f9",
+    "label": "Brew Guide",
+    "previous": "cafe-project-ba0593069f9e6269.webp"
+  },
+  "cafe-project_4": {
+    "sha256": "3bbc213f95b18b312a9408ad5ee39747ab520e95eaff3dd760a655e1994cb0f0",
+    "label": "Menu",
+    "previous": "cafe-project-f9dd97fdd1f7a151.webp"
+  },
+  "cafe-project_5": {
+    "sha256": "619aee96a9c038c75b793bb22efdcfe2bc333df3b5791561c43fa2bcae5e5175",
+    "label": "Visit",
+    "previous": "cafe-project-37d2d266ad67b3f1.webp"
+  },
+  "cafe-project_6": {
+    "sha256": "72a34a97b10329f577ef88b764178f2acb1f6efb304da781f5ea9ef93d0abbb1",
+    "label": "Brew Recipes",
+    "previous": "cafe-project-12149e7f27188585.webp"
+  },
+  "cafe-project_7": {
+    "sha256": "ad83fcf4e7c7ef208c625592e7ee6dc2fbca29520a125c1807b37bb5c03793b0",
+    "label": "Non-coffee filter",
+    "previous": "cafe-project-98751e527e909c42.webp"
+  },
+  "cafe-project_8": {
+    "sha256": "fe31e05cf139ee0ba136c08a331aac9627d04ee96cdec8904744ebf7d048870e",
+    "label": "Cart with selected item",
+    "previous": "cafe-project-313cbc3344932b3a.webp"
+  },
+  "digital-wedding-invitation_0": {
+    "sha256": "d3578639d1219e8ad61cc353ba2f9f11ae72e43844f672846b28fa294fa79720",
+    "label": "1440",
+    "previous": "digital-wedding-invitation-762a14fac401e263.webp"
+  },
+  "digital-wedding-invitation_1": {
+    "sha256": "40424fe8f0cc9a6a3167402e4dd4b97dbe84f8b2a73dce49816786aad35d8f15",
+    "label": "390",
+    "previous": "digital-wedding-invitation-6e4c3b3552782976.webp"
+  },
+  "digital-wedding-invitation_2": {
+    "sha256": "cf09cd59c08e9814768cd0fd8875d6ac8dd649930b29a367629a10234360f28e",
+    "label": "768",
+    "previous": "digital-wedding-invitation-7a44ec54b3262eb9.webp"
+  },
+  "galilea-digital-archive_0": {
+    "sha256": "6bca0d61810ef47e8410fedbf70a8d3a508c8d6868fc64f8396c423fe116bb8f",
+    "label": "1440",
+    "previous": "galilea-digital-archive-128d60089812b237.webp"
+  },
+  "galilea-digital-archive_1": {
+    "sha256": "9b76b4be1d507c367d683dc3506b54275357c3e800f1c23b40862e5093cb4ea9",
+    "label": "390",
+    "previous": "galilea-digital-archive-0893afc547fb889f.webp"
+  },
+  "galilea-digital-archive_2": {
+    "sha256": "d85ed7114be580ad27c827bbfb01c7d12192564d7a4d7994b89d764e03ca488f",
+    "label": "768",
+    "previous": "galilea-digital-archive-176b61afeb174dba.webp"
+  },
+  "galilea-digital-archive_3": {
+    "sha256": "c40732bb7b1d4815e6c963e22b89ed879dc6f5d84140a3962db35739adbac025",
+    "label": "Upload access",
+    "previous": "galilea-digital-archive-4cc5949493025554.webp"
+  },
+  "galilea-web-portal_0": {
+    "sha256": "da686bac8625319bbef24770e807568dd6e9862e077bf4ee818c62557147fbbb",
+    "label": "1440",
+    "previous": "galilea-web-portal-39b1b52bd02655f4.webp"
+  },
+  "galilea-web-portal_1": {
+    "sha256": "d5a5aa94a31c4b91db7e39c4639c5da60bce7401c2064eb3997a9a6bde36e534",
+    "label": "390",
+    "previous": "galilea-web-portal-0ce390e1e44f2c0a.webp"
+  },
+  "galilea-web-portal_2": {
+    "sha256": "fb16ca672ed2b2ddb1fc28675b427d75fa2712db24189922d29fcb34cdbe09d7",
+    "label": "768",
+    "previous": "galilea-web-portal-3e3eba03d72882e9.webp"
+  },
+  "galilea-web-portal_3": {
+    "sha256": "2e18a1d4b3361bcdb02eb9ae8871347c0a4b442ff578b3f721cfb23eca75c8c2",
+    "label": "Pusat Ibadah",
+    "previous": "galilea-web-portal-4adc1fff6cb77066.webp"
+  },
+  "galilea-web-portal_4": {
+    "sha256": "fc70ac90634446f86a59ef7050563a1936f71fbfe5ed22197280c9e5b3db86c9",
+    "label": "Lagu Sion",
+    "previous": "galilea-web-portal-abc3299766082cfa.webp"
+  },
+  "galilea-web-portal_5": {
+    "sha256": "9ad6211f3418fcd62c76a02bcdf98494648d302b5481d3c1453d6c5c4257e523",
+    "label": "Hymn reader",
+    "previous": "galilea-web-portal-0d0f02a0493d56fe.webp"
+  },
+  "griseldalasut_0": {
+    "sha256": "8931fb2fa656538ca43a9411c437084cc54a8ed1c5544e2cbc1296e4d9d8ccd7",
+    "label": "1440",
+    "previous": "griseldalasut-c1835866d69646dc.webp"
+  },
+  "griseldalasut_1": {
+    "sha256": "7c4a96e912f1458b41ea0c152c1c8be09c9d67115ec0ea9d10e3143ed8bf8bb7",
+    "label": "390",
+    "previous": "griseldalasut-b7128f669cce5ccd.webp"
+  },
+  "griseldalasut_2": {
+    "sha256": "f5b5e578e68e68568dd15802a1404bccd6f631a0cc0004eadbde2eb27b592302",
+    "label": "768",
+    "previous": "griseldalasut-f3f5066b96596f00.webp"
+  },
+  "griseldalasut_3": {
+    "sha256": "9ac035342db72bfc1f61444b14b7c7c1929756c63126a84398c39d5279225215",
+    "label": "About",
+    "previous": "griseldalasut-572069bd0c796f0b.webp"
+  },
+  "griseldalasut_5": {
+    "sha256": "d3ec3c609be65ee34d5a588d0a2212262dc0806c110171876b809f77c5a4d37d",
+    "label": "Portfolio",
+    "previous": "griseldalasut-80aa274fb53653b1.webp"
+  },
+  "griseldalasut_6": {
+    "sha256": "b67e7ad9b33018c0daeadaf92deb08aae86b985ee7d20362b13f27b2eb4ccdc0",
+    "label": "Registration",
+    "previous": "griseldalasut-8e9d6a1a0c2f3a7c.webp"
+  },
+  "home-care_0": {
+    "sha256": "4589daedb4811f3aab7e48d94cd02e3f3b30a4f091ae86612abfdf8c3305052e",
+    "label": "1440",
+    "previous": "home-care-15debe6fd81384b3.webp"
+  },
+  "home-care_1": {
+    "sha256": "f6b2281fa722cde046e54a8d178577e3736db513aa51ff1048f16ae6dbe901f3",
+    "label": "390",
+    "previous": "home-care-3eafe06fe07cb485.webp"
+  },
+  "home-care_2": {
+    "sha256": "47042eb7c00733f5c27c41d6a8341329db0d1489aa301cae2fc12de4d491b59c",
+    "label": "768",
+    "previous": "home-care-5854844f4c963e6d.webp"
+  },
+  "majelis-galilea_0": {
+    "sha256": "f6061ae5b7b10db669f23483a877c74bdec8f4485c6832fe4a53bdcdfc45424c",
+    "label": "1440",
+    "previous": "majelis-galilea-23973cadbe58e43e.webp"
+  },
+  "majelis-galilea_1": {
+    "sha256": "8521f52bc36db53456ab7bd681cf22014d680ec39598c1300c0af0a8d55ed452",
+    "label": "390",
+    "previous": "majelis-galilea-87fa913db1166407.webp"
+  },
+  "majelis-galilea_2": {
+    "sha256": "9587ba7782a151fb45d5e8820ab98874d31076210a0d51aae735bb6ccfc918e7",
+    "label": "768",
+    "previous": "majelis-galilea-2d0e03668310378b.webp"
+  },
+  "naomi-rouli_0": {
+    "sha256": "ac1d4b5d9eef4710915997f4953d30bacd0f205bc39b4f4ded599dc27e3f6b43",
+    "label": "1440",
+    "previous": "naomi-rouli-8094c63c6ea2f248.webp"
+  },
+  "naomi-rouli_1": {
+    "sha256": "9bdc3738cc08be1f1ad29e0c1ee26d28e6cc214cd40a46a5a75061c5cdb34ce0",
+    "label": "390",
+    "previous": "naomi-rouli-2adae6c28750e145.webp"
+  },
+  "naomi-rouli_2": {
+    "sha256": "508e6031021beaad978c57d8c5b8856016a19a7c06eab130eeac4b9ebc0e6829",
+    "label": "768",
+    "previous": null
+  },
+  "pokdakan-raharja-mandiri_0": {
+    "sha256": "43b3c4e63ff03415526423160292d353e6da1f7351af0f1430ee5dd8e45fe67b",
+    "label": "1440",
+    "previous": "pokdakan-raharja-mandiri-b4209cd6896446f2.webp"
+  },
+  "pokdakan-raharja-mandiri_1": {
+    "sha256": "802ba4fcf42e21234faa6e4226d2c3a25f143597de91d082e17b6fd5a9bc5a9a",
+    "label": "390",
+    "previous": "pokdakan-raharja-mandiri-9b815255a99e3d07.webp"
+  },
+  "pokdakan-raharja-mandiri_2": {
+    "sha256": "5bde4d62b8fc87decad7b28c3e4176d166d9ee0296fa96d57d5e203f3fc3bfff",
+    "label": "768",
+    "previous": "pokdakan-raharja-mandiri-55b8a92b428f717d.webp"
+  },
+  "pokdakan-raharja-mandiri_3": {
+    "sha256": "f2f2c67ef97dedeb88bb8d4d3bc199e03fa2cb0569b6ea96118cdcf8122e6a64",
+    "label": "Galeri",
+    "previous": "pokdakan-raharja-mandiri-481abb3eacc8cdb5.webp"
+  },
+  "pokdakan-raharja-mandiri_4": {
+    "sha256": "1f0155c8d94605a3c5b08d58acf28e41b879cba1a00b146761dc0973a88be2b1",
+    "label": "Tentang",
+    "previous": "pokdakan-raharja-mandiri-4a12d36fb6a4129a.webp"
+  },
+  "pokdakan-raharja-mandiri_5": {
+    "sha256": "912f23e40bb503af3b2d906dee9eb2c924fdba9f150524f4b68c36e946c34977",
+    "label": "Artikel",
+    "previous": "pokdakan-raharja-mandiri-65f85f1c1815d4a5.webp"
+  },
+  "pokdakan-raharja-mandiri_6": {
+    "sha256": "0a6a02917f127593ce381fcace9317ec90c3a8e666b54a1aca7538c29af28207",
+    "label": "Fasilitas",
+    "previous": "pokdakan-raharja-mandiri-60e0e18b35ef683e.webp"
+  },
+  "pokdakan-raharja-mandiri_7": {
+    "sha256": "418cb4743de7fac93dd2327a8e274aec1e8a98a9aae7122958ec08e8d12a2fdf",
+    "label": "Pengajuan kerja sama",
+    "previous": "pokdakan-raharja-mandiri-1ab5b0908893b6cd.webp"
+  },
+  "pokdakan-raharja-mandiri_8": {
+    "sha256": "49c954d0d5577233d392d50d872473461d19a2f9d175c66f3f9a3ffd2eaf4af0",
+    "label": "Pencarian",
+    "previous": "pokdakan-raharja-mandiri-65b20e6264b19f15.webp"
+  },
+  "project-konser_0": {
+    "sha256": "a6642880e702c3392ea30cff341d4bd65dfaf44d886046dbca12d73c6fdc470c",
+    "label": "1440",
+    "previous": "project-konser-0676c271363eecf3.webp"
+  },
+  "project-konser_1": {
+    "sha256": "5d7457fd83f43a01b648a4ca0d61101a08df589033bf0ea33e2b31cf295a761b",
+    "label": "390",
+    "previous": "project-konser-db54ccab41a0987f.webp"
+  },
+  "project-konser_2": {
+    "sha256": "bdb97e11ec928e38b906d616e3a7018020d83454335e4951dc42860be6783da0",
+    "label": "768",
+    "previous": "project-konser-eb65c2b64f55702e.webp"
+  },
+  "project-konser_3": {
+    "sha256": "743550336e2bbfe65f330df0930db7b5a0f2369f968a5a4aa87bbd74bdcf6388",
+    "label": "Claim Ticket",
+    "previous": "project-konser-4bdc7000ce82a604.webp"
+  },
+  "project-konser_4": {
+    "sha256": "3f8b5e541d59009b2d73a52739fdac9e4552eaf75ecae5fc90aa4fb60c4ffea3",
+    "label": "Tickets",
+    "previous": "project-konser-3513eb459135853e.webp"
+  },
+  "project-konser_5": {
+    "sha256": "f504b91f3618b2fdde82829843d97420e01000b0b06b24d2be0fa0e35d6babab",
+    "label": "Donate",
+    "previous": "project-konser-d6935c2a4392f572.webp"
+  },
+  "project-skripsi_0": {
+    "sha256": "6c37893927ec2ea7450e872ac825ca7151883dd1e2b0a6649fcaa4a79a4c306e",
+    "label": "1440",
+    "previous": "project-skripsi-d608fc84a7a3e6da.webp"
+  },
+  "project-skripsi_1": {
+    "sha256": "cd05872bb7f366a8c07911deeb76dc2feb35e2c45fe64dfb803e5e8aee84ebf3",
+    "label": "390",
+    "previous": "project-skripsi-9edf77f78bef282d.webp"
+  },
+  "project-skripsi_2": {
+    "sha256": "ee7f6aa331349bed8f061f187223f18581aa50c9d6acac975a25432bd4891d36",
+    "label": "768",
+    "previous": "project-skripsi-801938e85221cb61.webp"
+  },
+  "ypab-academic_0": {
+    "sha256": "47a72f03d207c6739a904c990931509bc098342836dfde9ebc505a9dacaa99bd",
+    "label": "Student dashboard \u00b7 Synthetic demo",
+    "previous": "ypab-academic-556a4b00dd367ecd.webp"
+  },
+  "ypab-academic_1": {
+    "sha256": "d9908c721fbbfe8252505a7207ae78a9d98db25071d5c7b1f49fd976bd2548e0",
+    "label": "390",
+    "previous": "ypab-academic-8e7b7731867636b5.webp"
+  },
+  "ypab-academic_2": {
+    "sha256": "78d04999c21c6bec5195ea1e88fad918a0efbe3e27b2752bab51f34b1332f574",
+    "label": "768",
+    "previous": "ypab-academic-d454a0594b0294a4.webp"
+  },
+  "ypab-academic_3": {
+    "sha256": "fdce122da4dd5c4a331ae6cb9488295df97bb99673b3c30dde6b397409bb6270",
+    "label": "Progress \u00b7 Synthetic demo",
+    "previous": null
+  },
+  "ypab-academic_4": {
+    "sha256": "a961a121dc413675c51209c4399119f6f910a5dbfc7d8660233c4040bd5e1ee1",
+    "label": "Timetable \u00b7 Synthetic demo",
+    "previous": null
+  },
+  "ypab-school-profile_0": {
+    "sha256": "d3d829c1ea242e5ce87de6223099f553da1958d152afd793aef9dcc91c36a1b3",
+    "label": "1440",
+    "previous": "ypab-school-profile-b64422da1f41f08d.webp"
+  },
+  "ypab-school-profile_1": {
+    "sha256": "a2e274c3413975499181cd974cb2159db95c290b943caf1a437e08d2600df151",
+    "label": "390",
+    "previous": "ypab-school-profile-0b6f5a95aa1e8995.webp"
+  },
+  "ypab-school-profile_2": {
+    "sha256": "e11989ceb2fee8a0d62c9b9b228fb2941bcd30766646fa3953a71fd8e6a566fe",
+    "label": "768",
+    "previous": "ypab-school-profile-995b7f43929988f4.webp"
+  },
+  "ypab-school-profile_3": {
+    "sha256": "b913edb953a882580ce739475d6bf17ab7ef6a22b1e4369ae01be8ca01d74a37",
+    "label": "Biaya Pendidikan",
+    "previous": "ypab-school-profile-1d91ef16525e8082.webp"
+  },
+  "ypab-school-profile_4": {
+    "sha256": "13dd2d7f39737cac82b1c0a0188bdeef759cb26c7c99022f7c6f7aa682b24a42",
+    "label": "Pendidikan Sd",
+    "previous": "ypab-school-profile-2b1c92689e5b8c11.webp"
+  },
+  "ypab-school-profile_5": {
+    "sha256": "9852364af4dc1503a013a027ab65000fb0d1cfdae5972694a7e42f683ce7c743",
+    "label": "Pendidikan Sma",
+    "previous": "ypab-school-profile-859127cb7e046af4.webp"
+  },
+  "ypab-school-profile_6": {
+    "sha256": "cc0e0eab355660f3391a5ba26bbaf2c885a73fae7b0c13b4b89fd4b96afc7058",
+    "label": "Pendidikan Smp",
+    "previous": "ypab-school-profile-d2bd1a511819fbac.webp"
+  },
+  "ypab-spmb_0": {
+    "sha256": "ad9c0449e326807b13a196835772a2b2fe551fc0132e6abee76a38501fc65b69",
+    "label": "1440",
+    "previous": "ypab-spmb-413a38e1103b684b.webp"
+  },
+  "ypab-spmb_1": {
+    "sha256": "401e9468c6ace5a39b9ef6b5e486e9005fd06a36268943ec302299bdc2333aba",
+    "label": "390",
+    "previous": "ypab-spmb-81eb44fd8b0b4682.webp"
+  },
+  "ypab-spmb_2": {
+    "sha256": "6817be2060743d88880c27a03955bc612b7f15a29ee7d618d9244bf00fe7798a",
+    "label": "768",
+    "previous": "ypab-spmb-11c1d597ae2baa8c.webp"
+  },
+  "lab-attendance": {
+    "sha256": "be1a111adcbb0274b71c8ee608b8325e072fa75b3a8556bb7176d06f56a782a4"
+  },
+  "lab-classic": {
+    "sha256": "63c7b3e1e954f04e82b0bdad948ea13bfec6100da8070b93ba1101f6a5f3166d"
+  },
+  "lab-commerceops": {
+    "sha256": "c4388b76fa5aba0cb63edc0e0208918b9fa7500ebad8f713c241f28151e6e58b"
+  },
+  "lab-corporate": {
+    "sha256": "0888d5ed5eb8a3ef1c0fbc70ab3eaa22951eb105cf4563b4e5278f7b66a15daf"
+  },
+  "lab-dataprep": {
+    "sha256": "6d91cd2b3c3cc0c08d065bd7a27c12db3dc4f8813c1123cf3ba3468f5f342d8e"
+  },
+  "lab-documents": {
+    "sha256": "894bb0478fb445f0cdccdadfcf8903ce557c70762a1e68b0b7d149ea5e2177da"
+  },
+  "lab-fieldcompanion": {
+    "sha256": "d69b62bca15fe386478c98bb0da62af4800b148bcaaf0e933bbbe4c0f453097f"
+  },
+  "lab-geometric": {
+    "sha256": "952c3af65b298f8aee6b49273ceaf6fab561396d9ae67e41a219afa44d5ab226"
+  },
+  "lab-operations": {
+    "sha256": "2794f0213e464851a38f99618f82f93cd8350a950532fa431d3d7c4121816179"
+  },
+  "lab-qualityroom": {
+    "sha256": "418a682eed6e1a017fb775b315bbed32e1226c5bf32b0c6e63985109655213d9"
+  },
+  "lab-researchtools": {
+    "sha256": "c728bf90ce5e0314a9328e695e50a0f3444c77e97e936a9839b766482282765a"
+  },
+  "lab-scopebuilder": {
+    "sha256": "3aaac048902e690ee14c4614cfe92fd443bdd403cf29e685665217be405c05f5"
+  },
+  "lab-web-archive": {
+    "sha256": "a9fc9229503f062726ec9f0b24d035d99b357aa111c127f264b16994fac42700"
+  },
+  "lab-web-booking": {
+    "sha256": "cf076b730451db2168b1d44fbca1c670b23b07db34a6bed5de14b05ecb8c17a0"
+  },
+  "lab-web-commerce": {
+    "sha256": "86645ed69c55239c857c6536bbc8b4b52c5d00ef8b99cd13fa89f6ca600bf6e6"
+  },
+  "lab-web-manga": {
+    "sha256": "018f8751e6dfac6bf5130f54fdfcfdddcdf352b0bb1be59ee25019f9e3dc1746"
+  },
+  "project-konser_6": {
+    "label": "Ticket details",
+    "previous": "project-konser-808fce79f04a5bda.webp",
+    "sha256": "0413d16230c09f80447124bf74f7d2e4393c1c30f4eda1dd56767b03fd0d52b6"
+  },
+  "griseldalasut_4": {
+    "label": "Grade",
+    "previous": "griseldalasut-2114de7c664e6686.webp",
+    "sha256": "733394276d01c2faa73492dcef1c3fece36ae804a775f9207082060404667797"
+  }
+}

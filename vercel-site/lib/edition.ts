@@ -88,6 +88,14 @@ export function render(lang: string, path: string) {
     `<a class="cta" href="${u(key)}">${text} <span>↗</span></a>`;
   const heading = (key: string, n: string) =>
     `<div class="chapter"><small>( ${n} )</small><h2><a href="${u(key)}">${t(labels[key])}</a></h2></div>`;
+  const studentLabels = [
+    "Student dashboard · Synthetic demo|Dasbor murid · Data simulasi|Tableau de bord élève · Données fictives|Panel del estudiante · Datos ficticios",
+    "Student dashboard on mobile · Synthetic demo|Dasbor murid di ponsel · Data simulasi|Élève sur mobile · Données fictives|Panel móvil · Datos ficticios",
+    "Student dashboard on tablet · Synthetic demo|Dasbor murid di tablet · Data simulasi|Élève sur tablette · Données fictives|Panel en tableta · Datos ficticios",
+    "Learning progress · Synthetic demo|Perkembangan belajar · Data simulasi|Progression · Données fictives|Progreso · Datos ficticios",
+    "Class timetable · Synthetic demo|Jadwal kelas · Data simulasi|Emploi du temps · Données fictives|Horario · Datos ficticios",
+  ];
+  const labelFor = (p: Entry, i: number) => p.slug==="ypab-academic" ? t(studentLabels[i] || studentLabels[0]) : p.gallery[i].label;
   const img = (
     p: Entry,
     i = 0,
@@ -96,7 +104,7 @@ export function render(lang: string, path: string) {
   ) => {
     const a = p.gallery[i].variants,
       v = a.at(-1)!;
-    return `<img draggable="false" width="${v.w}" height="${v.h}" src="/project-shots/${v.file}" srcset="${a.map((x) => "/project-shots/" + x.file + " " + x.w + "w").join(",")}" sizes="${size}" alt="${e(p.name)} · ${e(p.gallery[i].label)}" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+    return `<img draggable="false" width="${v.w}" height="${v.h}" src="/project-shots/${v.file}" srcset="${a.map((x) => "/project-shots/" + x.file + " " + x.w + "w").join(",")}" sizes="${size}" alt="${e(p.name)} · ${e(labelFor(p,i))}" ${priority ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
   };
   const card = (p: Entry, i: number) =>
     `<article data-id="${p.slug}" data-genre="${p.genre}" style="--tone:${p.tint}"><a class="shot" href="${u("work/" + p.slug)}">${img(p, 0, page === "work" && i === 0, page === "home" ? "(max-width:700px) 86vw, 54vw" : "(max-width:700px) 88vw, 44vw")}</a><div class="caption"><small>${number((page === "home" ? i : p.i) + 1)} / ${t(genres[p.genre])}</small><h3><a href="${u("work/" + p.slug)}">${e(p.name)}</a></h3><p>${e(t(p.problem))}</p><div class="links"><a href="${u("work/" + p.slug)}">${detail} →</a>${action(p)}</div></div></article>`;
@@ -117,7 +125,7 @@ export function render(lang: string, path: string) {
       .map(([k, v]) => `<div><small>${t(k)}</small><p>${e(t(v))}</p></div>`)
       .join(
         "",
-      )}</section></div><section class="photos" id="gallery">${p.gallery.map((g, i) => `<button data-photo="${i}">${img(p, i)}<small>${number(i + 1)} / ${t(captions[g.label] || g.label)} ↗</small></button>`).join("")}</section><dialog aria-label="${e(p.name)}"><button data-close aria-label="${t("Close|Tutup|Fermer|Cerrar")}">×</button><div></div><output></output><button aria-label="${t("Previous|Sebelumnya|Précédent|Anterior")}" data-step="-1">←</button><button data-zoom>Zoom +</button><button aria-label="${t("Next|Berikutnya|Suivant|Siguiente")}" data-step="1">→</button></dialog><section class="next"><small>${t("Next project|Proyek selanjutnya|Projet suivant|Próximo proyecto")}</small>${card(next, 0)}</section>`;
+      )}</section></div><section class="photos" id="gallery">${p.gallery.map((g, i) => `<button data-photo="${i}">${img(p, i)}<small>${number(i + 1)} / ${p.slug==="ypab-academic" ? labelFor(p,i) : t(captions[g.label] || g.label)} ↗</small></button>`).join("")}</section><dialog aria-label="${e(p.name)}"><button data-close aria-label="${t("Close|Tutup|Fermer|Cerrar")}">×</button><div></div><output></output><button aria-label="${t("Previous|Sebelumnya|Précédent|Anterior")}" data-step="-1">←</button><button data-zoom>Zoom +</button><button aria-label="${t("Next|Berikutnya|Suivant|Siguiente")}" data-step="1">→</button></dialog><section class="next"><small>${t("Next project|Proyek selanjutnya|Projet suivant|Próximo proyecto")}</small>${card(next, 0)}</section>`;
   }
   const list = (key: string, rows: string[][]) =>
     `<section class="rows ${key}">${rows
@@ -145,7 +153,7 @@ export function render(lang: string, path: string) {
   const guidance = t("Bring a research question, a dataset or a piece of code. Get guidance on your next step.|Bawa pertanyaan riset, data, atau kode Anda. Diskusikan langkah berikutnya bersama kami.|Une question de recherche, des données ou du code ? Parlons de la prochaine étape.|¿Una pregunta de investigación, datos o código? Hablemos del siguiente paso.");
   const invitation = `<section class="ink mentoring">${heading(support, "06")}<div><p>${guidance}</p>${cta(support, consult)}</div></section>`;
   const first = demos[0];
-  const lab = `<section class="experiments">${first ? `<figure class="monitor"><small>ksyncode / Lab</small><a href="/work/${first.slug}?launch=1"><img alt="" width="800" height="500" loading="lazy" src="${e(first.shot)}"><span>${e(first.name)} ↗</span></a></figure>` : ""}<section class="playlist">${Array.from(
+  const lab = `<section class="experiments">${first ? `<figure class="monitor"><small>ksyncode / Lab</small><a href="/work/${first.slug}?launch=1"><img alt="" width="800" height="500" loading="lazy" src="${e(first.shot)}?v=20261216"><span>${e(first.name)} ↗</span></a></figure>` : ""}<section class="playlist">${Array.from(
     new Set(demos.map((d) => d.category)),
   )
     .map(
@@ -154,7 +162,7 @@ export function render(lang: string, path: string) {
           .filter((d) => d.category === category)
           .map(
             (d) =>
-              `<a href="/work/${d.slug}?launch=1"><img alt="" width="420" height="262" loading="lazy" src="${e(d.shot)}">${e(d.name)} ↗</a>`,
+              `<a href="/work/${d.slug}?launch=1"><img alt="" width="420" height="262" loading="lazy" src="${e(d.shot)}?v=20261216">${e(d.name)} ↗</a>`,
           )
           .join("")}</div>`,
     )
