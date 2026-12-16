@@ -127,7 +127,7 @@ const notes: Record<string, [number, string, string, string, string]> = {
     "#abc6e1",
     "A restricted workspace for academic records.|Ruang terbatas untuk data akademik.|Un espace scolaire privé.|Un espacio académico privado.",
     "Keep academic access separate from public admissions.|Pisahkan akses akademik dari pendaftaran umum.|Séparer accès scolaire et admissions.|Separar acceso académico y admisiones.",
-    "Public demo shows sign-in and recovery only. No student records are shown.|Demo publik menampilkan akses masuk dan pemulihan saja. Data siswa tidak ditampilkan.|Seuls la connexion et le rétablissement sont publics. Aucune donnée scolaire.|Solo acceso y recuperación públicos. Sin datos de alumnos.",
+    "A student can check progress and class times. All records pictured are synthetic.|Murid bisa melihat perkembangan belajar dan jadwal kelas. Semua data di gambar adalah simulasi.|Les élèves consultent leur progression et leurs horaires. Données fictives.|El alumnado consulta su progreso y horario. Datos ficticios.",
   ],
   "ypab-spmb": [
     1,

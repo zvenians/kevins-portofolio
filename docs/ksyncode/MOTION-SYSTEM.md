@@ -57,3 +57,13 @@ Cleanup keys in the table refer to actual lifetimes. CSS ends on state change or
 ## Verification
 
 Run node scripts/verify-hero-lock.cjs with FOLIO_BASE_URL and EVIDENCE_DIR to record both Chrome sizes. Run node scripts/verify-project-bridge.cjs to disable the native transition API and measure distinct rectangles for five entry points in both directions. The checks use a fresh browser profile. A browser recording is not a field measurement of input latency.
+
+## Scroll and image ownership · December 2026
+
+One runway trigger maps scroll directly to 13 boundaries for the original 14 featured entries. Desktop travel per boundary is 40svh and phone travel is 36svh. The middle 72% reveals the next opaque surface through a directional inset. The active caption and link switch together halfway. Phones anchor both shots at the same top offset. A late decode rechecks the latest progress. The prior surface remains usable until a successor is ready. Native reading order survives script failure or reduced motion. Scene teardown clears masks, inert and hidden state.
+
+High quality uses one Lenis ticker. A sequence of slow samples disables smooth scrolling for the document. Touch, Save-Data and reduced motion keep native scrolling. Route requests keep the old document visible, cap speculative HTML at two entries for 20 seconds, and wait up to 1.2 seconds for destination cover decode. The 420 ms shared image flight uses one uniform scale. Gallery replacement is revision checked.
+
+The public catalogue remains at 16. YPAB Academic appears in Work and its case page, with five local student views from the disposable academic seed at 63cfa85. No private production session was used. The wedding invitation shows the public entry screen. The student grade calculator is empty. The ticket detail popup is small in the deployed layout. Initial splash, duplicate and incomplete captures were rejected and retried. The capture ledger records previous filenames and reviewed input hashes. Use capture-project-media.cjs with a local-only demo fixture, and capture-lab.cjs with localhost port 3210. Review new images outside the repo, then use publish-reviewed.py and check-project-media.py. Never commit the fixture.
+
+The project-shots route checks a catalogue-derived Set. Browser cache lifetime is 120 seconds and shared TTL is 300 seconds. For withdrawal suppress the slug, redeploy, purge CDN paths and restrict old deployments. Existing downloads cannot be revoked. Rollback restores the f5d469f deployment with its matching allowlist, after checking suppression requirements.

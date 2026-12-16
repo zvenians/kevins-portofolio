@@ -20,28 +20,51 @@ const cache = new Map();
 const positions = new Map();
 let current = location.href;
 history.scrollRestoration = "manual";
+let degraded = false,
+  intent,
+  request;
+const decoded = async (img) => {
+  img.loading = "eager";
+  try {
+    await img.decode();
+    return img.naturalWidth > 0;
+  } catch {
+    return false;
+  }
+};
 function profile() {
   const lite =
     prefs.matches ||
     read("quiet") === "true" ||
     navigator.connection?.saveData ||
     (battery?.level < 0.16 && !battery.charging);
-  root.dataset.profile = lite ? "lite" : fine.matches ? "high" : "balanced";
+  root.dataset.profile = lite
+    ? "lite"
+    : fine.matches && !degraded
+      ? "high"
+      : "balanced";
   $("[data-motion]").setAttribute("aria-pressed", String(!lite));
   return !lite;
 }
-function warm(url) {
-  if (!cache.has(url)) {
-    if (cache.size > 6) cache.delete(cache.keys().next().value);
-    const result = fetch(url, { signal: AbortSignal.timeout(8000) })
-      .then((r) => (r.ok ? r.text() : null))
-      .catch(() => null);
-    cache.set(url, result);
-    setTimeout(() => {
-      if (cache.get(url) === result) cache.delete(url);
-    }, 30000);
-  }
-  return cache.get(url);
+function warm(url, signal) {
+  if (cache.has(url)) return cache.get(url);
+  if (cache.size >= 2) cache.delete(cache.keys().next().value);
+  const timeout = AbortSignal.timeout(8000);
+  const result = fetch(url, {
+    signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+  })
+    .then((r) => (r.ok ? r.text() : null))
+    .catch(() => null);
+  cache.set(url, result);
+  const expire = () => {
+    if (cache.get(url) === result) cache.delete(url);
+  };
+  result.then((text) => {
+    if (!text) expire();
+  });
+  setTimeout(expire, 20000);
+  signal?.addEventListener("abort", expire, { once: true });
+  return result;
 }
 function link(e) {
   const a = e.target.closest("a[href]");
@@ -59,29 +82,22 @@ function link(e) {
     return;
   return a;
 }
-for (const event of ["pointerover", "focusin", "touchstart"])
-  document.addEventListener(
-    event,
-    (e) => {
-      const a = link(e);
-      if (a && !navigator.connection?.saveData && a.href !== location.href) {
-        warm(a.href);
-        const shot = a.closest("[data-id]")?.querySelector("img");
-        if (
-          shot &&
-          a.pathname.includes("/work/") &&
-          shot.srcset &&
-          !shot.dataset.warmed
-        ) {
-          shot.dataset.warmed = "1";
-          const preload = new Image();
-          preload.sizes = "92vw";
-          preload.srcset = shot.srcset;
-        }
-      }
-    },
-    { passive: true },
-  );
+for (const event of ["pointerover", "focusin", "pointerout", "focusout"])
+  document.addEventListener(event, (e) => {
+    clearTimeout(intent);
+    const a = link(e);
+    if (
+      !a ||
+      event.endsWith("out") ||
+      root.dataset.profile !== "high" ||
+      a.href === location.href
+    )
+      return;
+    intent = setTimeout(() => {
+      if (a.isConnected && a.matches(":hover,:focus"))
+        warm(a.href, scope.signal);
+    }, 150);
+  });
 let routeID = history.state?.motion || crypto.randomUUID();
 history.replaceState({ motion: routeID }, "");
 let journey,
@@ -150,37 +166,13 @@ function begin(source, slug) {
   journey = new AbortController();
   layer.replaceChildren();
   if (!profile()) return () => {};
-  const gs = window.gsap,
-    signal = journey.signal;
-  const bg = document.createElement("i");
+  const signal = journey.signal;
   const pic =
     slug &&
     (source?.closest(".index") && $(".float img") && rect($(".float img")).width
       ? $(".float img")
       : thumb(slug, source));
   const match = pic && rect(pic).bottom > 0 && rect(pic).top < innerHeight;
-  if (match && source?.closest(".frames,.collection")) {
-    const selected = source.closest("article");
-    for (const other of all("article:not([hidden])", selected.parentElement)) {
-      if (other === selected) continue;
-      const bounds = rect(other);
-      if (bounds.bottom > 0 && bounds.top < innerHeight)
-        other.animate(
-          [
-            { opacity: getComputedStyle(other).opacity },
-            { opacity: 0, scale: 0.91 },
-          ],
-          { duration: 320, easing: "ease-out" },
-        );
-    }
-  }
-  const color =
-    pic &&
-    getComputedStyle(
-      pic.closest("[data-id]") || source?.closest("[data-id]") || pic,
-    ).getPropertyValue("--tone");
-  bg.style.background = color || "#103f31";
-  layer.append(bg);
   let clone, from;
   const animations = [];
   const tween = (el, frames, duration) => {
@@ -192,13 +184,6 @@ function begin(source, slug) {
     animations.push(a);
     return a;
   };
-  tween(
-    bg,
-    match
-      ? [{ opacity: 0 }, { opacity: 0.82 }]
-      : [{ transform: "translateY(105%)" }, { transform: "translateY(0)" }],
-    330,
-  );
   if (match) {
     from = rect(pic);
     clone = pic.cloneNode();
@@ -212,11 +197,10 @@ function begin(source, slug) {
       height: from.height + "px",
     });
     layer.append(clone);
-    if (gs) gs.to(clone, { scale: 1.08, duration: 0.32, ease: "power2.out" });
-    else tween(clone, [{ scale: 1 }, { scale: 1.05 }], 250);
   }
+  let hidden;
   const cleanup = () => {
-    if (clone) gs?.killTweensOf(clone);
+    if (hidden) hidden.style.visibility = "";
     animations.forEach((a) => a.cancel());
     layer.replaceChildren();
   };
@@ -243,35 +227,23 @@ function begin(source, slug) {
       const dx = dest.x - from.x,
         dy = dest.y - from.y,
         sx = dest.width / from.width,
-        sy = dest.height / from.height;
-      if (gs)
-        gs.to(clone, {
-          x: dx,
-          y: dy,
-          scaleX: sx,
-          scaleY: sy,
-          duration: 0.63,
-          ease: "power3.inOut",
-          overwrite: true,
-          onComplete: done,
-        });
-      else
-        tween(
-          clone,
-          [
-            { transform: "none" },
-            { transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
-          ],
-          610,
-        ).onfinish = done;
-      tween(bg, [{ opacity: 0.82 }, { opacity: 0 }], 580);
-    } else {
-      if (clone) clone.remove();
+        scale = Math.min(sx, dest.height / from.height);
+      hidden = target;
+      hidden.style.visibility = "hidden";
       tween(
-        bg,
-        [{ clipPath: "inset(0)" }, { clipPath: "inset(0 0 100% 0)" }],
-        380,
+        clone,
+        [
+          { transform: "none" },
+          { transform: `translate(${dx}px,${dy}px) scale(${scale})` },
+        ],
+        420,
       ).onfinish = done;
+    } else {
+      done();
+      $("main").animate([{ transform: "translateY(12px)" }, {}], {
+        duration: 240,
+        easing: "ease-out",
+      });
     }
   };
 }
@@ -295,15 +267,29 @@ async function go(url, back = false, source = null) {
     save("active", slug);
     positions.get(routeID).active = slug;
   }
-  const finish = begin(source, slug);
+  request?.abort();
+  request = new AbortController();
+  clearTimeout(intent);
+  root.dataset.routing = "";
   closeMenu();
-  const text = await warm(url);
+  const text = await warm(url, request.signal);
   if (token !== pending) return;
   const next = text && new DOMParser().parseFromString(text, "text/html");
   if (!next?.querySelector("main#content")) {
     location.href = url;
     return;
   }
+  const dest = $(".study .shot img", next);
+  if (dest && profile()) {
+    const image = document.importNode(dest, false);
+    await Promise.race([
+      decoded(image),
+      new Promise((resolve) => setTimeout(resolve, 1200)),
+    ]);
+    if (token !== pending) return;
+  }
+  delete root.dataset.routing;
+  const finish = begin(source, slug);
   if (!back) history.pushState({ motion: id }, "", url);
   routeID = id;
   current = url;
@@ -324,7 +310,9 @@ async function go(url, back = false, source = null) {
     $(".tools input").value = state.query || "";
     $(".tools select").value = state.genre || "";
   }
-  mount();
+  const mounted = mount();
+  if (back && state?.y && $(".frames")) await mounted;
+  if (pending !== token) return;
   $("main").focus({ preventScroll: true });
   scrollTo(0, state?.y || 0);
   smooth?.resize();
@@ -332,6 +320,8 @@ async function go(url, back = false, source = null) {
   window.ScrollTrigger?.update();
   if (location.hash)
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if (back && slug)
+    thumb(slug)?.closest("a,button")?.focus({ preventScroll: true });
   finish();
 }
 
@@ -350,6 +340,8 @@ document.addEventListener("click", (e) => {
   e.preventDefault();
   if (a.href === location.href) {
     pending = null;
+    request?.abort();
+    delete root.dataset.routing;
     journey?.abort();
     closeMenu();
     scrollTo(0, 0);
@@ -379,11 +371,13 @@ function mount() {
     refresh();
   });
   if ($("#academic-app")) {
-    import("/atelier/academic.js?v=4").then(({ mountAcademic }) => {
-      if (signal.aborted) return;
-      const dispose = mountAcademic(root.lang, "", "6287810933977");
-      signal.addEventListener("abort", dispose, { once: true });
-    }).catch(console.error);
+    import("/atelier/academic.js?v=4")
+      .then(({ mountAcademic }) => {
+        if (signal.aborted) return;
+        const dispose = mountAcademic(root.lang, "", "6287810933977");
+        signal.addEventListener("abort", dispose, { once: true });
+      })
+      .catch(console.error);
   }
   on($(".contact form"), "submit", async (e) => {
     e.preventDefault();
@@ -411,10 +405,11 @@ function mount() {
   });
   if ($(".collection")) collection(on);
   if ($("dialog")) gallery(on);
-  refresh();
+  return refresh();
 }
 function swipe(el, on, fn) {
-  let x,
+  let dragFrame,
+    x,
     y,
     block = false;
   on(el, "pointerdown", (e) => {
@@ -427,16 +422,29 @@ function swipe(el, on, fn) {
   });
   on(el, "dragstart", (e) => e.preventDefault());
   function release() {
+    cancelAnimationFrame(dragFrame);
     el.classList.remove("pulling");
     el.style.removeProperty("--drag");
   }
   on(el, "pointermove", (e) => {
-    if (x != null && el.matches(".deck") && root.dataset.profile !== "lite")
+    if (x == null || !el.matches(".deck") || root.dataset.profile === "lite")
+      return;
+    const dx = e.clientX - x,
+      dy = e.clientY - y;
+    if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) {
+      release();
+      x = null;
+      return;
+    }
+    cancelAnimationFrame(dragFrame);
+    dragFrame = requestAnimationFrame(() =>
       el.style.setProperty(
         "--drag",
-        Math.max(-140, Math.min(140, (e.clientX - x) * 0.52)) + "px",
-      );
+        Math.max(-120, Math.min(120, dx * 0.46)) + "px",
+      ),
+    );
   });
+  scope.signal.addEventListener("abort", release);
   on(window, "pointercancel", () => {
     release();
     x = null;
@@ -565,7 +573,19 @@ function collection(on) {
     }
   });
 }
+const scripts = new Map();
 function script(src) {
+  if (!scripts.has(src))
+    scripts.set(
+      src,
+      load(src).catch((e) => {
+        scripts.delete(src);
+        throw e;
+      }),
+    );
+  return scripts.get(src);
+}
+function load(src) {
   return new Promise((resolve, reject) => {
     const tag = document.createElement("script");
     tag.onload = resolve;
@@ -601,11 +621,29 @@ function gallery(on) {
     );
     return anim;
   }
-  function show(i, trigger) {
+  let revision = 0,
+    committed = 0;
+  const signal = scope.signal;
+  signal.addEventListener("abort", () => {
+    revision++;
+    anim?.cancel();
+    if (modal.open) modal.close();
+  });
+  async function show(i, trigger) {
+    const version = ++revision,
+      dir = Math.sign(i - current);
+    anim?.cancel();
     current = (i + photos.length) % photos.length;
     const img = $("img", photos[current]).cloneNode();
     img.loading = "eager";
     img.sizes = "100vw";
+    const ok = await decoded(img);
+    if (version !== revision || signal.aborted) return;
+    if (!ok) {
+      current = committed;
+      return;
+    }
+    committed = current;
     area.replaceChildren(img);
     area.classList.remove("zoom");
     $("output", modal).textContent = $("small", photos[current]).textContent;
@@ -616,15 +654,12 @@ function gallery(on) {
       smooth?.stop();
       flight(false);
     } else if (profile())
-      img.animate(
-        [
-          { transform: `translateX(${i > current ? -8 : 8}%)`, opacity: 0.3 },
-          {},
-        ],
-        { duration: 290 },
-      );
+      anim = img.animate([{ transform: `translateX(${dir * 6}%)` }, {}], {
+        duration: 290,
+      });
   }
   function close() {
+    revision++;
     area.classList.remove("zoom");
     const a = flight(true);
     const done = () => {
@@ -680,7 +715,14 @@ function interact(on) {
   focusFilm(Number(returnState?.film) || 0);
   panels.forEach((a, i) => {
     on(a, "click", (event) => {
-      if (a.dataset.depth === "0" || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (
+        a.dataset.depth === "0" ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      )
+        return;
       event.preventDefault();
       focusFilm(i);
     });
@@ -698,8 +740,19 @@ function interact(on) {
   if (monitor) {
     const poster = $("img", monitor);
     const rows = all(".playlist a:has(img)");
-    let selected = null;
-    function project(row) {
+    let selected = null,
+      wanted;
+    const signal = scope.signal;
+    async function project(row) {
+      wanted = row;
+      if (
+        selected === row ||
+        !(await decoded($("img", row))) ||
+        signal.aborted ||
+        wanted !== row
+      )
+        return;
+      poster.alt = $("img", row).alt;
       if (row === selected) return;
       selected?.removeAttribute("data-playing");
       selected = row;
@@ -709,9 +762,13 @@ function interact(on) {
       poster.src = $("img", row).src;
       if (root.dataset.profile !== "lite") {
         poster.getAnimations().forEach((a) => a.cancel());
-        poster.animate([{ clipPath: "inset(0 0 100%)", transform: "scale(1.08)" },
-          { clipPath: "inset(0)", transform: "scale(1)" }],
-          { duration: 460, easing: "cubic-bezier(.2,.7,.18,1)" });
+        poster.animate(
+          [
+            { clipPath: "inset(0 0 100%)", transform: "scale(1.08)" },
+            { clipPath: "inset(0)", transform: "scale(1)" },
+          ],
+          { duration: 460, easing: "cubic-bezier(.2,.7,.18,1)" },
+        );
       }
     }
     rows.forEach((row) => {
@@ -722,15 +779,20 @@ function interact(on) {
     function observePlaylist() {
       observer?.disconnect();
       if (innerWidth <= 800) return;
-      observer = new IntersectionObserver((entries) => {
-        const row = entries.find((entry) => entry.isIntersecting)?.target;
-        if (row && !$(".playlist a:is(:hover,:focus-visible)")) project(row);
-      }, { rootMargin: `-${innerHeight * .45}px 0px` });
+      observer = new IntersectionObserver(
+        (entries) => {
+          const row = entries.find((entry) => entry.isIntersecting)?.target;
+          if (row && !$(".playlist a:is(:hover,:focus-visible)")) project(row);
+        },
+        { rootMargin: `-${innerHeight * 0.45}px 0px` },
+      );
       rows.forEach((row) => observer.observe(row));
     }
     observePlaylist();
     on(window, "resize", observePlaylist);
-    scope.signal.addEventListener("abort", () => observer?.disconnect(), { once: true });
+    scope.signal.addEventListener("abort", () => observer?.disconnect(), {
+      once: true,
+    });
   }
   function preview(i) {
     const img = images[i % images.length]?.cloneNode();
@@ -838,22 +900,128 @@ function interact(on) {
   });
 }
 let libs;
+// Scroll owns geometry. An undecoded request may never displace the committed frame.
+function mountStage(frames, ST, signal) {
+  const rows = frames.map((el) => ({
+    el,
+    shot: $(".shot", el),
+    img: $(".shot img", el),
+    caption: $(".caption", el),
+  }));
+  let progress = 0,
+    visible = [],
+    active = -1;
+  const ready = new Set(),
+    queue = new Set();
+  function prepare(i) {
+    if (!rows[i] || ready.has(i) || queue.has(i)) return;
+    queue.add(i);
+    decoded(rows[i].img).then((ok) => {
+      if (signal.aborted) return;
+      if (ok) {
+        ready.add(i);
+        render();
+      }
+    });
+  }
+  function render() {
+    const i = Math.floor(progress),
+      t = progress - i;
+    const amount = Math.max(0, Math.min(1, (t - 0.14) / 0.72));
+    const mix = amount * amount * (3 - 2 * amount);
+    const next = i + Number(mix >= 0.5);
+    prepare(next);
+    if (!ready.has(next)) return;
+    const pair = mix > 0 && mix < 1 && ready.has(i) && ready.has(i + 1);
+    const show = pair ? [i, i + 1] : [next];
+    for (const j of visible) {
+      if (show.includes(j)) continue;
+      rows[j].el.hidden = true;
+      rows[j].el.inert = true;
+    }
+    visible = show;
+    for (const j of show) {
+      const { el, shot, caption } = rows[j];
+      el.hidden = false;
+      el.inert = j !== next;
+      el.style.zIndex = j === i ? "1" : "2";
+      caption.hidden = j !== next;
+      const shift = pair && j !== i ? (1 - mix) * 101 : 0;
+      shot.style.clipPath = shift
+        ? innerWidth <= 700
+          ? `inset(${shift}% 0 0)`
+          : `inset(0 0 0 ${shift}%)`
+        : "";
+      if (j === next) {
+        const distance = pair ? (j === i ? -mix : 1 - mix) : 0;
+        caption.style.transform = `translateY(${distance * 18}px)`;
+        caption.style.opacity = 1 - Math.abs(distance) * 0.35;
+      }
+    }
+    if (active !== next) {
+      active = next;
+      rows[next].el.parentNode.dataset.active = rows[next].el.dataset.id;
+    }
+    if (progress > 0) prepare(i + 1);
+  }
+  rows.forEach(({ el }, i) => {
+    el.hidden = el.inert = i !== 0;
+  });
+  const near = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        prepare(1);
+        near.disconnect();
+      }
+    },
+    { rootMargin: "65% 0px" },
+  );
+  near.observe(rows[0].el.parentNode);
+  signal.addEventListener("abort", () => near.disconnect());
+  ready.add(0);
+  render();
+  ST.create({
+    trigger: ".runway",
+    start: () => "top " + $("header").offsetHeight,
+    end: "bottom bottom",
+    onUpdate: (self) => {
+      progress = self.progress * (rows.length - 1);
+      render();
+    },
+  });
+  signal.addEventListener("abort", () => {
+    delete rows[0].el.parentNode.dataset.active;
+    rows.forEach(({ el, caption, shot }) => {
+      el.hidden = el.inert = caption.hidden = false;
+      el.style.zIndex =
+        shot.style.clipPath =
+        caption.style.transform =
+        caption.style.opacity =
+          "";
+    });
+  });
+}
+
 async function refresh() {
   stopScenes();
   const id = refreshID;
   if (!profile()) return;
   const signal = (registry = new AbortController()).signal;
   const high = root.dataset.profile === "high";
-  root.dataset.motionReady = "";
+
   if (!window.ScrollTrigger) {
     try {
       await (libs ??= script("gsap").then(() => script("ScrollTrigger")));
     } catch {
-      delete root.dataset.motionReady;
+      libs = null;
       return;
     }
   }
   if (signal.aborted || id !== refreshID) return;
+  const first = $(".frames .shot img");
+  if (first && !(await decoded(first))) return;
+  if (signal.aborted) return;
+  root.dataset.motionReady = "";
   const { gsap: g, ScrollTrigger: ST } = window;
   g.registerPlugin(ST);
   if (high && !window.Lenis)
@@ -864,21 +1032,23 @@ async function refresh() {
       .catch(() => {});
   else if (high) connect();
   function connect() {
-    if (!window.Lenis || signal.aborted) return;
+    if (!window.Lenis || signal.aborted || degraded) return;
     const lenis = (smooth = new window.Lenis({
       autoRaf: false,
-      lerp: 0.16,
+      lerp: 0.14,
       smoothWheel: true,
       prevent: (el) => el.closest?.("dialog,.photos,.directory,textarea"),
     }));
-    const tick = (time) => lenis.raf(time * 1000);
+    const tick = (time) => {
+      if (!document.hidden && smooth === lenis) lenis.raf(time * 1000);
+    };
     lenis.on("scroll", ST.update);
     g.ticker.add(tick);
     signal.addEventListener(
       "abort",
       () => {
         g.ticker.remove(tick);
-        lenis.destroy();
+        if (smooth === lenis) lenis.destroy();
         smooth = null;
       },
       { once: true },
@@ -923,8 +1093,6 @@ async function refresh() {
           },
           0.1,
         )
-        .to(".hero", { backgroundColor: "#173d32", duration: 0.3 }, 0.5)
-        .to(".hero", { backgroundColor: "#0b110f", duration: 0.2 }, 0.8)
         .to(".rail", { yPercent: 100, opacity: 0, duration: 0.18 }, 0.82)
         .to(".panel small", { y: 18, duration: 0.25 }, 0.5);
     }
@@ -936,50 +1104,7 @@ async function refresh() {
       );
     const frames = all(".frames article");
     if (frames.length) {
-      const tl = g.timeline({
-        scrollTrigger: scrub(
-          ".runway",
-          "top " + $("header").offsetHeight,
-          "bottom bottom",
-        ),
-      });
-      frames.forEach((el, i) => {
-        g.set(el, { zIndex: i + 1 });
-        if (i) {
-          tl.fromTo(
-            el,
-            {
-              xPercent: mobile ? 0 : 105,
-              yPercent: mobile ? 100 : 0,
-              autoAlpha: 0,
-            },
-            {
-              xPercent: 0,
-              yPercent: 0,
-              autoAlpha: 1,
-              duration: 0.43,
-              ease: "power1.inOut",
-            },
-            i - 0.56,
-          )
-            .to(
-              frames[i - 1],
-              { scale: 0.81, yPercent: -9, autoAlpha: 0, duration: 0.44 },
-              i - 0.56,
-            )
-            .from(
-              $(".caption", el),
-              { clipPath: "inset(0 0 100%)", duration: 0.3 },
-              i - 0.29,
-            );
-        }
-        tl.fromTo(
-          $(".shot img", el),
-          { scale: 0.89 },
-          { scale: 1, duration: 0.42 },
-          i ? i - 0.43 : 0,
-        );
-      });
+      mountStage(frames, ST, signal);
     }
     all(".chapter h2,footer h2,.next h3").forEach((el) =>
       g.from(el, {
@@ -988,21 +1113,13 @@ async function refresh() {
         scrollTrigger: scrub(el, "top 98%", "top 67%"),
       }),
     );
-    all(".intro p").forEach((el) => {
-      if (!el.children.length)
-        el.replaceChildren(
-          ...el.innerText.split(" ").map((w) => {
-            const span = document.createElement("span");
-            span.textContent = w + " ";
-            return span;
-          }),
-        );
-      g.from(all("span", el), {
-        color: "#a3a59d",
-        stagger: 0.085,
-        scrollTrigger: scrub(el, "top 85%", "bottom 48%"),
-      });
-    });
+    all(".intro p").forEach((el) =>
+      g.from(el, {
+        y: 18,
+        opacity: 0.65,
+        scrollTrigger: scrub(el, "top 88%", "center 55%"),
+      }),
+    );
     all(".flow").forEach((el) => {
       g.from(all("path", el), {
         strokeDashoffset: 1,
@@ -1045,7 +1162,7 @@ async function refresh() {
       all(".playlist a:first-of-type img").forEach((el) =>
         g.from(el, {
           clipPath: "inset(12% 6%)",
-          scale: .94,
+          scale: 0.94,
           scrollTrigger: scrub(el, "top 94%", "center 64%"),
         }),
       );
@@ -1067,19 +1184,37 @@ async function refresh() {
         scrollTrigger: scrub(".study", "top top", "center 25%"),
       });
       const screens = all(".photos img");
+      const features = screens
+        .filter(
+          (img) =>
+            Number(img.getAttribute("width")) >=
+            Number(img.getAttribute("height")),
+        )
+        .slice(1);
+      let selection;
       all(".facts>div").forEach((el, i) => {
-        const pick = () => {
+        const pick = async () => {
           const target = $(".walk figure img"),
-            src = screens[(i + 1) % screens.length];
-          if (!target) return;
+            src = features[i] || screens[0];
+          selection = src;
+          if (
+            !target ||
+            !src ||
+            !(await decoded(src)) ||
+            signal.aborted ||
+            selection !== src ||
+            target.src === src.src
+          )
+            return;
           target.srcset = src.srcset;
           target.src = src.src;
           target.alt = src.alt;
           $(".walk small").textContent = src.alt;
-          target.animate(
-            [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0)" }],
-            { duration: 450 },
-          );
+          target.getAnimations().forEach((a) => a.cancel());
+          target.animate([{ transform: "translateY(12px)" }, {}], {
+            duration: 270,
+            easing: "ease-out",
+          });
         };
         ST.create({
           trigger: el,
@@ -1103,7 +1238,12 @@ async function refresh() {
       scale: 0.85,
       scrollTrigger: scrub("footer", "top 96%", "bottom bottom"),
     });
-    const sync = () => ST.refresh();
+    let timer;
+    const sync = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => ST.refresh(), 100);
+    };
+    signal.addEventListener("abort", () => clearTimeout(timer));
     document.addEventListener("toggle", sync, true);
     signal.addEventListener("abort", () =>
       document.removeEventListener("toggle", sync, true),
@@ -1113,15 +1253,21 @@ async function refresh() {
       bounds,
       slow = 0;
     function sample(time, ms) {
-      if (ms > 48) slow++;
+      if (ms > 33 && !document.hidden) slow++;
       else slow = Math.max(0, slow - 1);
-      if (slow > 7) root.dataset.profile = "balanced";
+      if (slow > 7 && !degraded) {
+        degraded = true;
+        root.dataset.profile = "balanced";
+        smooth?.destroy();
+        smooth = null;
+        if (hot) hot.style.translate = hot.style.transform = "";
+      }
       if (!event) return;
       const { clientX: x, clientY: y } = event;
       event = null;
       const f = $(".float");
       if (f.style.display === "block")
-        f.style.transform = `translate(${Math.min(innerWidth * 0.72, x + 16)}px,${Math.max(0, y - innerWidth * 0.08)}px)`;
+        f.style.transform = `translate(${Math.min(innerWidth - f.offsetWidth - 8, x + 16)}px,${Math.max(0, Math.min(innerHeight - f.offsetHeight - 8, y - innerWidth * 0.08))}px)`;
       if (!hot || !bounds || root.dataset.profile !== "high") return;
       const dx = (x - bounds.left) / bounds.width - 0.5,
         dy = (y - bounds.top) / bounds.height - 0.5;

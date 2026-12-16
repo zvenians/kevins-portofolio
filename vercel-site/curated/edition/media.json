@@ -2,207 +2,295 @@
   "project-konser": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://symphonyoffaith.vercel.app/",
+      "capturedAt": "2026-12-16T06:59:21.992Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "a6642880e702c3392ea30cff341d4bd65dfaf44d886046dbca12d73c6fdc470c",
       "variants": [
         {
-          "file": "project-konser-4d41c854f2385aed.webp",
+          "file": "project-konser-53a055fed6f94b67.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5102
+          "bytes": 5132,
+          "sha256": "53a055fed6f94b67a6c89d3741909cc6b27110cae071cb9d425f7bd807453a7c"
         },
         {
-          "file": "project-konser-cc7ff500f1cb5ef1.webp",
+          "file": "project-konser-99cc8e14140b4085.webp",
           "w": 640,
           "h": 400,
-          "bytes": 12784
+          "bytes": 12800,
+          "sha256": "99cc8e14140b4085376fab90f62bb7d4f0249cdc1cca5df45b41a1b30dc1a790"
         },
         {
-          "file": "project-konser-5d453620f08ab8a8.webp",
+          "file": "project-konser-cbf06d7f965f1669.webp",
           "w": 960,
           "h": 600,
-          "bytes": 23100
+          "bytes": 23114,
+          "sha256": "cbf06d7f965f1669b454abc3591b40fbab3786625aa30c6ba4a842147e752892"
         },
         {
-          "file": "project-konser-0676c271363eecf3.webp",
+          "file": "project-konser-18bd8bfbde2b6763.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 41238
+          "bytes": 41168,
+          "sha256": "18bd8bfbde2b6763c2b7b0317b8a1a7928cd7e9f37cdecab0320db0fbbf58241"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://symphonyoffaith.vercel.app/",
+      "capturedAt": "2026-12-16T06:59:31.514Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "5d7457fd83f43a01b648a4ca0d61101a08df589033bf0ea33e2b31cf295a761b",
       "variants": [
         {
-          "file": "project-konser-eadc890ffb82e0ec.webp",
+          "file": "project-konser-28a9d33353d3a8f7.webp",
           "w": 320,
           "h": 693,
-          "bytes": 20324
+          "bytes": 20432,
+          "sha256": "28a9d33353d3a8f70451e0ba524571bc98f5de93d8fce74f44e929804746da0c"
         },
         {
-          "file": "project-konser-db54ccab41a0987f.webp",
+          "file": "project-konser-76d4eb11245a4898.webp",
           "w": 390,
           "h": 844,
-          "bytes": 27212
+          "bytes": 27154,
+          "sha256": "76d4eb11245a48984d5c0d997354755332239c48bd9ffcc297bd549fe2179b22"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://symphonyoffaith.vercel.app/",
+      "capturedAt": "2026-12-16T06:59:36.805Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "bdb97e11ec928e38b906d616e3a7018020d83454335e4951dc42860be6783da0",
       "variants": [
         {
-          "file": "project-konser-02630ff59500ea04.webp",
+          "file": "project-konser-10bffc49000205fd.webp",
           "w": 320,
           "h": 427,
-          "bytes": 8062
+          "bytes": 8082,
+          "sha256": "10bffc49000205fd7338480411d4cc54e968d873ce1fd0fd892bddb056695584"
         },
         {
-          "file": "project-konser-e484e06ca593a949.webp",
+          "file": "project-konser-6cd23b55198796c6.webp",
           "w": 640,
           "h": 853,
-          "bytes": 19654
+          "bytes": 19666,
+          "sha256": "6cd23b55198796c6ed5491c64de015d6fcaf128608a1b720f71836bdefd5a230"
         },
         {
-          "file": "project-konser-eb65c2b64f55702e.webp",
+          "file": "project-konser-97541a85b495cd09.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 24962
+          "bytes": 24872,
+          "sha256": "97541a85b495cd09774a8f6d2f3050d87ef14a7bd63803ab5c706bc2b950de18"
         }
       ]
     },
     {
       "label": "Claim Ticket",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/claim-ticket",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://symphonyoffaith.vercel.app/claim-ticket",
+      "capturedAt": "2026-12-16T06:59:41.634Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "743550336e2bbfe65f330df0930db7b5a0f2369f968a5a4aa87bbd74bdcf6388",
       "variants": [
         {
-          "file": "project-konser-18f9f0a2a1bdfd16.webp",
+          "file": "project-konser-073935fdc2f3d1be.webp",
           "w": 320,
           "h": 200,
-          "bytes": 3126
+          "bytes": 3104,
+          "sha256": "073935fdc2f3d1be13fe91b0ef25f542d351967a683f738d1791891fd51c0594"
         },
         {
-          "file": "project-konser-818a5616a3fa00d0.webp",
+          "file": "project-konser-4c440f690c00c7e8.webp",
           "w": 640,
           "h": 400,
-          "bytes": 7626
+          "bytes": 7632,
+          "sha256": "4c440f690c00c7e87a9828b8182a164497b33592e8872235f42f361c5130f511"
         },
         {
-          "file": "project-konser-a2f196102ec96328.webp",
+          "file": "project-konser-7afffcb505b1294e.webp",
           "w": 960,
           "h": 600,
-          "bytes": 13248
+          "bytes": 13636,
+          "sha256": "7afffcb505b1294e99b2543524423db6c38ead9ea30503da437cfa5f42af7cc1"
         },
         {
-          "file": "project-konser-4bdc7000ce82a604.webp",
+          "file": "project-konser-43e4670e48c507b6.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 23528
+          "bytes": 24836,
+          "sha256": "43e4670e48c507b687d0ffe2d1d94f69c74e097a4ea7a2d9268d93a14366158e"
         }
       ]
     },
     {
       "label": "Tickets",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#tickets",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://symphonyoffaith.vercel.app/",
+      "capturedAt": "2026-12-16T06:59:46.463Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "3f8b5e541d59009b2d73a52739fdac9e4552eaf75ecae5fc90aa4fb60c4ffea3",
       "variants": [
         {
-          "file": "project-konser-ddeef71288ebac9a.webp",
+          "file": "project-konser-0c5220b3f3f76500.webp",
           "w": 320,
           "h": 200,
-          "bytes": 2982
+          "bytes": 3536,
+          "sha256": "0c5220b3f3f7650095b8092013e8f1edcd8576166e8a1113bcba9e9ee3f14ce0"
         },
         {
-          "file": "project-konser-63e408057c415953.webp",
+          "file": "project-konser-f12ab794660f0375.webp",
           "w": 640,
           "h": 400,
-          "bytes": 7814
+          "bytes": 9110,
+          "sha256": "f12ab794660f03759e523d01ff073d25d2bc1881ca3bbcfa2e9656b7ea9846f7"
         },
         {
-          "file": "project-konser-a08bf6b728eabb89.webp",
+          "file": "project-konser-52ae4e95ac70400e.webp",
           "w": 960,
           "h": 600,
-          "bytes": 13860
+          "bytes": 16500,
+          "sha256": "52ae4e95ac70400ee0ee11279da0034703e15aa30b52022e4d78c845852743ca"
         },
         {
-          "file": "project-konser-3513eb459135853e.webp",
+          "file": "project-konser-eac7dc87a9563b6a.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 24020
+          "bytes": 28676,
+          "sha256": "eac7dc87a9563b6a316552cb58d15d12a50f2971cdafb2596c62b67c6e95669b"
         }
       ]
     },
     {
       "label": "Donate",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/donate",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://symphonyoffaith.vercel.app/donate",
+      "capturedAt": "2026-12-16T06:59:51.293Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "f504b91f3618b2fdde82829843d97420e01000b0b06b24d2be0fa0e35d6babab",
       "variants": [
         {
-          "file": "project-konser-4bcba54712a6a6ae.webp",
+          "file": "project-konser-493bd49592618e0e.webp",
           "w": 320,
           "h": 200,
-          "bytes": 4258
+          "bytes": 4284,
+          "sha256": "493bd49592618e0e6e696f33cc550983940506e0a91d16eaa11c06a1f200771c"
         },
         {
-          "file": "project-konser-9d3debbeca4b8867.webp",
+          "file": "project-konser-283cc690d6c4f65f.webp",
           "w": 640,
           "h": 400,
-          "bytes": 11838
+          "bytes": 11878,
+          "sha256": "283cc690d6c4f65f5cc2dd0aeab81ba8c49de6055fdf75c9ac4892e86e7b0e6f"
         },
         {
-          "file": "project-konser-6ec1a2eaef98bd7e.webp",
+          "file": "project-konser-c3f0b3327805270e.webp",
           "w": 960,
           "h": 600,
-          "bytes": 21362
+          "bytes": 21876,
+          "sha256": "c3f0b3327805270e128070da075d9df6a5a55766c390f836640d859a09aa8682"
         },
         {
-          "file": "project-konser-d6935c2a4392f572.webp",
+          "file": "project-konser-edf49b571d6413cc.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 35224
+          "bytes": 36334,
+          "sha256": "edf49b571d6413ccecaa523ca50ed1ceddc95227ff0e96067a335367b3b7a732"
         }
       ]
     },
     {
       "label": "Ticket details",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://symphonyoffaith.vercel.app/",
+      "capturedAt": "2026-12-16T07:06:55.889Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "0413d16230c09f80447124bf74f7d2e4393c1c30f4eda1dd56767b03fd0d52b6",
       "variants": [
         {
-          "file": "project-konser-5d308b1fd8f056e6.webp",
+          "file": "project-konser-612d59810ef45bc1.webp",
           "w": 320,
           "h": 200,
-          "bytes": 2354
+          "bytes": 2368,
+          "sha256": "612d59810ef45bc1b16cc513fbc050d5b87502e3ca02286635f221a4f19c7ea7"
         },
         {
-          "file": "project-konser-cb10a9c78a8ab88a.webp",
+          "file": "project-konser-c316a37c97afc6e8.webp",
           "w": 640,
           "h": 400,
-          "bytes": 7126
+          "bytes": 7268,
+          "sha256": "c316a37c97afc6e8a50b6ec9acdb5f3bb58b47c3c5b5b66561c13686ba64bc91"
         },
         {
-          "file": "project-konser-2cabb41d0d019337.webp",
+          "file": "project-konser-692ea55b04ae3d82.webp",
           "w": 960,
           "h": 600,
-          "bytes": 12654
+          "bytes": 12828,
+          "sha256": "692ea55b04ae3d82f2aa8d0130878133a9cffd13c121a71aae52b1e9eca89b01"
         },
         {
-          "file": "project-konser-808fce79f04a5bda.webp",
+          "file": "project-konser-796a7d9e1461345a.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 22844
+          "bytes": 22202,
+          "sha256": "796a7d9e1461345a4a97e1afefdf691d1d6fbebb534082952830857cf51d8fbd"
         }
       ]
     }
@@ -210,53 +298,115 @@
   "naomi-rouli": [
     {
       "label": "1440",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://naomirouli.web.app/",
+      "capturedAt": "2026-12-16T07:03:28.120Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "ac1d4b5d9eef4710915997f4953d30bacd0f205bc39b4f4ded599dc27e3f6b43",
       "variants": [
         {
-          "file": "naomi-rouli-f2beacb996afdc03.webp",
+          "file": "naomi-rouli-9b243b4207a0ec2d.webp",
           "w": 320,
           "h": 200,
-          "bytes": 7488
+          "bytes": 7506,
+          "sha256": "9b243b4207a0ec2d84a6deba7f9c7e4f7eccfcb325a0c28c5eb200a59de4c55f"
         },
         {
-          "file": "naomi-rouli-144590cc03bee5ea.webp",
+          "file": "naomi-rouli-b54f2d785671c487.webp",
           "w": 640,
           "h": 400,
-          "bytes": 18714
+          "bytes": 19316,
+          "sha256": "b54f2d785671c487566dafbb2de3632d8e5c5481dd235e4d0b52d5355af174b9"
         },
         {
-          "file": "naomi-rouli-c240dc9c6de30c13.webp",
+          "file": "naomi-rouli-be507b13bb0630ef.webp",
           "w": 960,
           "h": 600,
-          "bytes": 33812
+          "bytes": 34862,
+          "sha256": "be507b13bb0630ef18039fec7deb8adc680c2007e6df51a831366f28ae250780"
         },
         {
-          "file": "naomi-rouli-8094c63c6ea2f248.webp",
+          "file": "naomi-rouli-64cdeded2ed0d76d.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 60264
+          "bytes": 59938,
+          "sha256": "64cdeded2ed0d76dffbbe2b0aa0884672859cc70b7cb2551e2129c38025bbbe8"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://naomirouli.web.app/",
+      "capturedAt": "2026-12-16T07:03:40.879Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "9bdc3738cc08be1f1ad29e0c1ee26d28e6cc214cd40a46a5a75061c5cdb34ce0",
       "variants": [
         {
-          "file": "naomi-rouli-8095322c176dceff.webp",
+          "file": "naomi-rouli-b82a35b4069e6249.webp",
           "w": 320,
           "h": 693,
-          "bytes": 19636
+          "bytes": 20540,
+          "sha256": "b82a35b4069e624918ec036127ecc0c959ca0e216c2c6e3364ec2ae2fd78d29a"
         },
         {
-          "file": "naomi-rouli-2adae6c28750e145.webp",
+          "file": "naomi-rouli-9ec8e55dd7ca0ef8.webp",
           "w": 390,
           "h": 844,
-          "bytes": 30170
+          "bytes": 29864,
+          "sha256": "9ec8e55dd7ca0ef8ba22995482ffb4275cfd3e8cf64bdc3faa42667cb6651478"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-16",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://naomirouli.web.app/",
+      "capturedAt": "2026-12-16T07:03:53.786Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "508e6031021beaad978c57d8c5b8856016a19a7c06eab130eeac4b9ebc0e6829",
+      "variants": [
+        {
+          "file": "naomi-rouli-576b3884af825ba8.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 13984,
+          "sha256": "576b3884af825ba8f3c0bf379f628c66950e8fac5623a3dd8a99546704054046"
+        },
+        {
+          "file": "naomi-rouli-77b2bd100112a0cc.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 37558,
+          "sha256": "77b2bd100112a0ccf60e73a3b7026c70698e7fc080bc8b3c3135098c4ecaf7ed"
+        },
+        {
+          "file": "naomi-rouli-63e180a7b826e2f1.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 50650,
+          "sha256": "63e180a7b826e2f12619f92356d0309eeec91e2c70afdd279aa9f7b84f8bd183"
         }
       ]
     }
@@ -264,79 +414,115 @@
   "digital-wedding-invitation": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://wedding-demo-kevins.vercel.app/i/sample-invitation",
+      "capturedAt": "2026-12-16T07:00:41.791Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "d3578639d1219e8ad61cc353ba2f9f11ae72e43844f672846b28fa294fa79720",
       "variants": [
         {
           "file": "digital-wedding-invitation-ec926ee2dd511efc.webp",
           "w": 320,
           "h": 200,
-          "bytes": 2232
+          "bytes": 2232,
+          "sha256": "ec926ee2dd511efcd9edf67af4b0ea9d6469279f5620660cdeb836d1082849bb"
         },
         {
           "file": "digital-wedding-invitation-cf66e181840c420b.webp",
           "w": 640,
           "h": 400,
-          "bytes": 6646
+          "bytes": 6646,
+          "sha256": "cf66e181840c420b1fedb7be674bf19fd83956e7c73a3979f787a30aac4b3ae8"
         },
         {
           "file": "digital-wedding-invitation-e1b5be9e441b2a3b.webp",
           "w": 960,
           "h": 600,
-          "bytes": 12120
+          "bytes": 12120,
+          "sha256": "e1b5be9e441b2a3bad2250c11e7936c8e4ebe9343c5ea461a6b7ca29d7ea0fb0"
         },
         {
           "file": "digital-wedding-invitation-762a14fac401e263.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 22412
+          "bytes": 22412,
+          "sha256": "762a14fac401e263cab856a7037a31389567ba277f404345898b8dd6e68a566d"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://wedding-demo-kevins.vercel.app/i/sample-invitation",
+      "capturedAt": "2026-12-16T07:00:46.616Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "40424fe8f0cc9a6a3167402e4dd4b97dbe84f8b2a73dce49816786aad35d8f15",
       "variants": [
         {
           "file": "digital-wedding-invitation-18e280fa834c88f4.webp",
           "w": 320,
           "h": 693,
-          "bytes": 14258
+          "bytes": 14258,
+          "sha256": "18e280fa834c88f4bc2de1bd4c5b1849ca95cba1416970ef42b7ba437052cadf"
         },
         {
           "file": "digital-wedding-invitation-6e4c3b3552782976.webp",
           "w": 390,
           "h": 844,
-          "bytes": 18890
+          "bytes": 18890,
+          "sha256": "6e4c3b3552782976c7113714643071ac8177440447d38414fd91d9d8db34fdae"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://wedding-demo-kevins.vercel.app/i/sample-invitation",
+      "capturedAt": "2026-12-16T07:00:51.426Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "cf09cd59c08e9814768cd0fd8875d6ac8dd649930b29a367629a10234360f28e",
       "variants": [
         {
           "file": "digital-wedding-invitation-0792fe1c34447dcb.webp",
           "w": 320,
           "h": 427,
-          "bytes": 5470
+          "bytes": 5470,
+          "sha256": "0792fe1c34447dcbc316c863ce6a82ca28daf49340d40d03ff8a99346b705008"
         },
         {
           "file": "digital-wedding-invitation-9c21383fc579d056.webp",
           "w": 640,
           "h": 853,
-          "bytes": 16064
+          "bytes": 16064,
+          "sha256": "9c21383fc579d05625a621b95ebd2a81c84bb728e36de08ad29577ecaeafb0a1"
         },
         {
           "file": "digital-wedding-invitation-7a44ec54b3262eb9.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 21056
+          "bytes": 21056,
+          "sha256": "7a44ec54b3262eb9a8e85f606489e3d7f9f89fb1ab921ecbd5fb703d52e8da58"
         }
       ]
     }
@@ -344,239 +530,340 @@
   "bunayya-school": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:40.075Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "b12e5872066f091542f159a97cb0182c3e8b0fbd5f2f4ff6d9f09138df27d558",
       "variants": [
         {
           "file": "bunayya-school-1e0e78cf5fd6007d.webp",
           "w": 320,
           "h": 200,
-          "bytes": 11604
+          "bytes": 11604,
+          "sha256": "1e0e78cf5fd6007df3d9f5ce2c1f11e64586d1da087d5d8e1050f78948770df0"
         },
         {
-          "file": "bunayya-school-5691077c8b1ab17b.webp",
+          "file": "bunayya-school-0c2cd937f64fc22f.webp",
           "w": 640,
           "h": 400,
-          "bytes": 30688
+          "bytes": 30702,
+          "sha256": "0c2cd937f64fc22fb16b65c2894aeee8aad3d1e02c25b38ea7bb85e28eec4f93"
         },
         {
-          "file": "bunayya-school-798b27431cb02482.webp",
+          "file": "bunayya-school-d41cc76584329aca.webp",
           "w": 960,
           "h": 600,
-          "bytes": 52458
+          "bytes": 52462,
+          "sha256": "d41cc76584329acaaaeb288de31f65bccb438e7cf956ee0f9b8b64989a96acb9"
         },
         {
-          "file": "bunayya-school-51a9ff13384475c6.webp",
+          "file": "bunayya-school-0387c1d7529d328c.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 86836
+          "bytes": 86820,
+          "sha256": "0387c1d7529d328c0f1fc2f90d7c5fef21e93b0dd41c2074e907c91b5d5fa9ff"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:51.515Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "77931a124d6a0883c679ea91f93aae8a52eb4c9e0168125ff38e5cdf478141eb",
       "variants": [
         {
-          "file": "bunayya-school-33458e74917d71cd.webp",
+          "file": "bunayya-school-e59565693401bf8a.webp",
           "w": 320,
           "h": 693,
-          "bytes": 24598
+          "bytes": 22822,
+          "sha256": "e59565693401bf8a4b036d91258ec38d74c6cbed74e3a0220ccf88d339f099d5"
         },
         {
-          "file": "bunayya-school-385462b5fc1b2b3a.webp",
+          "file": "bunayya-school-95d7ccafbee7c9a7.webp",
           "w": 390,
           "h": 844,
-          "bytes": 30538
+          "bytes": 28342,
+          "sha256": "95d7ccafbee7c9a7f8b5f5e332ba9b8148f15d9c0e1ed4f22f240ae9f3bdc5a8"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:04.059Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "27c4fdaca97364045ca30971c9e755c2aa10e5ac6e0fdba2ac9158ab7a7102b3",
       "variants": [
         {
-          "file": "bunayya-school-c07dc4b8b6dad68c.webp",
+          "file": "bunayya-school-38331b60f3ecaef2.webp",
           "w": 320,
           "h": 427,
-          "bytes": 18632
+          "bytes": 18402,
+          "sha256": "38331b60f3ecaef2ed9abc78a3f8e1717d0a221ea01de2afd064c3a51c8072fd"
         },
         {
-          "file": "bunayya-school-6e93557ff4211b5a.webp",
+          "file": "bunayya-school-e677202cb7ec869c.webp",
           "w": 640,
           "h": 853,
-          "bytes": 48730
+          "bytes": 46612,
+          "sha256": "e677202cb7ec869c404a2fd44b370e458d7d9347f7d59d72840b0272441ee420"
         },
         {
-          "file": "bunayya-school-6461fab5d1011b05.webp",
+          "file": "bunayya-school-41474f9d3116b908.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 59762
+          "bytes": 57216,
+          "sha256": "41474f9d3116b90804dab5bdfb43fd073a8d57e65287b3290d8bac5e0be2c859"
         }
       ]
     },
     {
       "label": "Admissions",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#admissions",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:13.570Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "b3d36e4bf6665df2c8829e3c4584ee43c33f91379202eab428616157d42405fb",
       "variants": [
         {
-          "file": "bunayya-school-848c0f6b6c1793a3.webp",
+          "file": "bunayya-school-d14d1f244992241a.webp",
           "w": 320,
           "h": 200,
-          "bytes": 6046
+          "bytes": 4736,
+          "sha256": "d14d1f244992241a1a977166fbbdb669aac9f48a96cd220075214e7d8efae3f0"
         },
         {
-          "file": "bunayya-school-f528d250662689ad.webp",
+          "file": "bunayya-school-d03e17dad69719a3.webp",
           "w": 640,
           "h": 400,
-          "bytes": 16764
+          "bytes": 13594,
+          "sha256": "d03e17dad69719a329757d52aeef2f9c1ee564e4de5257c94078f4a5fc4c57c0"
         },
         {
-          "file": "bunayya-school-136ae9d1aad47180.webp",
+          "file": "bunayya-school-4f1481aa72eb8e8a.webp",
           "w": 960,
           "h": 600,
-          "bytes": 30058
+          "bytes": 24982,
+          "sha256": "4f1481aa72eb8e8a104a2eb881163ba78127c661c92d37a7c01e18030eb7ee14"
         },
         {
-          "file": "bunayya-school-4a0f08fd2558e628.webp",
+          "file": "bunayya-school-c163c01fc8be6215.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 50926
+          "bytes": 43542,
+          "sha256": "c163c01fc8be6215653c163703ccb69b0613484e23ecc183684d8e02ce7eebe2"
         }
       ]
     },
     {
       "label": "Bunayya I",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/bunayya-i",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/bunayya-i",
+      "capturedAt": "2026-12-16T06:58:22.225Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "cf33835123a678189ec8200cbeb2658c422a6db243e2bfb024958e12643d429c",
       "variants": [
         {
-          "file": "bunayya-school-52d47bf213829f4e.webp",
+          "file": "bunayya-school-e19ee1cb04d4a4d9.webp",
           "w": 320,
           "h": 200,
-          "bytes": 10570
+          "bytes": 10554,
+          "sha256": "e19ee1cb04d4a4d904c0c84c6c2a180c06d1ee466efc1b0c6c796db26e67a6fe"
         },
         {
-          "file": "bunayya-school-986efdf8cc72c2ea.webp",
+          "file": "bunayya-school-0bf95500599de915.webp",
           "w": 640,
           "h": 400,
-          "bytes": 29850
+          "bytes": 30366,
+          "sha256": "0bf95500599de9157c4b9046e09ca62a52ef399c6c0d7ed2231ced2758581869"
         },
         {
-          "file": "bunayya-school-148199141bffdf3c.webp",
+          "file": "bunayya-school-fc13fb8994a5f559.webp",
           "w": 960,
           "h": 600,
-          "bytes": 53668
+          "bytes": 55494,
+          "sha256": "fc13fb8994a5f5598b5a2bd206f9077f89e549e1c3950e1e67eb1311a240b87e"
         },
         {
-          "file": "bunayya-school-bbf083401c5c3b61.webp",
+          "file": "bunayya-school-b41f4e8e3b05d2e4.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 98518
+          "bytes": 100708,
+          "sha256": "b41f4e8e3b05d2e4d84cedef2fbe164770371cf9d14ed8dd3cb773622f18bca8"
         }
       ]
     },
     {
       "label": "Bunayya Ii",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/bunayya-ii",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/bunayya-ii",
+      "capturedAt": "2026-12-16T06:58:26.857Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "56a6d5573751c0963eea3485f3b613e9d88a7fbc46829a3306ce0915e6c125d1",
       "variants": [
         {
-          "file": "bunayya-school-20c7466c4afa93a4.webp",
+          "file": "bunayya-school-55305525a9979727.webp",
           "w": 320,
           "h": 200,
-          "bytes": 10732
+          "bytes": 10798,
+          "sha256": "55305525a99797275af74951c75200ef046bda91eefda50a1a83963fd320a758"
         },
         {
-          "file": "bunayya-school-1a6c046d8f33bb63.webp",
+          "file": "bunayya-school-e71ee2d2b255f37a.webp",
           "w": 640,
           "h": 400,
-          "bytes": 29702
+          "bytes": 30026,
+          "sha256": "e71ee2d2b255f37a6a62cb8b3575ef1831b26561cc75879b7378896def586c16"
         },
         {
-          "file": "bunayya-school-8be917f84334e6f3.webp",
+          "file": "bunayya-school-22b65b38c0bfde2c.webp",
           "w": 960,
           "h": 600,
-          "bytes": 50280
+          "bytes": 52504,
+          "sha256": "22b65b38c0bfde2cb158d9d47418a691e9bcee79719737ad256135853a237df1"
         },
         {
-          "file": "bunayya-school-563e3261a5c3ca21.webp",
+          "file": "bunayya-school-2ab54ec579936552.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 88940
+          "bytes": 90460,
+          "sha256": "2ab54ec57993655222a019adb8d11a4e0d9fcb7b5b3681b343f9addc18092aed"
         }
       ]
     },
     {
       "label": "Learning",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#learning",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:31.674Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "b9eb7d2e3adb5ae2b5cde83e131d3e4b5f7b04df963efaba3bd9802e96a1b3c0",
       "variants": [
         {
-          "file": "bunayya-school-871bc3c52472ec05.webp",
+          "file": "bunayya-school-f0345080beb07ed0.webp",
           "w": 320,
           "h": 200,
-          "bytes": 4876
+          "bytes": 4742,
+          "sha256": "f0345080beb07ed02876b8fc8a34f3333ab41e941d4a83d2cc79bb035e89b95b"
         },
         {
-          "file": "bunayya-school-6a3529ffa63ead49.webp",
+          "file": "bunayya-school-684c726f6fe35f6c.webp",
           "w": 640,
           "h": 400,
-          "bytes": 12596
+          "bytes": 12542,
+          "sha256": "684c726f6fe35f6c35bde7cae05891dfa1711f034906785aada02af74bedc9fd"
         },
         {
-          "file": "bunayya-school-8ebb810d18b8c4d9.webp",
+          "file": "bunayya-school-cfaf483947cc4389.webp",
           "w": 960,
           "h": 600,
-          "bytes": 21672
+          "bytes": 22174,
+          "sha256": "cfaf483947cc438969291dc81c8f7496d1380aa259276fb8b37a703bdc263e7c"
         },
         {
-          "file": "bunayya-school-b6e4b0fbf5fcbb81.webp",
+          "file": "bunayya-school-893b1a883747e015.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 36726
+          "bytes": 37528,
+          "sha256": "893b1a883747e0151d58cd6ed6e3cc7bf22fe7e55d7b0b51b7bced30ebd00f88"
         }
       ]
     },
     {
       "label": "English interface",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://bunayya-eight.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:57.558Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "9d952de3b541f9012051c268bffbb2f74a4f26ef5d8b41099ddb29a0bedaf066",
       "variants": [
         {
-          "file": "bunayya-school-40f5572d3826fc89.webp",
+          "file": "bunayya-school-a0bc8c79a27146d7.webp",
           "w": 320,
           "h": 200,
-          "bytes": 10404
+          "bytes": 10940,
+          "sha256": "a0bc8c79a27146d7a9ffebf0704946e27fadec664c779421b06563e0aeabab80"
         },
         {
-          "file": "bunayya-school-069bc4df494de4f6.webp",
+          "file": "bunayya-school-45dcac2c7aebbcde.webp",
           "w": 640,
           "h": 400,
-          "bytes": 29726
+          "bytes": 28968,
+          "sha256": "45dcac2c7aebbcded22452089f30f07c9022367244079164ac7c0e9ec73d7a75"
         },
         {
-          "file": "bunayya-school-842102467cba56ec.webp",
+          "file": "bunayya-school-56e722195dc04afc.webp",
           "w": 960,
           "h": 600,
-          "bytes": 51732
+          "bytes": 50078,
+          "sha256": "56e722195dc04afc79f7bfdd425930eeb5b54dc436d6927a1c9a28325b30b37d"
         },
         {
-          "file": "bunayya-school-e95e27ee7e8fa7b6.webp",
+          "file": "bunayya-school-14a3f4be6e000dd0.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 94440
+          "bytes": 83374,
+          "sha256": "14a3f4be6e000dd042e11711762a0392aac30ba6c98290a6e2f139330b819902"
         }
       ]
     }
@@ -584,79 +871,115 @@
   "home-care": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://home-care-zvenians.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:35.421Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "4589daedb4811f3aab7e48d94cd02e3f3b30a4f091ae86612abfdf8c3305052e",
       "variants": [
         {
-          "file": "home-care-aedeb973f6fa4b8a.webp",
+          "file": "home-care-0c39b66e40ac5def.webp",
           "w": 320,
           "h": 200,
-          "bytes": 8182
+          "bytes": 8174,
+          "sha256": "0c39b66e40ac5defe8658dc70fc014e06e101b93c0281a5741d1d3708b3fb5c6"
         },
         {
-          "file": "home-care-c63cfd74db7b8d31.webp",
+          "file": "home-care-ad2bf60222f6b390.webp",
           "w": 640,
           "h": 400,
-          "bytes": 21120
+          "bytes": 21346,
+          "sha256": "ad2bf60222f6b3907b7c961a5a45a9296a3c5af89f139bbe09d00551d76cdbf9"
         },
         {
-          "file": "home-care-16cb01cbac6f927c.webp",
+          "file": "home-care-860832c2c790a68a.webp",
           "w": 960,
           "h": 600,
-          "bytes": 37284
+          "bytes": 37066,
+          "sha256": "860832c2c790a68a7b368cd71b691f64a0d76141ae046e3b0ac7d47e42e47715"
         },
         {
-          "file": "home-care-15debe6fd81384b3.webp",
+          "file": "home-care-8ad138d8e07c2c41.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 63554
+          "bytes": 65118,
+          "sha256": "8ad138d8e07c2c41a9a0016c19a066b3e82450aca50f5f0ddf717caf034cfa8a"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://home-care-zvenians.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:41.617Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "f6b2281fa722cde046e54a8d178577e3736db513aa51ff1048f16ae6dbe901f3",
       "variants": [
         {
-          "file": "home-care-9544dbb02ff6bbe1.webp",
+          "file": "home-care-5cad97860292c2b1.webp",
           "w": 320,
           "h": 693,
-          "bytes": 23762
+          "bytes": 23980,
+          "sha256": "5cad97860292c2b17df06379d20c038bc9aa9426b0335c62b02421e62007a0cc"
         },
         {
-          "file": "home-care-3eafe06fe07cb485.webp",
+          "file": "home-care-1df7be6913edc5cc.webp",
           "w": 390,
           "h": 844,
-          "bytes": 31118
+          "bytes": 31454,
+          "sha256": "1df7be6913edc5ccc3f5335e9e19b41a98111856fb414ebbefe3f6274d3fd0c8"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://home-care-zvenians.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:52.549Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "47042eb7c00733f5c27c41d6a8341329db0d1489aa301cae2fc12de4d491b59c",
       "variants": [
         {
-          "file": "home-care-ed459a19fcf71841.webp",
+          "file": "home-care-152b7a49d9d27e7a.webp",
           "w": 320,
           "h": 427,
-          "bytes": 16222
+          "bytes": 16196,
+          "sha256": "152b7a49d9d27e7af41ce6b9d0a5ef9d36d882c2b8483997314c381110c7ac20"
         },
         {
-          "file": "home-care-d49944592ba005c9.webp",
+          "file": "home-care-a82429ce2b6ee4bb.webp",
           "w": 640,
           "h": 853,
-          "bytes": 43326
+          "bytes": 44326,
+          "sha256": "a82429ce2b6ee4bb20e5552e30e263a1710554b81448bbc5e6a2600d5619d0c6"
         },
         {
-          "file": "home-care-5854844f4c963e6d.webp",
+          "file": "home-care-e85fa8a2e8043689.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 55594
+          "bytes": 57010,
+          "sha256": "e85fa8a2e804368903f59d484e081e4982d2a307588d5fcc600a6a280069d9a1"
         }
       ]
     }
@@ -664,79 +987,115 @@
   "majelis-galilea": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://majelis-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:28.287Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "f6061ae5b7b10db669f23483a877c74bdec8f4485c6832fe4a53bdcdfc45424c",
       "variants": [
         {
-          "file": "majelis-galilea-43064dd103575ea3.webp",
+          "file": "majelis-galilea-a77dae63808e48c5.webp",
           "w": 320,
           "h": 200,
-          "bytes": 4696
+          "bytes": 4734,
+          "sha256": "a77dae63808e48c5105093a201ebb335708014ab2b821f65c4aaa02c33c79dc5"
         },
         {
-          "file": "majelis-galilea-e16ff597132f6e48.webp",
+          "file": "majelis-galilea-136d05ae00fe1a3b.webp",
           "w": 640,
           "h": 400,
-          "bytes": 12788
+          "bytes": 12862,
+          "sha256": "136d05ae00fe1a3b44f111d241b9876322bb83a63fc9a2d6762986ea1e58cd83"
         },
         {
-          "file": "majelis-galilea-6d787df9eaa1bc00.webp",
+          "file": "majelis-galilea-a5b5bd861b6c5407.webp",
           "w": 960,
           "h": 600,
-          "bytes": 22390
+          "bytes": 22458,
+          "sha256": "a5b5bd861b6c5407f6caf21704f2cd62f363329018214a359b9db7948174c3c3"
         },
         {
-          "file": "majelis-galilea-23973cadbe58e43e.webp",
+          "file": "majelis-galilea-b7adcd82569f29b8.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 38186
+          "bytes": 38376,
+          "sha256": "b7adcd82569f29b8e49092a492becce47b2ad528bd2719525c0a9f124b2ab1c8"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://majelis-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:29.946Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "8521f52bc36db53456ab7bd681cf22014d680ec39598c1300c0af0a8d55ed452",
       "variants": [
         {
           "file": "majelis-galilea-f5bd21d242673d42.webp",
           "w": 320,
           "h": 693,
-          "bytes": 18750
+          "bytes": 18750,
+          "sha256": "f5bd21d242673d4230e3c7eab81c73fe007dcc9661751b98413adc5b2afb0856"
         },
         {
           "file": "majelis-galilea-87fa913db1166407.webp",
           "w": 390,
           "h": 844,
-          "bytes": 24896
+          "bytes": 24896,
+          "sha256": "87fa913db11664072d28c3b49f986aed97b318502c361b94a68ea03f904895af"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://majelis-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:31.650Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "9587ba7782a151fb45d5e8820ab98874d31076210a0d51aae735bb6ccfc918e7",
       "variants": [
         {
-          "file": "majelis-galilea-1d0ea48aa36cbea4.webp",
+          "file": "majelis-galilea-797ce33eeff22ad6.webp",
           "w": 320,
           "h": 427,
-          "bytes": 10472
+          "bytes": 9978,
+          "sha256": "797ce33eeff22ad6875c6555e0eb5505ccd2d98f9c2a63252ea4cf53a9b52000"
         },
         {
-          "file": "majelis-galilea-e89ed62be67aa8c4.webp",
+          "file": "majelis-galilea-3c1aab9778d1a35b.webp",
           "w": 640,
           "h": 853,
-          "bytes": 30718
+          "bytes": 27430,
+          "sha256": "3c1aab9778d1a35b275315cc67332b9ec20bcfcd2ea15baff55c56c2481cfc97"
         },
         {
-          "file": "majelis-galilea-2d0e03668310378b.webp",
+          "file": "majelis-galilea-07017e7e727124e0.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 38934
+          "bytes": 34104,
+          "sha256": "07017e7e727124e0c23786706c9e37c344cb605e680d0c34a9d93e0091fa4f61"
         }
       ]
     }
@@ -744,111 +1103,160 @@
   "galilea-digital-archive": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://drive-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:56.661Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "6bca0d61810ef47e8410fedbf70a8d3a508c8d6868fc64f8396c423fe116bb8f",
       "variants": [
         {
-          "file": "galilea-digital-archive-aba000b2010a2bbb.webp",
+          "file": "galilea-digital-archive-44cb41cc8ab37301.webp",
           "w": 320,
           "h": 200,
-          "bytes": 2870
+          "bytes": 2278,
+          "sha256": "44cb41cc8ab3730162bdf89bf0b2b33864c356f9f6a40f2d62968ceef9d40f44"
         },
         {
-          "file": "galilea-digital-archive-1922d7c6b0503f35.webp",
+          "file": "galilea-digital-archive-329c1de2a23b15ff.webp",
           "w": 640,
           "h": 400,
-          "bytes": 8042
+          "bytes": 5904,
+          "sha256": "329c1de2a23b15ff14a5249cb5e5d474a9a52cbb0d8a050ef356bb977b201953"
         },
         {
-          "file": "galilea-digital-archive-77f02115c942c916.webp",
+          "file": "galilea-digital-archive-2cd985dec909b231.webp",
           "w": 960,
           "h": 600,
-          "bytes": 14086
+          "bytes": 10212,
+          "sha256": "2cd985dec909b2312dc7f803eb129f0793d815a8792c0cdfcf029775b87edc1e"
         },
         {
-          "file": "galilea-digital-archive-128d60089812b237.webp",
+          "file": "galilea-digital-archive-ccad315d340e5733.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 26390
+          "bytes": 18378,
+          "sha256": "ccad315d340e573368aa6036f57931a2bef9c668e83bd7d2dfe1b1fcb494b38e"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://drive-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:59:03.279Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "9b76b4be1d507c367d683dc3506b54275357c3e800f1c23b40862e5093cb4ea9",
       "variants": [
         {
-          "file": "galilea-digital-archive-9cc1e4e59e3c4b34.webp",
+          "file": "galilea-digital-archive-44f839e0ddd97ebb.webp",
           "w": 320,
           "h": 693,
-          "bytes": 10758
+          "bytes": 10472,
+          "sha256": "44f839e0ddd97ebb875d2a32bd8db8eecbd9d8195fa2565dc259dce2e26537ef"
         },
         {
-          "file": "galilea-digital-archive-0893afc547fb889f.webp",
+          "file": "galilea-digital-archive-b7b0bfa82e61e6e3.webp",
           "w": 390,
           "h": 844,
-          "bytes": 14768
+          "bytes": 13802,
+          "sha256": "b7b0bfa82e61e6e3f6e32b4fb053e2d010c77446724f5159779786eb09f57b30"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://drive-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:59:09.958Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "d85ed7114be580ad27c827bbfb01c7d12192564d7a4d7994b89d764e03ca488f",
       "variants": [
         {
-          "file": "galilea-digital-archive-835a68b54c4a6c6f.webp",
+          "file": "galilea-digital-archive-c8267dbbc7e9d162.webp",
           "w": 320,
           "h": 427,
-          "bytes": 5874
+          "bytes": 7156,
+          "sha256": "c8267dbbc7e9d162e5ee9ab097ece678c045466a36853e0e7a5da2bca03c33be"
         },
         {
-          "file": "galilea-digital-archive-a284cc0b7a14bb83.webp",
+          "file": "galilea-digital-archive-8a87a8c742a1c73a.webp",
           "w": 640,
           "h": 853,
-          "bytes": 15990
+          "bytes": 18884,
+          "sha256": "8a87a8c742a1c73a2401aebcd10a63c22247bb75ac752c3ecb0cbb954784eb5a"
         },
         {
-          "file": "galilea-digital-archive-176b61afeb174dba.webp",
+          "file": "galilea-digital-archive-b6db68187b3eb4b5.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 20786
+          "bytes": 24214,
+          "sha256": "b6db68187b3eb4b506149b512125e87ca2721dad07d447aea596d55001b16428"
         }
       ]
     },
     {
       "label": "Upload access",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/upload",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://drive-galilea.vercel.app/upload",
+      "capturedAt": "2026-12-16T06:59:14.846Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "c40732bb7b1d4815e6c963e22b89ed879dc6f5d84140a3962db35739adbac025",
       "variants": [
         {
-          "file": "galilea-digital-archive-ee228b96f89e1856.webp",
+          "file": "galilea-digital-archive-77cb9bc1d669540b.webp",
           "w": 320,
           "h": 200,
-          "bytes": 1968
+          "bytes": 1950,
+          "sha256": "77cb9bc1d669540b9847bb52c625dc8717fe7fcf940eec4de3bb8af53ce3f2fa"
         },
         {
-          "file": "galilea-digital-archive-4df31ca6b2e4f0c9.webp",
+          "file": "galilea-digital-archive-45a61ee79ee74d8d.webp",
           "w": 640,
           "h": 400,
-          "bytes": 5402
+          "bytes": 5480,
+          "sha256": "45a61ee79ee74d8d3291c5b8b937d6bd4d80870db80b1f7a941fa9321bc61e06"
         },
         {
-          "file": "galilea-digital-archive-d7d6ca8e5b39d69d.webp",
+          "file": "galilea-digital-archive-f0f2a16abebbca47.webp",
           "w": 960,
           "h": 600,
-          "bytes": 9640
+          "bytes": 9806,
+          "sha256": "f0f2a16abebbca47bd0f2266a41fe1060cf4cdefa3aef5cd838514df777afb54"
         },
         {
-          "file": "galilea-digital-archive-4cc5949493025554.webp",
+          "file": "galilea-digital-archive-214fc180726b064c.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 17684
+          "bytes": 17550,
+          "sha256": "214fc180726b064c600a39b65583942e657aad9fd495bd0b78162b40db8ea7bb"
         }
       ]
     }
@@ -856,207 +1264,295 @@
   "griseldalasut": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://griseldalasut.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:14.784Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "8931fb2fa656538ca43a9411c437084cc54a8ed1c5544e2cbc1296e4d9d8ccd7",
       "variants": [
         {
-          "file": "griseldalasut-a679f9223c5a9c21.webp",
+          "file": "griseldalasut-4d015a8e1f4fa57a.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5016
+          "bytes": 4994,
+          "sha256": "4d015a8e1f4fa57a01a952ce5158b51eaed5844fafd1f90639a8c4efe2dc4df8"
         },
         {
-          "file": "griseldalasut-4de61f3e279ade7e.webp",
+          "file": "griseldalasut-ef378c0d476369a9.webp",
           "w": 640,
           "h": 400,
-          "bytes": 12538
+          "bytes": 12582,
+          "sha256": "ef378c0d476369a97d2a43ca953a0982c58d8a24f4fa5e010a16996fb156c057"
         },
         {
-          "file": "griseldalasut-8aea600eb90386ac.webp",
+          "file": "griseldalasut-59afaa39f47d9600.webp",
           "w": 960,
           "h": 600,
-          "bytes": 21924
+          "bytes": 21918,
+          "sha256": "59afaa39f47d9600fa10c683ec728cb94917391d896b12ff25af69c8fae7274d"
         },
         {
-          "file": "griseldalasut-c1835866d69646dc.webp",
+          "file": "griseldalasut-d8827be78e12ca36.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 36164
+          "bytes": 36130,
+          "sha256": "d8827be78e12ca36b0ade9623d711e231e907687f31464a6937f01c1e4b73dc4"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://griseldalasut.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:17.438Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "7c4a96e912f1458b41ea0c152c1c8be09c9d67115ec0ea9d10e3143ed8bf8bb7",
       "variants": [
         {
-          "file": "griseldalasut-37f6e441c2ac9980.webp",
+          "file": "griseldalasut-6d6fd6a94065de53.webp",
           "w": 320,
           "h": 693,
-          "bytes": 17308
+          "bytes": 17448,
+          "sha256": "6d6fd6a94065de539580c4a9b157fc64528e7c149ec17512f6a2879f90b99629"
         },
         {
-          "file": "griseldalasut-b7128f669cce5ccd.webp",
+          "file": "griseldalasut-0b95073e8db266eb.webp",
           "w": 390,
           "h": 844,
-          "bytes": 21374
+          "bytes": 21930,
+          "sha256": "0b95073e8db266ebc1fdd6518918171f013e160a944c4a611b4bb92c142fb559"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://griseldalasut.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:20.020Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "f5b5e578e68e68568dd15802a1404bccd6f631a0cc0004eadbde2eb27b592302",
       "variants": [
         {
-          "file": "griseldalasut-e68d82210a13bc79.webp",
+          "file": "griseldalasut-af8733f12055a5c5.webp",
           "w": 320,
           "h": 427,
-          "bytes": 9980
+          "bytes": 10392,
+          "sha256": "af8733f12055a5c55ec7ecf3ee07a99b4bba777c35a81ec7ba9ca6a29be27361"
         },
         {
-          "file": "griseldalasut-124a266d2b36751e.webp",
+          "file": "griseldalasut-45616cbe641ec012.webp",
           "w": 640,
           "h": 853,
-          "bytes": 26872
+          "bytes": 26462,
+          "sha256": "45616cbe641ec01209265d71a1cc440519275278943ef83fcef57c5f54839936"
         },
         {
-          "file": "griseldalasut-f3f5066b96596f00.webp",
+          "file": "griseldalasut-99ecfd38ad21d392.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 33366
+          "bytes": 34246,
+          "sha256": "99ecfd38ad21d392261136b326ee47ac9ed07acb98915b0a72e4301cb7dbb712"
         }
       ]
     },
     {
       "label": "About",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/about.html",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://griseldalasut.vercel.app/about.html",
+      "capturedAt": "2026-12-16T06:57:21.781Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "9ac035342db72bfc1f61444b14b7c7c1929756c63126a84398c39d5279225215",
       "variants": [
         {
-          "file": "griseldalasut-28ee9f43c42f2db5.webp",
+          "file": "griseldalasut-7bcf1e0bf79a470d.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5514
+          "bytes": 5520,
+          "sha256": "7bcf1e0bf79a470dc85297c45e3977bf00195d7f75b4d12d40a51d2f84066e24"
         },
         {
-          "file": "griseldalasut-9cbc42dd33747998.webp",
+          "file": "griseldalasut-5e503c15c4c4e57c.webp",
           "w": 640,
           "h": 400,
-          "bytes": 15026
+          "bytes": 15306,
+          "sha256": "5e503c15c4c4e57c51ac1cd0859521223042096fe1c62aa98396a09706b2a76d"
         },
         {
-          "file": "griseldalasut-2d3394e3bbb5963a.webp",
+          "file": "griseldalasut-f6b5cfded3cad4c0.webp",
           "w": 960,
           "h": 600,
-          "bytes": 26022
+          "bytes": 26716,
+          "sha256": "f6b5cfded3cad4c0fda3c84e06098dc1dac75134b636f4b437f17e8c04598c0e"
         },
         {
-          "file": "griseldalasut-572069bd0c796f0b.webp",
+          "file": "griseldalasut-a62b695ff34ae63c.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 43760
+          "bytes": 44936,
+          "sha256": "a62b695ff34ae63cb3696a6230ce6587dd7de26f22a1c01c06bac7eee066bf4a"
         }
       ]
     },
     {
       "label": "Grade",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/grade.html",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://griseldalasut.vercel.app/grade.html",
+      "capturedAt": "2026-12-16T07:06:55.561Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "733394276d01c2faa73492dcef1c3fece36ae804a775f9207082060404667797",
       "variants": [
         {
-          "file": "griseldalasut-b80b3d02474854b4.webp",
+          "file": "griseldalasut-191f1e7a379aa1e4.webp",
           "w": 320,
           "h": 200,
-          "bytes": 6436
+          "bytes": 6440,
+          "sha256": "191f1e7a379aa1e4f0f8568239d604384e2af5f7a979bbfe26d3b5d80f291d39"
         },
         {
-          "file": "griseldalasut-d330fc6ed87e779e.webp",
+          "file": "griseldalasut-6b3176d2feb302d6.webp",
           "w": 640,
           "h": 400,
-          "bytes": 15280
+          "bytes": 15248,
+          "sha256": "6b3176d2feb302d656c81822fe81ad9231290abd9c334eaddc9425ab4b7a3f07"
         },
         {
-          "file": "griseldalasut-37c83da5d0619d84.webp",
+          "file": "griseldalasut-00747f40fcedf220.webp",
           "w": 960,
           "h": 600,
-          "bytes": 23970
+          "bytes": 24612,
+          "sha256": "00747f40fcedf2203776091db9163f7228cd6f3262ced5ae9792131162896593"
         },
         {
-          "file": "griseldalasut-2114de7c664e6686.webp",
+          "file": "griseldalasut-7d22cfbc861ee541.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 37946
+          "bytes": 39338,
+          "sha256": "7d22cfbc861ee541b6bb6caa5ae1ef20a6b5d75ed50811266bf311f129e59575"
         }
       ]
     },
     {
       "label": "Portfolio",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/portfolio.html",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://griseldalasut.vercel.app/portfolio.html",
+      "capturedAt": "2026-12-16T06:57:24.720Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "d3ec3c609be65ee34d5a588d0a2212262dc0806c110171876b809f77c5a4d37d",
       "variants": [
         {
-          "file": "griseldalasut-255fe451e83e39e9.webp",
+          "file": "griseldalasut-79216f325b82896f.webp",
           "w": 320,
           "h": 200,
-          "bytes": 6498
+          "bytes": 6470,
+          "sha256": "79216f325b82896f9de5a6a3bb0fe61144c99a8468d9ca589f1a739e90642ec6"
         },
         {
-          "file": "griseldalasut-933ab28b1f2e4943.webp",
+          "file": "griseldalasut-4cd7e0a0f2f9e1a7.webp",
           "w": 640,
           "h": 400,
-          "bytes": 16726
+          "bytes": 16896,
+          "sha256": "4cd7e0a0f2f9e1a73669d769b0ddf28bf3d2082b83a99848767598e22f731e44"
         },
         {
-          "file": "griseldalasut-6ea9413ca8e289f2.webp",
+          "file": "griseldalasut-44bf60f910fa9516.webp",
           "w": 960,
           "h": 600,
-          "bytes": 30260
+          "bytes": 30892,
+          "sha256": "44bf60f910fa95165996554322a0bde747d9135b85b4e84e75056a7d692f51d9"
         },
         {
-          "file": "griseldalasut-80aa274fb53653b1.webp",
+          "file": "griseldalasut-f8aead9554104675.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 55956
+          "bytes": 56198,
+          "sha256": "f8aead955410467523bedac847143f6e78943514fd546d8d87f4a67e490857d4"
         }
       ]
     },
     {
       "label": "Registration",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/registration.html",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://griseldalasut.vercel.app/registration.html",
+      "capturedAt": "2026-12-16T06:57:27.078Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "b67e7ad9b33018c0daeadaf92deb08aae86b985ee7d20362b13f27b2eb4ccdc0",
       "variants": [
         {
-          "file": "griseldalasut-f42b9c3cf1935aa2.webp",
+          "file": "griseldalasut-e8f4a5095aa66675.webp",
           "w": 320,
           "h": 200,
-          "bytes": 4402
+          "bytes": 4310,
+          "sha256": "e8f4a5095aa666758693819c1b9f5465068fb39b76f02d7b00a4a7fa48424cb8"
         },
         {
-          "file": "griseldalasut-d627fb0b32e0d4b9.webp",
+          "file": "griseldalasut-d8967ef88a7efde2.webp",
           "w": 640,
           "h": 400,
-          "bytes": 10980
+          "bytes": 10822,
+          "sha256": "d8967ef88a7efde2b6f50ffceb6fa9c9be96b0e0276f8314cc549b91c59f62d9"
         },
         {
-          "file": "griseldalasut-e9a7274e45e304e1.webp",
+          "file": "griseldalasut-f2846fa845306b47.webp",
           "w": 960,
           "h": 600,
-          "bytes": 18646
+          "bytes": 19646,
+          "sha256": "f2846fa845306b471a275f3f73c6cc0d725e76ba53d56ee847822eea32bf5197"
         },
         {
-          "file": "griseldalasut-8e9d6a1a0c2f3a7c.webp",
+          "file": "griseldalasut-1cb47d4027749513.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 31236
+          "bytes": 33010,
+          "sha256": "1cb47d4027749513c5fafe01165b33f034ca5da6315a37dac830355b021413bc"
         }
       ]
     }
@@ -1064,79 +1560,115 @@
   "project-skripsi": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://project-skripsi-kevin.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:18.829Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "6c37893927ec2ea7450e872ac825ca7151883dd1e2b0a6649fcaa4a79a4c306e",
       "variants": [
         {
-          "file": "project-skripsi-b738bad610c12ad6.webp",
+          "file": "project-skripsi-b7c02a2602eecb16.webp",
           "w": 320,
           "h": 200,
-          "bytes": 8524
+          "bytes": 8572,
+          "sha256": "b7c02a2602eecb163292a9bb174e82f1366948c01e80dce6d06aadc057dc5099"
         },
         {
-          "file": "project-skripsi-81324777cc82f351.webp",
+          "file": "project-skripsi-ccc395fdc1bd71eb.webp",
           "w": 640,
           "h": 400,
-          "bytes": 24080
+          "bytes": 24054,
+          "sha256": "ccc395fdc1bd71ebe31d7ed1cafef0120155b3684cd0294f80c14bd85066ac03"
         },
         {
-          "file": "project-skripsi-76b6676f91355dae.webp",
+          "file": "project-skripsi-5853f80dd7d204b7.webp",
           "w": 960,
           "h": 600,
-          "bytes": 42112
+          "bytes": 42180,
+          "sha256": "5853f80dd7d204b7fd9811c81786d744aed01088267f50c129d191f4fa105cc2"
         },
         {
-          "file": "project-skripsi-d608fc84a7a3e6da.webp",
+          "file": "project-skripsi-254406936721c984.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 70070
+          "bytes": 70240,
+          "sha256": "254406936721c984ac086b7d56ad319213439378841095ec1a1d775e3ccf6674"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://project-skripsi-kevin.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:24.302Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "cd05872bb7f366a8c07911deeb76dc2feb35e2c45fe64dfb803e5e8aee84ebf3",
       "variants": [
         {
-          "file": "project-skripsi-c9dbd7bb3efd25fa.webp",
+          "file": "project-skripsi-4d268eb5632262c0.webp",
           "w": 320,
           "h": 693,
-          "bytes": 15626
+          "bytes": 15598,
+          "sha256": "4d268eb5632262c02f69a43f9c575f11bb6fb855938a5865c2ae15d442e84224"
         },
         {
-          "file": "project-skripsi-9edf77f78bef282d.webp",
+          "file": "project-skripsi-7e7619ebd9b491cb.webp",
           "w": 390,
           "h": 844,
-          "bytes": 20462
+          "bytes": 20352,
+          "sha256": "7e7619ebd9b491cbe0c5e059fb8a55be4ba58bbe4f5e0c51aefc48b97b57451a"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://project-skripsi-kevin.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:29.410Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "ee7f6aa331349bed8f061f187223f18581aa50c9d6acac975a25432bd4891d36",
       "variants": [
         {
           "file": "project-skripsi-6a88b810d8ff04d6.webp",
           "w": 320,
           "h": 427,
-          "bytes": 6180
+          "bytes": 6180,
+          "sha256": "6a88b810d8ff04d6f325ddf7b7ec42033a411ea426c8688626de52d99445420f"
         },
         {
           "file": "project-skripsi-04f5eb6950fb86ed.webp",
           "w": 640,
           "h": 853,
-          "bytes": 17860
+          "bytes": 17860,
+          "sha256": "04f5eb6950fb86ed94367c195aab4e9d98b67c1b576b8ae8ecf20e1fdc7a1333"
         },
         {
           "file": "project-skripsi-801938e85221cb61.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 23100
+          "bytes": 23100,
+          "sha256": "801938e85221cb61f85b065444b8b4bb7621d8ae54a14b172da18f28b858fb89"
         }
       ]
     }
@@ -1144,271 +1676,385 @@
   "pokdakan-raharja-mandiri": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:03.725Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "43b3c4e63ff03415526423160292d353e6da1f7351af0f1430ee5dd8e45fe67b",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-6afb3c36c62c389a.webp",
+          "file": "pokdakan-raharja-mandiri-41b4cff080eddbbe.webp",
           "w": 320,
           "h": 200,
-          "bytes": 10656
+          "bytes": 10598,
+          "sha256": "41b4cff080eddbbec8fd3ce9950e8e8ff036b3a6a62ee56827764f4bd3fc59c3"
         },
         {
-          "file": "pokdakan-raharja-mandiri-f8fccd29cfe93968.webp",
+          "file": "pokdakan-raharja-mandiri-27bba1398f572765.webp",
           "w": 640,
           "h": 400,
-          "bytes": 33004
+          "bytes": 32924,
+          "sha256": "27bba1398f572765b44ed6cfe106c6355eb6d782ec3400a1a09a6d7a411cc5b7"
         },
         {
-          "file": "pokdakan-raharja-mandiri-3e48cc33dd15bc0c.webp",
+          "file": "pokdakan-raharja-mandiri-efad3e959bd1fb91.webp",
           "w": 960,
           "h": 600,
-          "bytes": 62474
+          "bytes": 62222,
+          "sha256": "efad3e959bd1fb91da43f17396587c10fe4957b5be7fa6cb339c5654ca5f7459"
         },
         {
-          "file": "pokdakan-raharja-mandiri-b4209cd6896446f2.webp",
+          "file": "pokdakan-raharja-mandiri-8ef61a5e79c713e1.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 116688
+          "bytes": 115936,
+          "sha256": "8ef61a5e79c713e1104a1d3e8844c58b936ab1c6f26b1bbabe72f851e2281b44"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:10.896Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "802ba4fcf42e21234faa6e4226d2c3a25f143597de91d082e17b6fd5a9bc5a9a",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-da9a6802131453b3.webp",
+          "file": "pokdakan-raharja-mandiri-304b5284b98e74b5.webp",
           "w": 320,
           "h": 693,
-          "bytes": 43364
+          "bytes": 39560,
+          "sha256": "304b5284b98e74b57d0f006c3f249a94cf7adbb582af08297b3f0993dc778ba2"
         },
         {
-          "file": "pokdakan-raharja-mandiri-9b815255a99e3d07.webp",
+          "file": "pokdakan-raharja-mandiri-51cf38462b49b5a2.webp",
           "w": 390,
           "h": 844,
-          "bytes": 59914
+          "bytes": 52212,
+          "sha256": "51cf38462b49b5a2e51e8f172f98025a6efd7262c3223b2260826d5adc5076f2"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:14.515Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "5bde4d62b8fc87decad7b28c3e4176d166d9ee0296fa96d57d5e203f3fc3bfff",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-df94284799c385d4.webp",
+          "file": "pokdakan-raharja-mandiri-b1e51536d1c8b6f7.webp",
           "w": 320,
           "h": 427,
-          "bytes": 23758
+          "bytes": 23572,
+          "sha256": "b1e51536d1c8b6f771346b33547df08b1607b747180cf83bac8d66d36850876d"
         },
         {
-          "file": "pokdakan-raharja-mandiri-120bb1765641016d.webp",
+          "file": "pokdakan-raharja-mandiri-070513a0f36ec9bc.webp",
           "w": 640,
           "h": 853,
-          "bytes": 70350
+          "bytes": 68028,
+          "sha256": "070513a0f36ec9bc01de365de07f7ed499b31bef0f0bbe3d251b08efd18d85fd"
         },
         {
-          "file": "pokdakan-raharja-mandiri-55b8a92b428f717d.webp",
+          "file": "pokdakan-raharja-mandiri-7d9a1596dc882b7b.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 94680
+          "bytes": 88544,
+          "sha256": "7d9a1596dc882b7b13b962110b183a7685be3dc88ba94a432737aee8d2f144d9"
         }
       ]
     },
     {
       "label": "Galeri",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/galeri",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/galeri",
+      "capturedAt": "2026-12-16T07:00:33.149Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "f2f2c67ef97dedeb88bb8d4d3bc199e03fa2cb0569b6ea96118cdcf8122e6a64",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-e60c31e170947a9e.webp",
+          "file": "pokdakan-raharja-mandiri-09d8fa2790b2990a.webp",
           "w": 320,
           "h": 200,
-          "bytes": 10246
+          "bytes": 10124,
+          "sha256": "09d8fa2790b2990afdac1bea6c77b6330ab191b59a193a7a0a4e6348c8602e68"
         },
         {
-          "file": "pokdakan-raharja-mandiri-c467006f11e08f00.webp",
+          "file": "pokdakan-raharja-mandiri-bee2e320022e983d.webp",
           "w": 640,
           "h": 400,
-          "bytes": 29974
+          "bytes": 30576,
+          "sha256": "bee2e320022e983d517b47a62a1722041b4fc20eeef6d740c1ecdf69133a7d6c"
         },
         {
-          "file": "pokdakan-raharja-mandiri-f422bf9887ea429f.webp",
+          "file": "pokdakan-raharja-mandiri-e7f416cf1a6d02cd.webp",
           "w": 960,
           "h": 600,
-          "bytes": 54648
+          "bytes": 55702,
+          "sha256": "e7f416cf1a6d02cd7b5cf2637ee9460869916f2abc01c49a080ff7e14a1ed171"
         },
         {
-          "file": "pokdakan-raharja-mandiri-481abb3eacc8cdb5.webp",
+          "file": "pokdakan-raharja-mandiri-c27b305e934530fb.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 98394
+          "bytes": 96592,
+          "sha256": "c27b305e934530fbd5a640e7258f5d964c3be0a537ececb7de563a152575e9ea"
         }
       ]
     },
     {
       "label": "Tentang",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/tentang",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/tentang",
+      "capturedAt": "2026-12-16T07:00:38.077Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "1f0155c8d94605a3c5b08d58acf28e41b879cba1a00b146761dc0973a88be2b1",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-d552171a4b6b5852.webp",
+          "file": "pokdakan-raharja-mandiri-7397cff6c5bf792f.webp",
           "w": 320,
           "h": 200,
-          "bytes": 8804
+          "bytes": 8828,
+          "sha256": "7397cff6c5bf792f869c993b43d3baef57c59de1854e47bb98a08c7c0f62db63"
         },
         {
-          "file": "pokdakan-raharja-mandiri-2d43e5a3c7306259.webp",
+          "file": "pokdakan-raharja-mandiri-61410d756823915a.webp",
           "w": 640,
           "h": 400,
-          "bytes": 28980
+          "bytes": 29434,
+          "sha256": "61410d756823915a130b0f39fe3891e9c98b850626b3e60027d1570448087d6c"
         },
         {
-          "file": "pokdakan-raharja-mandiri-11cae585c212d223.webp",
+          "file": "pokdakan-raharja-mandiri-c1de7acc482069ca.webp",
           "w": 960,
           "h": 600,
-          "bytes": 56120
+          "bytes": 57878,
+          "sha256": "c1de7acc482069ca3f9286f85f431239b283b7005835c3b03239076852aeb664"
         },
         {
-          "file": "pokdakan-raharja-mandiri-4a12d36fb6a4129a.webp",
+          "file": "pokdakan-raharja-mandiri-1f325754308326dc.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 104550
+          "bytes": 105976,
+          "sha256": "1f325754308326dcd177c227a0fa3ab76434d12d7d32ca127034c301dba4cdac"
         }
       ]
     },
     {
       "label": "Artikel",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/artikel",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/artikel",
+      "capturedAt": "2026-12-16T07:00:43.024Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "912f23e40bb503af3b2d906dee9eb2c924fdba9f150524f4b68c36e946c34977",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-7aef285d4732a370.webp",
+          "file": "pokdakan-raharja-mandiri-01db24ce932dda7a.webp",
           "w": 320,
           "h": 200,
-          "bytes": 11030
+          "bytes": 11162,
+          "sha256": "01db24ce932dda7a774d86bb92756efa88b457bed35bd02402523013e562d20a"
         },
         {
-          "file": "pokdakan-raharja-mandiri-8553c5b13ca29d33.webp",
+          "file": "pokdakan-raharja-mandiri-2dbebc2ed17e6de3.webp",
           "w": 640,
           "h": 400,
-          "bytes": 35172
+          "bytes": 35320,
+          "sha256": "2dbebc2ed17e6de3ad6ba8eae7f8c0b0d9b7de319f9e92ab36bb3a9580d8c6e4"
         },
         {
-          "file": "pokdakan-raharja-mandiri-d961d890d9bb7abd.webp",
+          "file": "pokdakan-raharja-mandiri-e4a4d670e15d610d.webp",
           "w": 960,
           "h": 600,
-          "bytes": 70614
+          "bytes": 71718,
+          "sha256": "e4a4d670e15d610d5db5056902a888d94e2fbb4806fd15034d9156f90b20d0bd"
         },
         {
-          "file": "pokdakan-raharja-mandiri-65f85f1c1815d4a5.webp",
+          "file": "pokdakan-raharja-mandiri-f732092815e7e572.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 144478
+          "bytes": 143960,
+          "sha256": "f732092815e7e5723bbca1fa8c13688edb8447fdbf57f1b43c35b8a0e715ed2c"
         }
       ]
     },
     {
       "label": "Fasilitas",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/fasilitas",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/fasilitas",
+      "capturedAt": "2026-12-16T07:00:47.934Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "0a6a02917f127593ce381fcace9317ec90c3a8e666b54a1aca7538c29af28207",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-8d5e1220fc494ff6.webp",
+          "file": "pokdakan-raharja-mandiri-6317b64fea34b921.webp",
           "w": 320,
           "h": 200,
-          "bytes": 7566
+          "bytes": 7594,
+          "sha256": "6317b64fea34b9218f8ec7c27339f3817f3f88c27ddad529805ca83673dfabcb"
         },
         {
-          "file": "pokdakan-raharja-mandiri-fc1b80a5ca0745ba.webp",
+          "file": "pokdakan-raharja-mandiri-2e5f7d11a5765f60.webp",
           "w": 640,
           "h": 400,
-          "bytes": 26160
+          "bytes": 26480,
+          "sha256": "2e5f7d11a5765f609f08c2d94ccfbfca5d3f9a209528c01ec584b8538ffbf24f"
         },
         {
-          "file": "pokdakan-raharja-mandiri-ba241bbc4602f9db.webp",
+          "file": "pokdakan-raharja-mandiri-b3d7f219ff6eaa03.webp",
           "w": 960,
           "h": 600,
-          "bytes": 53452
+          "bytes": 54396,
+          "sha256": "b3d7f219ff6eaa0372bd519953ca140832c5b50ca3549f2485e853dcf2b83739"
         },
         {
-          "file": "pokdakan-raharja-mandiri-60e0e18b35ef683e.webp",
+          "file": "pokdakan-raharja-mandiri-3e2f767802e31b0d.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 114102
+          "bytes": 115376,
+          "sha256": "3e2f767802e31b0d7b157ce0298f7224e86b6723f11e8ac5a630d3db1c9e8308"
         }
       ]
     },
     {
       "label": "Pengajuan kerja sama",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/kerja-sama/pengajuan",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/kerja-sama/pengajuan",
+      "capturedAt": "2026-12-16T06:58:46.878Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "418cb4743de7fac93dd2327a8e274aec1e8a98a9aae7122958ec08e8d12a2fdf",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-d7a197143fac2bb8.webp",
+          "file": "pokdakan-raharja-mandiri-14e8c4cdbe497e8a.webp",
           "w": 320,
           "h": 200,
-          "bytes": 4022
+          "bytes": 4086,
+          "sha256": "14e8c4cdbe497e8ab276621f002591767618bce88cab66c7f509c4171eacafbf"
         },
         {
-          "file": "pokdakan-raharja-mandiri-22b35d1b9cec212f.webp",
+          "file": "pokdakan-raharja-mandiri-761c5289c9b68d3e.webp",
           "w": 640,
           "h": 400,
-          "bytes": 10974
+          "bytes": 11180,
+          "sha256": "761c5289c9b68d3e7a8b727436016992536e7002414685fd1af5245c0ef84c73"
         },
         {
-          "file": "pokdakan-raharja-mandiri-2202df39823b3784.webp",
+          "file": "pokdakan-raharja-mandiri-980845ff3b6e4972.webp",
           "w": 960,
           "h": 600,
-          "bytes": 19828
+          "bytes": 20554,
+          "sha256": "980845ff3b6e4972c5425a1238509bb295f346b759a9c80a239df83b7e57b817"
         },
         {
-          "file": "pokdakan-raharja-mandiri-1ab5b0908893b6cd.webp",
+          "file": "pokdakan-raharja-mandiri-d57669838a8367e8.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 34120
+          "bytes": 36036,
+          "sha256": "d57669838a8367e84aeafabbf091636a5fe95d978ede75037aea358c118f1868"
         }
       ]
     },
     {
       "label": "Pencarian",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/pencarian",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://pokdakanraharjamandiri.vercel.app/pencarian",
+      "capturedAt": "2026-12-16T06:58:51.767Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "49c954d0d5577233d392d50d872473461d19a2f9d175c66f3f9a3ffd2eaf4af0",
       "variants": [
         {
-          "file": "pokdakan-raharja-mandiri-a47dc7e0e2392f6b.webp",
+          "file": "pokdakan-raharja-mandiri-7647d9daebd43d7e.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5712
+          "bytes": 5698,
+          "sha256": "7647d9daebd43d7ebc6c04121d696c08c3f4bb93016c4654713db09243a7e5ec"
         },
         {
-          "file": "pokdakan-raharja-mandiri-254903ed45b2b52a.webp",
+          "file": "pokdakan-raharja-mandiri-fb855af30a6c93a5.webp",
           "w": 640,
           "h": 400,
-          "bytes": 17892
+          "bytes": 18208,
+          "sha256": "fb855af30a6c93a5d67ce9d4b5c1d3f4f6f8a292c2b0219821926b014836f801"
         },
         {
-          "file": "pokdakan-raharja-mandiri-ac967e6981df2c6e.webp",
+          "file": "pokdakan-raharja-mandiri-59bd0701d2492421.webp",
           "w": 960,
           "h": 600,
-          "bytes": 34344
+          "bytes": 36342,
+          "sha256": "59bd0701d24924212b954849547a693ad965916c0edde1192dedcf27c86ee807"
         },
         {
-          "file": "pokdakan-raharja-mandiri-65b20e6264b19f15.webp",
+          "file": "pokdakan-raharja-mandiri-ff5889e9243065c6.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 61488
+          "bytes": 66006,
+          "sha256": "ff5889e9243065c6234ab386d03792fa17e495b41249fee07187710ebf37dc63"
         }
       ]
     }
@@ -1416,207 +2062,295 @@
   "ypab-school-profile": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:48.376Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "d3d829c1ea242e5ce87de6223099f553da1958d152afd793aef9dcc91c36a1b3",
       "variants": [
         {
-          "file": "ypab-school-profile-1884c25e9ac0a919.webp",
+          "file": "ypab-school-profile-e1811869d9b44cea.webp",
           "w": 320,
           "h": 200,
-          "bytes": 11120
+          "bytes": 10792,
+          "sha256": "e1811869d9b44ceab5a95ffe9a0191db767afa2c110f7d7db84f15dc3f0547b2"
         },
         {
-          "file": "ypab-school-profile-e8f8503423b50386.webp",
+          "file": "ypab-school-profile-d0bd8d7c68954e39.webp",
           "w": 640,
           "h": 400,
-          "bytes": 26638
+          "bytes": 28744,
+          "sha256": "d0bd8d7c68954e39d595f5384bc9372c1e57446a6538b17ebc980d1be7d750f7"
         },
         {
-          "file": "ypab-school-profile-4c9744443e5549e4.webp",
+          "file": "ypab-school-profile-8d448a443233d867.webp",
           "w": 960,
           "h": 600,
-          "bytes": 41716
+          "bytes": 48126,
+          "sha256": "8d448a443233d867955f97624f51e792d70e40c0eb372f9c87fd8fbbb837dfce"
         },
         {
-          "file": "ypab-school-profile-b64422da1f41f08d.webp",
+          "file": "ypab-school-profile-be4541bd4e796e8f.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 66314
+          "bytes": 79664,
+          "sha256": "be4541bd4e796e8fe61c9bd40c8470b9f887ccf94f83901d812c2b78a4fdde86"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:50.710Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "a2e274c3413975499181cd974cb2159db95c290b943caf1a437e08d2600df151",
       "variants": [
         {
-          "file": "ypab-school-profile-0e73edbcad05f14b.webp",
+          "file": "ypab-school-profile-3284993b9d10d10d.webp",
           "w": 320,
           "h": 693,
-          "bytes": 21296
+          "bytes": 20960,
+          "sha256": "3284993b9d10d10d0b826cbca56bd56a58c6ffe1c737a7aa66172d2175934fa2"
         },
         {
-          "file": "ypab-school-profile-0b6f5a95aa1e8995.webp",
+          "file": "ypab-school-profile-d2c787ad7aac7bfc.webp",
           "w": 390,
           "h": 844,
-          "bytes": 26070
+          "bytes": 25506,
+          "sha256": "d2c787ad7aac7bfc011b72b0fcbc4af6a9736b40c0736c2d392c570aea9490fd"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:51.635Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "e11989ceb2fee8a0d62c9b9b228fb2941bcd30766646fa3953a71fd8e6a566fe",
       "variants": [
         {
-          "file": "ypab-school-profile-b2332ec14900c08d.webp",
+          "file": "ypab-school-profile-ab24f6ae43f5c2f6.webp",
           "w": 320,
           "h": 427,
-          "bytes": 16212
+          "bytes": 14676,
+          "sha256": "ab24f6ae43f5c2f608eb0777625b1e153de92fac616bc278f97253b4d13cc5ff"
         },
         {
-          "file": "ypab-school-profile-fed257c6402b9301.webp",
+          "file": "ypab-school-profile-5e9d89d08b2dcafd.webp",
           "w": 640,
           "h": 853,
-          "bytes": 38382
+          "bytes": 32574,
+          "sha256": "5e9d89d08b2dcafd0338956c7ca42cad27a6d783ce223165ed7f6710da6ee961"
         },
         {
-          "file": "ypab-school-profile-995b7f43929988f4.webp",
+          "file": "ypab-school-profile-0afa0f88fdf3b1ea.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 47044
+          "bytes": 40784,
+          "sha256": "0afa0f88fdf3b1ea991e243c77c17a60e223b615ec73a0447a6b2da7f6795289"
         }
       ]
     },
     {
       "label": "Biaya Pendidikan",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/biaya-pendidikan/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/biaya-pendidikan/",
+      "capturedAt": "2026-12-16T06:56:52.511Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "b913edb953a882580ce739475d6bf17ab7ef6a22b1e4369ae01be8ca01d74a37",
       "variants": [
         {
-          "file": "ypab-school-profile-7a686658288608c7.webp",
+          "file": "ypab-school-profile-25aab82b58f7f9b5.webp",
           "w": 320,
           "h": 200,
-          "bytes": 6302
+          "bytes": 4574,
+          "sha256": "25aab82b58f7f9b5d7e0491e7d7b333b61e242eb6f98c342f64839f9a8ecb9dc"
         },
         {
-          "file": "ypab-school-profile-5cc49cef6d8b183c.webp",
+          "file": "ypab-school-profile-e356394cbe798f2d.webp",
           "w": 640,
           "h": 400,
-          "bytes": 16390
+          "bytes": 11848,
+          "sha256": "e356394cbe798f2dc696a2e511a31f6a71ba9f544f87a9c937a8581359bb413d"
         },
         {
-          "file": "ypab-school-profile-4bdfeb809ee80d30.webp",
+          "file": "ypab-school-profile-54627170306dd34a.webp",
           "w": 960,
           "h": 600,
-          "bytes": 29048
+          "bytes": 20820,
+          "sha256": "54627170306dd34ac9123ff31470b833f57c72cd511b8686f89922e8d21f5125"
         },
         {
-          "file": "ypab-school-profile-1d91ef16525e8082.webp",
+          "file": "ypab-school-profile-a98c3da6ae055056.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 50078
+          "bytes": 37446,
+          "sha256": "a98c3da6ae055056deb93553632dab02deca1cc8e6b218736997639e715d0311"
         }
       ]
     },
     {
       "label": "Pendidikan Sd",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/pendidikan/sd/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/pendidikan/sd/",
+      "capturedAt": "2026-12-16T06:56:54.688Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "13dd2d7f39737cac82b1c0a0188bdeef759cb26c7c99022f7c6f7aa682b24a42",
       "variants": [
         {
-          "file": "ypab-school-profile-02451dbcd83105ce.webp",
+          "file": "ypab-school-profile-f1dd38d7eb48b227.webp",
           "w": 320,
           "h": 200,
-          "bytes": 10576
+          "bytes": 12654,
+          "sha256": "f1dd38d7eb48b227b125903d63f7fad752aef19ad26523e76a92cda2a1ec6402"
         },
         {
-          "file": "ypab-school-profile-140bb78f0a6f7fb8.webp",
+          "file": "ypab-school-profile-2b0a3e7c57cb0978.webp",
           "w": 640,
           "h": 400,
-          "bytes": 24296
+          "bytes": 30930,
+          "sha256": "2b0a3e7c57cb09781226c039cb395d867e626018b56e26336eff69484d8f296a"
         },
         {
-          "file": "ypab-school-profile-f7237122cd629ec2.webp",
+          "file": "ypab-school-profile-370514984bb92636.webp",
           "w": 960,
           "h": 600,
-          "bytes": 38668
+          "bytes": 50260,
+          "sha256": "370514984bb92636b7dfffe6991482c957bd24ff8267f3769bda5ef275efb640"
         },
         {
-          "file": "ypab-school-profile-2b1c92689e5b8c11.webp",
+          "file": "ypab-school-profile-bff7b58a3fdf0463.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 61844
+          "bytes": 78970,
+          "sha256": "bff7b58a3fdf04634ab68262c23a36e1f69320cf34760a36569b36fb2a987331"
         }
       ]
     },
     {
       "label": "Pendidikan Sma",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/pendidikan/sma/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/pendidikan/sma/",
+      "capturedAt": "2026-12-16T06:56:55.908Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "9852364af4dc1503a013a027ab65000fb0d1cfdae5972694a7e42f683ce7c743",
       "variants": [
         {
-          "file": "ypab-school-profile-b536a6ea96b338ec.webp",
+          "file": "ypab-school-profile-c0a16e6b5efb4297.webp",
           "w": 320,
           "h": 200,
-          "bytes": 9290
+          "bytes": 9996,
+          "sha256": "c0a16e6b5efb4297a886a7c205e5891bb1ff77f3b6f5e21de0c807a623876067"
         },
         {
-          "file": "ypab-school-profile-b98ecf93b0cfddd1.webp",
+          "file": "ypab-school-profile-5f1cc0a67639e0f5.webp",
           "w": 640,
           "h": 400,
-          "bytes": 20792
+          "bytes": 23084,
+          "sha256": "5f1cc0a67639e0f50d5a169f4afd279ca8c426b486801fd434bf8ea26080e6d8"
         },
         {
-          "file": "ypab-school-profile-090f7b8ae82187a6.webp",
+          "file": "ypab-school-profile-d2af0b7ce7bd8dd3.webp",
           "w": 960,
           "h": 600,
-          "bytes": 33730
+          "bytes": 37052,
+          "sha256": "d2af0b7ce7bd8dd3c8df1210d0db6d89c370cf78a442b0d49fef04847c882f95"
         },
         {
-          "file": "ypab-school-profile-859127cb7e046af4.webp",
+          "file": "ypab-school-profile-358a608779734116.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 52238
+          "bytes": 58372,
+          "sha256": "358a608779734116c0c96ff05c30b22ca128966e7a3fd2fea0ce28676514fda5"
         }
       ]
     },
     {
       "label": "Pendidikan Smp",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/pendidikan/smp/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/pendidikan/smp/",
+      "capturedAt": "2026-12-16T06:56:57.049Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "cc0e0eab355660f3391a5ba26bbaf2c885a73fae7b0c13b4b89fd4b96afc7058",
       "variants": [
         {
-          "file": "ypab-school-profile-bc29366339e3a3a3.webp",
+          "file": "ypab-school-profile-00eddbe4edacc243.webp",
           "w": 320,
           "h": 200,
-          "bytes": 8134
+          "bytes": 9328,
+          "sha256": "00eddbe4edacc24309d8df3a5520698449a035d2ff4e034f3cc75f960bdf4b14"
         },
         {
-          "file": "ypab-school-profile-9b2ec958d905a7af.webp",
+          "file": "ypab-school-profile-e9dea1044e08d317.webp",
           "w": 640,
           "h": 400,
-          "bytes": 18916
+          "bytes": 23028,
+          "sha256": "e9dea1044e08d317c3d311c299fd1740f0bed341008b59c05b1d50bed56b772e"
         },
         {
-          "file": "ypab-school-profile-7ee6aadf670d8ebf.webp",
+          "file": "ypab-school-profile-179132eaf370ecea.webp",
           "w": 960,
           "h": 600,
-          "bytes": 30262
+          "bytes": 36502,
+          "sha256": "179132eaf370ecea53c033e798ba5f721fc3aa8dea4bc8b0bc835f9774a43e21"
         },
         {
-          "file": "ypab-school-profile-d2bd1a511819fbac.webp",
+          "file": "ypab-school-profile-b2c0e75fdbd15baf.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 47772
+          "bytes": 57478,
+          "sha256": "b2c0e75fdbd15bafc928723e56e92fa1c91bcf07f668a07e6854d87a3f1cf036"
         }
       ]
     }
@@ -1624,175 +2358,250 @@
   "galilea-web-portal": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://gmahk-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:48.208Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "da686bac8625319bbef24770e807568dd6e9862e077bf4ee818c62557147fbbb",
       "variants": [
         {
-          "file": "galilea-web-portal-f0717517b7e28329.webp",
+          "file": "galilea-web-portal-24da7237c9ff0d71.webp",
           "w": 320,
           "h": 200,
-          "bytes": 3466
+          "bytes": 9764,
+          "sha256": "24da7237c9ff0d7134b08021f6693e0098324937b34002c16772ceb5189974ae"
         },
         {
-          "file": "galilea-web-portal-cbe3250d177dabb0.webp",
+          "file": "galilea-web-portal-3c11a1030ffb5c52.webp",
           "w": 640,
           "h": 400,
-          "bytes": 9288
+          "bytes": 27396,
+          "sha256": "3c11a1030ffb5c52ca96414a6a3939dda0a0577d99937cd53b04c53dccfcb77e"
         },
         {
-          "file": "galilea-web-portal-80a228854e4af7d5.webp",
+          "file": "galilea-web-portal-d3af8533bce5f838.webp",
           "w": 960,
           "h": 600,
-          "bytes": 15468
+          "bytes": 47262,
+          "sha256": "d3af8533bce5f8380d3a4b053c614cd2c15e99feda780dab6c50807986c1e790"
         },
         {
-          "file": "galilea-web-portal-39b1b52bd02655f4.webp",
+          "file": "galilea-web-portal-306ed3b838e2887e.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 23982
+          "bytes": 83282,
+          "sha256": "306ed3b838e2887eae0f0ef416829e98bae92cc8e80fe977bad28bd8fba8b181"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://gmahk-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:55.271Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "d5a5aa94a31c4b91db7e39c4639c5da60bce7401c2064eb3997a9a6bde36e534",
       "variants": [
         {
-          "file": "galilea-web-portal-7e573d15b760a910.webp",
+          "file": "galilea-web-portal-01971bbd87a0b1f7.webp",
           "w": 320,
           "h": 693,
-          "bytes": 11194
+          "bytes": 27666,
+          "sha256": "01971bbd87a0b1f77006aeed8eef7e51aeb00a9756ee6d847eaaa4480f6d3198"
         },
         {
-          "file": "galilea-web-portal-0ce390e1e44f2c0a.webp",
+          "file": "galilea-web-portal-7a29ad996db15306.webp",
           "w": 390,
           "h": 844,
-          "bytes": 15086
+          "bytes": 32406,
+          "sha256": "7a29ad996db15306c3d312f67e36d51ed64f12f0773cc1afae9f18d85866be1e"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://gmahk-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T06:59:01.388Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "fb16ca672ed2b2ddb1fc28675b427d75fa2712db24189922d29fcb34cdbe09d7",
       "variants": [
         {
-          "file": "galilea-web-portal-48b29651fb964283.webp",
+          "file": "galilea-web-portal-14d8166934c6836c.webp",
           "w": 320,
           "h": 427,
-          "bytes": 3800
+          "bytes": 16568,
+          "sha256": "14d8166934c6836c03f7cd7b61946856d6e618d45785015aa9a02f8540f18e2a"
         },
         {
-          "file": "galilea-web-portal-ecf1269c6ae3306d.webp",
+          "file": "galilea-web-portal-a06c815ab507ac86.webp",
           "w": 640,
           "h": 853,
-          "bytes": 11660
+          "bytes": 45760,
+          "sha256": "a06c815ab507ac866e37a73427cf47c5f306a1c0ac2bf4cb482d1b30bf028654"
         },
         {
-          "file": "galilea-web-portal-3e3eba03d72882e9.webp",
+          "file": "galilea-web-portal-5ec6e0c675c58c89.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 14432
+          "bytes": 58340,
+          "sha256": "5ec6e0c675c58c8993753d91f711ecab05d6c229d7af445bec4c4715a30f430e"
         }
       ]
     },
     {
       "label": "Pusat Ibadah",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#today",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://gmahk-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T07:00:39.686Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "2e18a1d4b3361bcdb02eb9ae8871347c0a4b442ff578b3f721cfb23eca75c8c2",
       "variants": [
         {
-          "file": "galilea-web-portal-93ee89564c3c53bf.webp",
+          "file": "galilea-web-portal-fcda62452db8db8a.webp",
           "w": 320,
           "h": 200,
-          "bytes": 6430
+          "bytes": 6114,
+          "sha256": "fcda62452db8db8a6d214d2f6caf69751ef3f983110760d48fd1aa5327ec1e79"
         },
         {
-          "file": "galilea-web-portal-b52864382815d1d9.webp",
+          "file": "galilea-web-portal-eb8e2493616ed935.webp",
           "w": 640,
           "h": 400,
-          "bytes": 16512
+          "bytes": 15734,
+          "sha256": "eb8e2493616ed9353b4b41939d57ba4ccd01008d86a0f92327424d55b9c621b2"
         },
         {
-          "file": "galilea-web-portal-2d3ac15e5afbb6be.webp",
+          "file": "galilea-web-portal-9bb5d896f221cf46.webp",
           "w": 960,
           "h": 600,
-          "bytes": 28398
+          "bytes": 27360,
+          "sha256": "9bb5d896f221cf46d30dd517d79309bdb6d14cb7eb26e0ed0e759e80c623dcb8"
         },
         {
-          "file": "galilea-web-portal-4adc1fff6cb77066.webp",
+          "file": "galilea-web-portal-9df655d8c4137508.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 46474
+          "bytes": 45000,
+          "sha256": "9df655d8c41375083a41062d6bd4635dc132f006b403243b5e457fd792fa7e04"
         }
       ]
     },
     {
       "label": "Lagu Sion",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#hymnal",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://gmahk-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T07:02:54.018Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "fc70ac90634446f86a59ef7050563a1936f71fbfe5ed22197280c9e5b3db86c9",
       "variants": [
         {
-          "file": "galilea-web-portal-16d3b5e645fe8d4b.webp",
+          "file": "galilea-web-portal-a94e5d47fa4b62d4.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5846
+          "bytes": 5896,
+          "sha256": "a94e5d47fa4b62d469b6f8e46ab5566fd006174f2cc272ebadc8e412fd28b4a6"
         },
         {
-          "file": "galilea-web-portal-9151555ed30ad48d.webp",
+          "file": "galilea-web-portal-75cd91176bb24fd9.webp",
           "w": 640,
           "h": 400,
-          "bytes": 15146
+          "bytes": 15060,
+          "sha256": "75cd91176bb24fd91628eade728ab010a53b16253d5b1581c6cafc9f122f90b0"
         },
         {
-          "file": "galilea-web-portal-29e5506bd9d923bd.webp",
+          "file": "galilea-web-portal-87ce62f3cf8b1076.webp",
           "w": 960,
           "h": 600,
-          "bytes": 24290
+          "bytes": 24670,
+          "sha256": "87ce62f3cf8b1076786b30aac2c2d0f88340279accc35a99c2f067ffde2a3aef"
         },
         {
-          "file": "galilea-web-portal-abc3299766082cfa.webp",
+          "file": "galilea-web-portal-bdf3d871503d883f.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 41070
+          "bytes": 41122,
+          "sha256": "bdf3d871503d883f8ff3973680f08f23b29ffe08be8bb0c178a5911f0f3b8d18"
         }
       ]
     },
     {
       "label": "Hymn reader",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#hymnal",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://gmahk-galilea.vercel.app/",
+      "capturedAt": "2026-12-16T07:03:24.732Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "9ad6211f3418fcd62c76a02bcdf98494648d302b5481d3c1453d6c5c4257e523",
       "variants": [
         {
-          "file": "galilea-web-portal-5c0e1d095d5d307c.webp",
+          "file": "galilea-web-portal-c79f37a6d2d6d802.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5402
+          "bytes": 4172,
+          "sha256": "c79f37a6d2d6d802daad5c445ab54a0fddfe4389e39849bfc0bbf13e1b344691"
         },
         {
-          "file": "galilea-web-portal-3f710503c2ad1dc0.webp",
+          "file": "galilea-web-portal-35724f7e0e677a82.webp",
           "w": 640,
           "h": 400,
-          "bytes": 14324
+          "bytes": 10544,
+          "sha256": "35724f7e0e677a82338248f2c68c6bf32759da994ba8b4e332a5de98978d77b7"
         },
         {
-          "file": "galilea-web-portal-ce49f137bb1fc24f.webp",
+          "file": "galilea-web-portal-533e5cd2e0d1e4cf.webp",
           "w": 960,
           "h": 600,
-          "bytes": 24276
+          "bytes": 17102,
+          "sha256": "533e5cd2e0d1e4cf1247cf98a42aed303ac95ffc0dd023fa02c26787cb78a1b1"
         },
         {
-          "file": "galilea-web-portal-0d0f02a0493d56fe.webp",
+          "file": "galilea-web-portal-3c990355d1f38224.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 40322
+          "bytes": 27986,
+          "sha256": "3c990355d1f38224b6d2b30afd6238032557db9babaa196b5aab02927aa38132"
         }
       ]
     }
@@ -1800,175 +2609,250 @@
   "atlas-logistics-command-center": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://atlas-project-blond.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:36.392Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "ef57f9cfe57fbe3c3021093b669033adf036253e4c8279c76d5e5de37675c13c",
       "variants": [
         {
-          "file": "atlas-logistics-command-center-a1d17a7f88d5bb59.webp",
+          "file": "atlas-logistics-command-center-3c74190498c3f005.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5332
+          "bytes": 3942,
+          "sha256": "3c74190498c3f0059df0ef56352d706ff48c9ae73b5d54c2a64c6d2587d514c1"
         },
         {
-          "file": "atlas-logistics-command-center-1cd270d5b0015542.webp",
+          "file": "atlas-logistics-command-center-584171d013fdbb06.webp",
           "w": 640,
           "h": 400,
-          "bytes": 14892
+          "bytes": 10626,
+          "sha256": "584171d013fdbb06c1b3497a756f970edf63b7b48a6dbb03e34a5138d2df29d4"
         },
         {
-          "file": "atlas-logistics-command-center-d23c00300067c917.webp",
+          "file": "atlas-logistics-command-center-fd0d2c45ea091248.webp",
           "w": 960,
           "h": 600,
-          "bytes": 25536
+          "bytes": 17920,
+          "sha256": "fd0d2c45ea0912481a1987f3930feb07cb5262662a882a2b885eba43772efcf7"
         },
         {
-          "file": "atlas-logistics-command-center-3c4c830226d68bc4.webp",
+          "file": "atlas-logistics-command-center-5f456eff0dd56d37.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 41564
+          "bytes": 29454,
+          "sha256": "5f456eff0dd56d3785078f9e94ae7ca273c11df630aec23d0428bf1203f0b521"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://atlas-project-blond.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:37.528Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "65a12c050dd01aca9e4f8747b21815c059bdb2b1ba50acaa784827d004fd2a2f",
       "variants": [
         {
-          "file": "atlas-logistics-command-center-65d4f1da7697c860.webp",
+          "file": "atlas-logistics-command-center-60e71dadd576697c.webp",
           "w": 320,
           "h": 693,
-          "bytes": 21292
+          "bytes": 15068,
+          "sha256": "60e71dadd576697cf10d76074a4c5deb1135c32b2ce8f698add44832710c14ba"
         },
         {
-          "file": "atlas-logistics-command-center-a4416f26afa956b4.webp",
+          "file": "atlas-logistics-command-center-6dcc8bac3e966def.webp",
           "w": 390,
           "h": 844,
-          "bytes": 27138
+          "bytes": 18842,
+          "sha256": "6dcc8bac3e966defbb01a9436d9b513cf1e9b9e70965c24dba1368c7a5489ecd"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://atlas-project-blond.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:39.065Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "89ec4f14bfa376861e9f841d0738981a3ddb128d25d70cb4605649222f27ff9b",
       "variants": [
         {
-          "file": "atlas-logistics-command-center-b3c4e23dcaf784be.webp",
+          "file": "atlas-logistics-command-center-59e1360a5afca6ca.webp",
           "w": 320,
           "h": 427,
-          "bytes": 10832
+          "bytes": 12202,
+          "sha256": "59e1360a5afca6cad7c1815319d329d8f6ea93b4cea15050e1b07cd033f85be4"
         },
         {
-          "file": "atlas-logistics-command-center-14e555f8265ae0ff.webp",
+          "file": "atlas-logistics-command-center-a928646a2c2ff1ad.webp",
           "w": 640,
           "h": 853,
-          "bytes": 28144
+          "bytes": 28740,
+          "sha256": "a928646a2c2ff1adef842c3fcc60ab00a13547216c470eb9eac2304b5e7005cd"
         },
         {
-          "file": "atlas-logistics-command-center-1d0504e8ac12c6e8.webp",
+          "file": "atlas-logistics-command-center-683c909da6f64b8e.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 34500
+          "bytes": 35854,
+          "sha256": "683c909da6f64b8ec266bd38f9f77830cbd64c3167f8d2d9a7b33747d8e8ff8e"
         }
       ]
     },
     {
       "label": "Operations dashboard",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://atlas-project-blond.vercel.app/",
+      "capturedAt": "2026-12-16T06:57:44.379Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "5bd8e633fe90d22d93e60833c02fcf61d890195816d23eed92451b84087adf7d",
       "variants": [
         {
-          "file": "atlas-logistics-command-center-eabcdc2722d681df.webp",
+          "file": "atlas-logistics-command-center-bb2aaec2d1ec3ccc.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5954
+          "bytes": 7254,
+          "sha256": "bb2aaec2d1ec3ccc63dc0c6a2884daf2f30fa15a37b0e64554a6db3c8cab0f3d"
         },
         {
-          "file": "atlas-logistics-command-center-feed2491e2283fe2.webp",
+          "file": "atlas-logistics-command-center-3ec52aa2fde2f049.webp",
           "w": 640,
           "h": 400,
-          "bytes": 17122
+          "bytes": 21564,
+          "sha256": "3ec52aa2fde2f04928856b4dd166a55ba63f4d3fe05ff5b28ff396991d78c596"
         },
         {
-          "file": "atlas-logistics-command-center-8ba78a42f294aaa9.webp",
+          "file": "atlas-logistics-command-center-eecee3cedb788b29.webp",
           "w": 960,
           "h": 600,
-          "bytes": 29286
+          "bytes": 41082,
+          "sha256": "eecee3cedb788b2977c8d68432b65b85eca4b16801e42b6b7867b1ce8d736f0c"
         },
         {
-          "file": "atlas-logistics-command-center-e3f88ac83334b5bc.webp",
+          "file": "atlas-logistics-command-center-c3854523516204fe.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 52240
+          "bytes": 73948,
+          "sha256": "c3854523516204fe86dcb8bfa26cc7fc14848ab3e0ed2b70003d90afafdb300a"
         }
       ]
     },
     {
       "label": "Fleet map \u00b7 simulation",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://atlas-project-blond.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:42.536Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "26e6eba37cafc69efa4a588b7e128fbe41487db3f9c37640f79bcefb4d937ca7",
       "variants": [
         {
-          "file": "atlas-logistics-command-center-d03ae69073c3076b.webp",
+          "file": "atlas-logistics-command-center-b8bd508608ad7e37.webp",
           "w": 320,
           "h": 200,
-          "bytes": 8926
+          "bytes": 3542,
+          "sha256": "b8bd508608ad7e379c2e82985010c9ea1b63fd2150249db68f73cea9db9c59ab"
         },
         {
-          "file": "atlas-logistics-command-center-3f1889909a578482.webp",
+          "file": "atlas-logistics-command-center-26c0543508369b30.webp",
           "w": 640,
           "h": 400,
-          "bytes": 28486
+          "bytes": 10620,
+          "sha256": "26c0543508369b30abb4df637f3852fe66f6c5af4f9f97a756bca60a42fa5a67"
         },
         {
-          "file": "atlas-logistics-command-center-8afd107c86e28f43.webp",
+          "file": "atlas-logistics-command-center-2e831e35c9eaf9b7.webp",
           "w": 960,
           "h": 600,
-          "bytes": 53870
+          "bytes": 19830,
+          "sha256": "2e831e35c9eaf9b7fa773f573c8c65e8f8c415e4be821e9f238e0c5cae1b32e7"
         },
         {
-          "file": "atlas-logistics-command-center-9cba83704f7e6b9e.webp",
+          "file": "atlas-logistics-command-center-7efb42e8c2231990.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 108704
+          "bytes": 36146,
+          "sha256": "7efb42e8c22319901509486c39d80dc2ece18450c2c2fe5f5f7b5294fc9871dd"
         }
       ]
     },
     {
       "label": "3D camera \u00b7 simulation",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://atlas-project-blond.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:49.528Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "ab0d44f273cfbd80fcb7355c85c7733049e10eaa7f8ba8bcf2f5855047928cf9",
       "variants": [
         {
-          "file": "atlas-logistics-command-center-e160db44c1a3ec25.webp",
+          "file": "atlas-logistics-command-center-261e01a2de1243ca.webp",
           "w": 320,
           "h": 200,
-          "bytes": 8802
+          "bytes": 8452,
+          "sha256": "261e01a2de1243ca6d3680b3cfcf1f604f523a759d7502eb5b37fb4c3b5b7959"
         },
         {
-          "file": "atlas-logistics-command-center-993c05a284352ff1.webp",
+          "file": "atlas-logistics-command-center-36cf485d567be655.webp",
           "w": 640,
           "h": 400,
-          "bytes": 24144
+          "bytes": 23240,
+          "sha256": "36cf485d567be6553f854e559f6209df9482d182327152579eb5cc270e8bfee7"
         },
         {
-          "file": "atlas-logistics-command-center-7669d532fb2e8631.webp",
+          "file": "atlas-logistics-command-center-22a6e41c482742e1.webp",
           "w": 960,
           "h": 600,
-          "bytes": 41792
+          "bytes": 41334,
+          "sha256": "22a6e41c482742e1d57fd76dffcea467e330aa551f217e1ee58157b3179023c6"
         },
         {
-          "file": "atlas-logistics-command-center-07c3794c93e46172.webp",
+          "file": "atlas-logistics-command-center-290a5deb5ddc96f0.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 73060
+          "bytes": 71702,
+          "sha256": "290a5deb5ddc96f045e2203d012ccfd37263c6240a7947860ec50bb885031c0e"
         }
       ]
     }
@@ -1976,351 +2860,591 @@
   "cafe-project": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:34.066Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "4274ce0e6bebac95735f0cfabb6cc61f738bc5bc441db094286a0aed875a56e2",
       "variants": [
         {
-          "file": "cafe-project-5a8a3badd2e0f9c3.webp",
+          "file": "cafe-project-378fe0bf03989383.webp",
           "w": 320,
           "h": 200,
-          "bytes": 10170
+          "bytes": 10230,
+          "sha256": "378fe0bf03989383806ba121fe550a5da3202cc2a7ea746d01eaa85cc7718fb4"
         },
         {
-          "file": "cafe-project-7a4f621b18e3467a.webp",
+          "file": "cafe-project-b7cd0d0c3a1babce.webp",
           "w": 640,
           "h": 400,
-          "bytes": 27068
+          "bytes": 27462,
+          "sha256": "b7cd0d0c3a1babcef6c5056a700a8f8ce27d223bceae8a29a6bbe26827aea2b6"
         },
         {
-          "file": "cafe-project-6914aadde98953b0.webp",
+          "file": "cafe-project-816a90a97ee32a6d.webp",
           "w": 960,
           "h": 600,
-          "bytes": 46660
+          "bytes": 47430,
+          "sha256": "816a90a97ee32a6d2715029956c155ee6e4a26063452eb8dddd2550513d48510"
         },
         {
-          "file": "cafe-project-97a558f0136b3bd4.webp",
+          "file": "cafe-project-85db33eed5a3f7d3.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 77638
+          "bytes": 80098,
+          "sha256": "85db33eed5a3f7d37358629b7b0e1ba3f34cb4e1ba907aebca7340c26ef2ec87"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:35.354Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "280a8723b46fde36a3507dc7bf20bd25bdad73c5d75912fe6f3d5f4067d0f645",
       "variants": [
         {
-          "file": "cafe-project-07e9ccbb1538df30.webp",
+          "file": "cafe-project-c74246ef0a8f48a5.webp",
           "w": 320,
           "h": 693,
-          "bytes": 29244
+          "bytes": 27844,
+          "sha256": "c74246ef0a8f48a500148aaf76f57c04434ecf083f30db9248692ccb67b62d01"
         },
         {
-          "file": "cafe-project-23c8cdd4024c3938.webp",
+          "file": "cafe-project-4c18931536f7ac47.webp",
           "w": 390,
           "h": 844,
-          "bytes": 38328
+          "bytes": 36352,
+          "sha256": "4c18931536f7ac47999b899926c97d336e566b1215aaca86107c5d04b53d379d"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:36.968Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "1ed5cb1b81c8318e8d2792dbd743c79c4d321c18b8ab9bb12fd896df47ec4f0d",
       "variants": [
         {
-          "file": "cafe-project-8e852177497e710d.webp",
+          "file": "cafe-project-2f67359cae8d893c.webp",
           "w": 320,
           "h": 427,
-          "bytes": 13986
+          "bytes": 16442,
+          "sha256": "2f67359cae8d893c5b14ea4051132e64e37d3c4bdfba64725dd8af5b7dfd91e0"
         },
         {
-          "file": "cafe-project-34ce399a139edd23.webp",
+          "file": "cafe-project-88cc4d825a2ca290.webp",
           "w": 640,
           "h": 853,
-          "bytes": 36016
+          "bytes": 45646,
+          "sha256": "88cc4d825a2ca2903c2f862edb56b0c3c2c2bdaffb89d6ace9933ec93a9c53af"
         },
         {
-          "file": "cafe-project-9b6249643fdbf4e6.webp",
+          "file": "cafe-project-238a659f97c465f4.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 45270
+          "bytes": 58082,
+          "sha256": "238a659f97c465f4535167edbd2d73cbe97cf5fa13f9bf5450d34c1fcb5230ef"
         }
       ]
     },
     {
       "label": "Brew Guide",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#brew-guide",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:38.659Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "0b4afd1f5e362c5f75501e3af3bfc6d90cb444c2fae8bf843931885be61e07f9",
       "variants": [
         {
-          "file": "cafe-project-07ebffbf26a19168.webp",
+          "file": "cafe-project-daff5047831aaf81.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5718
+          "bytes": 5776,
+          "sha256": "daff5047831aaf819f119aaeb28eefebe524c1b331e37b50c7025d45b75f63b6"
         },
         {
-          "file": "cafe-project-cba40227674163a4.webp",
+          "file": "cafe-project-98cd8ed7ba23d70f.webp",
           "w": 640,
           "h": 400,
-          "bytes": 15712
+          "bytes": 15764,
+          "sha256": "98cd8ed7ba23d70fe086f0691cea625026e719110ddda43728e9d52e08783c1a"
         },
         {
-          "file": "cafe-project-c8ee9eb840fee1ca.webp",
+          "file": "cafe-project-b9cf2c5ae40d6970.webp",
           "w": 960,
           "h": 600,
-          "bytes": 28132
+          "bytes": 30256,
+          "sha256": "b9cf2c5ae40d69703aae5f066e21abfa1631c783a1691051afa7d6bc4487c639"
         },
         {
-          "file": "cafe-project-ba0593069f9e6269.webp",
+          "file": "cafe-project-8679d165fcb662f3.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 51386
+          "bytes": 53884,
+          "sha256": "8679d165fcb662f371c846a60992fece523efce94526f08a17235e1df7b94387"
         }
       ]
     },
     {
       "label": "Menu",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#menu",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T07:00:32.091Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "3bbc213f95b18b312a9408ad5ee39747ab520e95eaff3dd760a655e1994cb0f0",
       "variants": [
         {
-          "file": "cafe-project-a439c60ca7a320ce.webp",
+          "file": "cafe-project-56dc9f7a0c2f5447.webp",
           "w": 320,
           "h": 200,
-          "bytes": 6504
+          "bytes": 6514,
+          "sha256": "56dc9f7a0c2f544773fb34180d095a1231b0b0bffd465744e7bd9b1a89c984fd"
         },
         {
-          "file": "cafe-project-04f34765f7c3b18f.webp",
+          "file": "cafe-project-00fa99bad76a6a86.webp",
           "w": 640,
           "h": 400,
-          "bytes": 16436
+          "bytes": 16636,
+          "sha256": "00fa99bad76a6a86fd1c651dccb474407dc0ed5a595ce93ee6d0dbd05b88f6ff"
         },
         {
-          "file": "cafe-project-b1d8a35ed76394a1.webp",
+          "file": "cafe-project-faa1734c8c66c996.webp",
           "w": 960,
           "h": 600,
-          "bytes": 29046
+          "bytes": 29674,
+          "sha256": "faa1734c8c66c996897b38bace2629ffa14e693311dfe30dd15eda0e43c401d5"
         },
         {
-          "file": "cafe-project-f9dd97fdd1f7a151.webp",
+          "file": "cafe-project-74c844a2492e0716.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 56450
+          "bytes": 54358,
+          "sha256": "74c844a2492e071619794bdb53720e66a7bbf08257f9827867b5715a22a2cec8"
         }
       ]
     },
     {
       "label": "Visit",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#visit",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:41.841Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "619aee96a9c038c75b793bb22efdcfe2bc333df3b5791561c43fa2bcae5e5175",
       "variants": [
         {
-          "file": "cafe-project-7ca5d0107958e4b3.webp",
+          "file": "cafe-project-e05e05552c51dde6.webp",
           "w": 320,
           "h": 200,
-          "bytes": 6554
+          "bytes": 2622,
+          "sha256": "e05e05552c51dde6f7078dc02e0dc674c23346fffb95b11f77ce601d33124e72"
         },
         {
-          "file": "cafe-project-b6b7a038a2d4b44b.webp",
+          "file": "cafe-project-95d6d3534384ba78.webp",
           "w": 640,
           "h": 400,
-          "bytes": 18562
+          "bytes": 7136,
+          "sha256": "95d6d3534384ba78f62ef7d626d4d35277e1740ccec3538ddf5e678c787d395d"
         },
         {
-          "file": "cafe-project-b59eb7db8c4e2393.webp",
+          "file": "cafe-project-52a8c568611fedfb.webp",
           "w": 960,
           "h": 600,
-          "bytes": 33264
+          "bytes": 12566,
+          "sha256": "52a8c568611fedfb3f1e36778fe0832ab30bcf8fb2ecd1a4509141847a78fa6b"
         },
         {
-          "file": "cafe-project-37d2d266ad67b3f1.webp",
+          "file": "cafe-project-c1284b34360a7cdf.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 61954
+          "bytes": 22512,
+          "sha256": "c1284b34360a7cdf86a18fb61798484b235d9cdeabac47cf46e0760345755797"
         }
       ]
     },
     {
       "label": "Brew Recipes",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/#brew-recipes",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T06:56:43.542Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "72a34a97b10329f577ef88b764178f2acb1f6efb304da781f5ea9ef93d0abbb1",
       "variants": [
         {
-          "file": "cafe-project-21bd545cc5f52058.webp",
+          "file": "cafe-project-237503ef1ff5dad3.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5002
+          "bytes": 4310,
+          "sha256": "237503ef1ff5dad329586f48be075e231449c1bb82569f8d86bad6d414963130"
         },
         {
-          "file": "cafe-project-313a1c5e0e5b9bbf.webp",
+          "file": "cafe-project-1d05cacbac110de9.webp",
           "w": 640,
           "h": 400,
-          "bytes": 14544
+          "bytes": 12894,
+          "sha256": "1d05cacbac110de91afdeb683124d0dd7c82d62ace636adc68ef47df75f1cb63"
         },
         {
-          "file": "cafe-project-19756d7690b9c496.webp",
+          "file": "cafe-project-fbf2447987897877.webp",
           "w": 960,
           "h": 600,
-          "bytes": 26254
+          "bytes": 24228,
+          "sha256": "fbf2447987897877592a677271f0e53dbd6d1b9b69c7c8a4971a425ef8d33cba"
         },
         {
-          "file": "cafe-project-12149e7f27188585.webp",
+          "file": "cafe-project-3db260e6551b092e.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 46946
+          "bytes": 43746,
+          "sha256": "3db260e6551b092e2169e17de535d31209eed8cc7a4680b74d5e1385aa559d3a"
         }
       ]
     },
     {
       "label": "Non-coffee filter",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T07:00:36.984Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "ad83fcf4e7c7ef208c625592e7ee6dc2fbca29520a125c1807b37bb5c03793b0",
       "variants": [
         {
-          "file": "cafe-project-48e5d4ed09a3b987.webp",
+          "file": "cafe-project-4845a54ff8e3ffba.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5110
+          "bytes": 5318,
+          "sha256": "4845a54ff8e3ffbacbe9d9ea3ea32aa56d4441ca881506a155e92ab004b68c35"
         },
         {
-          "file": "cafe-project-1aa700895f8925db.webp",
+          "file": "cafe-project-c4ea5c35674101f3.webp",
           "w": 640,
           "h": 400,
-          "bytes": 15428
+          "bytes": 14842,
+          "sha256": "c4ea5c35674101f3ea300cbbc36018e24f79ef8b9edbc0cf5434ddb49ec9b6b9"
         },
         {
-          "file": "cafe-project-3e99ff8ea8f290f3.webp",
+          "file": "cafe-project-67bfe8dcd2d4e699.webp",
           "w": 960,
           "h": 600,
-          "bytes": 28624
+          "bytes": 28412,
+          "sha256": "67bfe8dcd2d4e69925a6fd4861a543b5c7ec4b71ac2598c69e16e56335820687"
         },
         {
-          "file": "cafe-project-98751e527e909c42.webp",
+          "file": "cafe-project-84cfaf4784cbab42.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 62608
+          "bytes": 54324,
+          "sha256": "84cfaf4784cbab425fcfee397790cdb692195fc1db50627ed38a1432b1ef0a68"
         }
       ]
     },
     {
       "label": "Cart with selected item",
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "route": "/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://cafe-keren.vercel.app/",
+      "capturedAt": "2026-12-16T06:58:49.078Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "fe31e05cf139ee0ba136c08a331aac9627d04ee96cdec8904744ebf7d048870e",
       "variants": [
         {
-          "file": "cafe-project-834ee2eb588a2073.webp",
+          "file": "cafe-project-5b821efe869b5080.webp",
           "w": 320,
           "h": 200,
-          "bytes": 3422
+          "bytes": 3520,
+          "sha256": "5b821efe869b50808835dc1a1080a7828046123b5c71a2a1ecee975c80b63b70"
         },
         {
-          "file": "cafe-project-919b19ec697623eb.webp",
+          "file": "cafe-project-4b04e6d2354ceed7.webp",
           "w": 640,
           "h": 400,
-          "bytes": 9376
+          "bytes": 9798,
+          "sha256": "4b04e6d2354ceed717e7e7193f8c7ee2addd8cf5a85532e5a9257801be44e418"
         },
         {
-          "file": "cafe-project-c6612573387e5f72.webp",
+          "file": "cafe-project-9153d58b6dcff24c.webp",
           "w": 960,
           "h": 600,
-          "bytes": 16186
+          "bytes": 16690,
+          "sha256": "9153d58b6dcff24c729967fb7f9677a81ac013bf3a1b2c6843d62f406ab6a7e2"
         },
         {
-          "file": "cafe-project-313cbc3344932b3a.webp",
+          "file": "cafe-project-971969351e059f52.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 28420
+          "bytes": 28244,
+          "sha256": "971969351e059f52e1ca0160a7b8c3e741c847d913bde16a27bae03c05281b76"
         }
       ]
     }
   ],
   "ypab-academic": [
     {
-      "label": "1440",
-      "date": "2026-12-15",
+      "label": "Student dashboard \u00b7 Synthetic demo",
+      "date": "2026-12-16",
       "route": "/akademik/",
       "role": "public",
+      "captureRole": "student-demo",
+      "source": "local-demo",
+      "capturedAt": "2026-12-16T06:57:43.617Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "47a72f03d207c6739a904c990931509bc098342836dfde9ebc505a9dacaa99bd",
       "variants": [
         {
-          "file": "ypab-academic-3cab4727def20cb9.webp",
+          "file": "ypab-academic-1e2562e5233a29d9.webp",
           "w": 320,
           "h": 200,
-          "bytes": 5808
+          "bytes": 3926,
+          "sha256": "1e2562e5233a29d96ee2fe673afc08b01674695fa1d766a92c8b5c57535004cf"
         },
         {
-          "file": "ypab-academic-4893d94776369a27.webp",
+          "file": "ypab-academic-15cc69a4bf9acb59.webp",
           "w": 640,
           "h": 400,
-          "bytes": 15042
+          "bytes": 11790,
+          "sha256": "15cc69a4bf9acb59afd797ecb82949678733645a19478378ea83fd6c64eae983"
         },
         {
-          "file": "ypab-academic-01dd15281173fac2.webp",
+          "file": "ypab-academic-9ec5b636afe00c9e.webp",
           "w": 960,
           "h": 600,
-          "bytes": 25816
+          "bytes": 22530,
+          "sha256": "9ec5b636afe00c9e88bedfc1185fdf0490a032e53c6d830bda66bb0b7bd9e6f3"
         },
         {
-          "file": "ypab-academic-556a4b00dd367ecd.webp",
+          "file": "ypab-academic-0948c602da22af02.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 42594
+          "bytes": 42250,
+          "sha256": "0948c602da22af024d3857bf6e9a06141ac08f56e3c1d559b242f39269039f84"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/akademik/",
       "role": "public",
+      "captureRole": "student-demo",
+      "source": "local-demo",
+      "capturedAt": "2026-12-16T06:57:44.955Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "d9908c721fbbfe8252505a7207ae78a9d98db25071d5c7b1f49fd976bd2548e0",
       "variants": [
         {
-          "file": "ypab-academic-8bcc61cdc3f8d428.webp",
+          "file": "ypab-academic-09efcca00985266e.webp",
           "w": 320,
           "h": 693,
-          "bytes": 14230
+          "bytes": 16222,
+          "sha256": "09efcca00985266e63c46a3adb8e8f5908906dbaae4110acba3a9fbe3b41ac85"
         },
         {
-          "file": "ypab-academic-8e7b7731867636b5.webp",
+          "file": "ypab-academic-c7bb1c72085296f5.webp",
           "w": 390,
           "h": 844,
-          "bytes": 19128
+          "bytes": 21990,
+          "sha256": "c7bb1c72085296f52cb15ed1bec442aa6b517f6dee8913fbbd3035e0c2a4f0f9"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/akademik/",
       "role": "public",
+      "captureRole": "student-demo",
+      "source": "local-demo",
+      "capturedAt": "2026-12-16T06:57:46.205Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "78d04999c21c6bec5195ea1e88fad918a0efbe3e27b2752bab51f34b1332f574",
       "variants": [
         {
-          "file": "ypab-academic-b870cc4394edd400.webp",
+          "file": "ypab-academic-b776b50d456e70d7.webp",
           "w": 320,
           "h": 427,
-          "bytes": 6302
+          "bytes": 6646,
+          "sha256": "b776b50d456e70d7c5ea1fac86ca4fbbdb0e7865a2ac0a845a62dd9205c66a9b"
         },
         {
-          "file": "ypab-academic-89b36263372d2651.webp",
+          "file": "ypab-academic-8b3e3e5282f3ddce.webp",
           "w": 640,
           "h": 853,
-          "bytes": 17584
+          "bytes": 18998,
+          "sha256": "8b3e3e5282f3ddcea43f0a48c54dda5ba90ea0cb4a533341fc161bb01a9761c7"
         },
         {
-          "file": "ypab-academic-d454a0594b0294a4.webp",
+          "file": "ypab-academic-98045ce6720dc0f7.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 22004
+          "bytes": 24060,
+          "sha256": "98045ce6720dc0f773c646d929fa06565c64eedb838bc2d2c283e8f048c389e3"
+        }
+      ]
+    },
+    {
+      "label": "Progress \u00b7 Synthetic demo",
+      "date": "2026-12-16",
+      "route": "/akademik/",
+      "role": "public",
+      "captureRole": "student-demo",
+      "source": "local-demo",
+      "capturedAt": "2026-12-16T06:57:47.541Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "fdce122da4dd5c4a331ae6cb9488295df97bb99673b3c30dde6b397409bb6270",
+      "variants": [
+        {
+          "file": "ypab-academic-f539431300673be8.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 2524,
+          "sha256": "f539431300673be84e3ec2d3388a21f7bd5b093eca56fc024be20693a17f6ed0"
+        },
+        {
+          "file": "ypab-academic-091dbf3807930520.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 8686,
+          "sha256": "091dbf3807930520e993a9694e057785cf03875a8c5f6fe343fd7a518b0525ea"
+        },
+        {
+          "file": "ypab-academic-34b17dffc2bb9c36.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 16664,
+          "sha256": "34b17dffc2bb9c36868d0c40af22c96d1e8cd1ad4f419cff56c0fe80316f47b9"
+        },
+        {
+          "file": "ypab-academic-8f14d127b501260f.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 33318,
+          "sha256": "8f14d127b501260f80599594bb11765aaff4be8b51cffcce6e61f6ad8f76dfde"
+        }
+      ]
+    },
+    {
+      "label": "Timetable \u00b7 Synthetic demo",
+      "date": "2026-12-16",
+      "route": "/akademik/",
+      "role": "public",
+      "captureRole": "student-demo",
+      "source": "local-demo",
+      "capturedAt": "2026-12-16T06:58:40.053Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "a961a121dc413675c51209c4399119f6f910a5dbfc7d8660233c4040bd5e1ee1",
+      "variants": [
+        {
+          "file": "ypab-academic-0477152ca01a6afa.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 4014,
+          "sha256": "0477152ca01a6afacc31e1675b0689bd6bbc20475d7e15d3141fcb391414cbd0"
+        },
+        {
+          "file": "ypab-academic-46349addde7f9917.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 12792,
+          "sha256": "46349addde7f99176622b9bf08cd4a478c178810b2c733ee6d9c2b02b9d3326d"
+        },
+        {
+          "file": "ypab-academic-0de613c328cac345.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 24058,
+          "sha256": "0de613c328cac345b1a0f3d70c91627f753f7126c0024d363d39f5bd9eecbdca"
+        },
+        {
+          "file": "ypab-academic-3c239add3440651f.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 45424,
+          "sha256": "3c239add3440651fa33759df598fc8be1317c923070c01b41b167724049c1bc1"
         }
       ]
     }
@@ -2328,79 +3452,115 @@
   "ypab-spmb": [
     {
       "label": "1440",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/spmb/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/spmb/",
+      "capturedAt": "2026-12-16T06:56:33.240Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "ad9c0449e326807b13a196835772a2b2fe551fc0132e6abee76a38501fc65b69",
       "variants": [
         {
-          "file": "ypab-spmb-4b6ba2a256e1780a.webp",
+          "file": "ypab-spmb-6b48b1a06f909006.webp",
           "w": 320,
           "h": 200,
-          "bytes": 4064
+          "bytes": 4064,
+          "sha256": "6b48b1a06f909006d78f24a604d43d90128417a8208339a11b7eb1126185ff8f"
         },
         {
-          "file": "ypab-spmb-531acddc2ea4e56b.webp",
+          "file": "ypab-spmb-0be9acfcd6443bf3.webp",
           "w": 640,
           "h": 400,
-          "bytes": 11232
+          "bytes": 11210,
+          "sha256": "0be9acfcd6443bf3c333a302265ba3671737da4976dad5ec1394aa8534eb813c"
         },
         {
-          "file": "ypab-spmb-1730025abe16fdcd.webp",
+          "file": "ypab-spmb-f7af660219855c14.webp",
           "w": 960,
           "h": 600,
-          "bytes": 20754
+          "bytes": 20830,
+          "sha256": "f7af660219855c1498b3130f2aac32d8d7e291d5d834a522a673d20d35cdb2a6"
         },
         {
-          "file": "ypab-spmb-413a38e1103b684b.webp",
+          "file": "ypab-spmb-6cfc7211c95f5a48.webp",
           "w": 1440,
           "h": 900,
-          "bytes": 37812
+          "bytes": 37950,
+          "sha256": "6cfc7211c95f5a48758ac246f6d8a8698d6a3d2398c21433fb03efd8c3fb2988"
         }
       ]
     },
     {
       "label": "390",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/spmb/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/spmb/",
+      "capturedAt": "2026-12-16T06:56:34.501Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "401e9468c6ace5a39b9ef6b5e486e9005fd06a36268943ec302299bdc2333aba",
       "variants": [
         {
           "file": "ypab-spmb-838a25a65a8d1951.webp",
           "w": 320,
           "h": 693,
-          "bytes": 18936
+          "bytes": 18936,
+          "sha256": "838a25a65a8d1951819fbd29237d73e1af1a1d903de56f7b3c7d0d18abc2193c"
         },
         {
           "file": "ypab-spmb-81eb44fd8b0b4682.webp",
           "w": 390,
           "h": 844,
-          "bytes": 26044
+          "bytes": 26044,
+          "sha256": "81eb44fd8b0b4682d4155aa5b2bb9a8569cd8a4fe5ba699bee2ceda00e91e054"
         }
       ]
     },
     {
       "label": "768",
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "route": "/spmb/",
       "role": "public",
+      "captureRole": "public",
+      "source": "https://sekolahadventbalikpapan.vercel.app/spmb/",
+      "capturedAt": "2026-12-16T06:56:35.508Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "6817be2060743d88880c27a03955bc612b7f15a29ee7d618d9244bf00fe7798a",
       "variants": [
         {
-          "file": "ypab-spmb-3350108d3470dea0.webp",
+          "file": "ypab-spmb-54a02d1399339444.webp",
           "w": 320,
           "h": 427,
-          "bytes": 10278
+          "bytes": 10144,
+          "sha256": "54a02d13993394446da29cd19385af590a6047d79e3c0a711fdc1df9079c7fb3"
         },
         {
-          "file": "ypab-spmb-6b4efec9bda4d729.webp",
+          "file": "ypab-spmb-9b381e040042ea92.webp",
           "w": 640,
           "h": 853,
-          "bytes": 30542
+          "bytes": 30116,
+          "sha256": "9b381e040042ea9270c87191fb46a8171609591bb9f772cbf0fbebd25e715141"
         },
         {
-          "file": "ypab-spmb-11c1d597ae2baa8c.webp",
+          "file": "ypab-spmb-1096b6e3f609d86b.webp",
           "w": 768,
           "h": 1024,
-          "bytes": 39230
+          "bytes": 38652,
+          "sha256": "1096b6e3f609d86b54d400312ff96aef068c2a4b64840059cd23a472c10f52c2"
         }
       ]
     }

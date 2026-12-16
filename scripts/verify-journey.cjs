@@ -17,7 +17,11 @@ const out = process.env.EVIDENCE_DIR || "artifacts/edition";
       p.on("pageerror", e=>errors.push(e.message));
       p.setDefaultTimeout(8000);
       const shot = async key=>{
-        await p.waitForTimeout(800);
+        await p.waitForFunction(()=>{
+          const visible = [...document.images].filter(e=>{const r=e.getBoundingClientRect();return r.width && r.top<innerHeight && r.bottom>0 && r.left<innerWidth && r.right>0 && !e.closest('[hidden],[inert],details:not([open])')});
+          return document.fonts.status==="loaded" && visible.every(e=>e.complete && e.naturalWidth) &&
+            !document.getAnimations().some(a=>!a.effect?.target?.closest('details:not([open])') && a.effect?.getComputedTiming().endTime<1800 && a.playState==='running' && a.timeline===document.timeline);
+        });
         await p.screenshot({path:out+"/"+key+width+".jpg"});
       };
       await p.goto(base+"/id");
