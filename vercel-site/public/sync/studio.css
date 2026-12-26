@@ -2197,3 +2197,85 @@ body:has(.directory:not([hidden])) .menu:after {
 @media(max-height:540px) {
   [data-motion-ready] .frames article {display:grid}
 }
+
+/* Project folder. The labelled tabs stay attached to their sheets. */
+.hero .rack {
+  width:94%;justify-self:center;aspect-ratio:1.235;isolation:isolate;
+  touch-action:pan-y pinch-zoom;user-select:none;container-type:inline-size;
+  perspective:1300px;
+}
+.hero .rack::before,.hero .rack::after {
+  content:"";position:absolute;pointer-events:none;
+}
+.hero .rack::before {
+  inset:7% 0 0;border-radius:3cqw;background:linear-gradient(120deg,#648c7c,#14382f 65%);
+  box-shadow:inset 0 1px #c8f3dc88,0 24px 44px #0005;
+}
+.hero .rack::after {
+  inset:auto 0 0;height:17%;z-index:6;border-radius:2cqw 2cqw 3cqw 3cqw;
+  background:linear-gradient(112deg,#90dfba 0%,#50bf91 43%,#2e926d);
+  box-shadow:inset 0 1px #e3fff0a8,0 -4px 15px #071c152b;
+  transform-origin:bottom;transform:rotateX(-10deg);
+}
+.hero .rack .panel {
+  inset:0 3% 6%;padding-top:7.75cqw;display:block;transform:none;translate:none;rotate:none;
+  z-index:4;opacity:1;transition:transform .48s cubic-bezier(.2,.76,.25,1);
+  transform-origin:50% 100%;pointer-events:none;
+}
+.hero .rack .panel div {
+  position:relative;overflow:visible;background:var(--sheet);
+  padding:1.15cqw;border:0;border-radius:1.8cqw;
+  box-shadow:0 -2px 6px #09291d24;animation:none;
+}
+.hero .panel:nth-child(1){--sheet:#eaf3e9}
+.hero .panel:nth-child(2){--sheet:#9ee8c4}
+.hero .panel:nth-child(3){--sheet:#9bbdb3}
+.hero .panel:nth-child(4){--sheet:#d3ddd9}
+.hero .panel div::before {
+  content:attr(data-tab);display:flex;align-items:center;justify-content:center;
+  position:absolute;bottom:calc(100% - 1px);left:calc(var(--i)*25% + 1.2%);
+  width:22.6%;height:9cqw;background:var(--sheet);
+  border-radius:2cqw 2cqw 0 0;color:#102f26;
+  font:600 clamp(10px,2.7cqw,16px) ui-monospace,monospace;letter-spacing:.06em;
+}
+.hero .rack .panel img {scale:1;border-radius:1cqw;display:block;pointer-events:auto}
+.hero .rack .panel small {display:none}
+.hero .rack .panel[data-depth="1"] {z-index:3;transform:translateY(-2%) rotateX(-3deg)}
+.hero .rack .panel[data-depth="2"] {z-index:2;transform:translateY(-4%) rotateX(-5deg)}
+.hero .rack .panel[data-depth="3"] {z-index:1;transform:translateY(-6%) rotateX(-7deg)}
+.hero .rack .panel:not([data-depth="0"]) div {pointer-events:none}
+.hero .rack .panel div::before {pointer-events:auto}
+.hero .rack .panel:not([data-depth="0"]) img {pointer-events:none}
+.hero .rack .panel[data-depth="0"] {transform:translateX(var(--drag,0px))}
+.hero .rack.pulling .panel[data-depth="0"] {transition:none}
+.hero .folder-name {
+  position:absolute;inset:auto 5% 0;height:16%;z-index:7;display:flex;
+  align-items:center;gap:2cqw;pointer-events:none;
+  color:#0a3023;font-weight:600;font-size:clamp(13px,3.7cqw,23px);letter-spacing:-.03em
+}
+.folder-name svg {width:5cqw;flex:none}
+.folder-name span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.folder-name b {margin-left:auto;font:500 clamp(10px,2.7cqw,16px) ui-monospace,monospace}
+.hero .rail img {display:none}
+.hero .rail button:after {content:none}
+.hero .rail button svg {width:22px;color:#9ae1bf}
+@media (hover:hover) and (pointer:fine) {
+  .hero .rack .panel:not([data-depth="0"]):hover {transform:translateY(-9%)}
+}
+@media(max-width:700px){
+  .hero .rack {width:min(85vw,42svh);margin-top:5vw}
+  .hero .rail {height:66px;gap:3vw}
+  .hero .rail button {justify-content:center;gap:7px}
+  .hero .rail button svg {width:18px}
+  .hero .rail button small {display:block;font-size:0}
+  .hero .rail button small:before {content:attr(data-number);font:12px ui-monospace,monospace}
+}
+[data-profile="lite"] .hero .rack .panel {transition:none}
+@media(prefers-reduced-motion:reduce){.hero .rack .panel{transition:none}}
+
+@media(max-width:700px) and (max-height:680px) {
+  .hero {min-height:480px;height:calc(100svh - var(--head));padding-bottom:56px}
+  .hero .rack {margin-top:1vw;width:min(80vw,40svh)}
+  .hero .rail {height:50px}
+  .hero .type h1 {font-size:min(14vw,9svh);padding:2vh 0}
+}
