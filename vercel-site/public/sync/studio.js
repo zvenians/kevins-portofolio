@@ -414,7 +414,7 @@ function swipe(el, on, fn) {
     block = false;
   on(el, "pointerdown", (e) => {
     if (e.isPrimary) {
-      if (el.matches(".deck")) el.classList.add("pulling");
+      if (el.matches(".deck,.hero .rack")) el.classList.add("pulling");
       x = e.clientX;
       y = e.clientY;
       block = false;
@@ -427,7 +427,11 @@ function swipe(el, on, fn) {
     el.style.removeProperty("--drag");
   }
   on(el, "pointermove", (e) => {
-    if (x == null || !el.matches(".deck") || root.dataset.profile === "lite")
+    if (
+      x == null ||
+      !el.matches(".deck,.hero .rack") ||
+      root.dataset.profile === "lite"
+    )
       return;
     const dx = e.clientX - x,
       dy = e.clientY - y;
@@ -703,11 +707,74 @@ function interact(on) {
     sample.alt = "ksyncode";
     images.push(sample);
   }
+  const turns = new Set();
+  function cancelTurns() {
+    turns.forEach((a) => a.cancel());
+    turns.clear();
+  }
+  scope.signal.addEventListener("abort", cancelTurns);
+  function turn(el, frames, options) {
+    const animation = el.animate(frames, options);
+    turns.add(animation);
+    animation.onfinish = () => turns.delete(animation);
+  }
   function focusFilm(i) {
+    const current = panels.find((a) => a.dataset.depth === "0");
+    const label = $(".folder-name");
+    if (label && panels[i]) {
+      $("span", label).textContent = panels[i].getAttribute("aria-label");
+      $("b", label).textContent = String(i + 1).padStart(2, "0") + " / 04";
+      if (current !== panels[i] && profile()) {
+        const sheet = $("div", panels[i]);
+        const title = $("span", label);
+        cancelTurns();
+        if (current) {
+          // Fold the outgoing sheet into the pocket before releasing its stacking level.
+          turn(current, [{ zIndex: 5 }, { zIndex: 5 }], { duration: 310 });
+          turn(
+            $("div", current),
+            [
+              {
+                transform: "perspective(950px) rotateX(0)",
+                transformOrigin: "bottom",
+              },
+              {
+                transform: "perspective(950px) rotateX(-89deg)",
+                transformOrigin: "bottom",
+              },
+            ],
+            { duration: 310, easing: "cubic-bezier(.45,0,.38,1)" },
+          );
+        }
+        turn(
+          sheet,
+          [
+            {
+              transform: "translate3d(0,9%,0) rotateX(-12deg)",
+              transformOrigin: "bottom",
+            },
+            {
+              transform: "translate3d(0,-3%,0) rotateX(2deg)",
+              offset: 0.62,
+              transformOrigin: "bottom",
+            },
+            { transform: "none", transformOrigin: "bottom" },
+          ],
+          {
+            duration: current ? 510 : 630,
+            easing: "cubic-bezier(.2,.66,.3,1)",
+          },
+        );
+        turn(title, [{ transform: "translateY(30%)", opacity: 0.3 }, {}], {
+          duration: 260,
+          easing: "ease-out",
+        });
+      }
+    }
     panels.forEach((a, j) => {
       const d = (j - i + panels.length) % panels.length;
       a.dataset.depth = d;
-      a.inert = d > 2;
+      a.inert = !label && d > 2;
       a.setAttribute("aria-current", String(d === 0));
     });
     film.forEach((b, j) => b.setAttribute("aria-pressed", String(i === j)));
@@ -911,6 +978,15 @@ function mountStage(frames, ST, signal) {
   let progress = 0,
     visible = [],
     active = -1;
+  // Start fetching while the preceding projects are still visible.
+  let anchor = -1,
+    backwards = false;
+  function prime(i) {
+    if (anchor === i) return;
+    anchor = i;
+    const step = backwards ? -1 : 1;
+    for (const n of [i, i + 1, i - 1, i + 2 * step, i + 3 * step]) prepare(n);
+  }
   const ready = new Set(),
     queue = new Set();
   function prepare(i) {
@@ -927,10 +1003,10 @@ function mountStage(frames, ST, signal) {
   function render() {
     const i = Math.floor(progress),
       t = progress - i;
-    const amount = Math.max(0, Math.min(1, (t - 0.14) / 0.72));
+    const amount = Math.max(0, Math.min(1, (t - 0.06) / 0.88));
     const mix = amount * amount * (3 - 2 * amount);
     const next = i + Number(mix >= 0.5);
-    prepare(next);
+    if (progress > 0) prime(i);
     if (!ready.has(next)) return;
     const pair = mix > 0 && mix < 1 && ready.has(i) && ready.has(i + 1);
     const show = pair ? [i, i + 1] : [next];
@@ -942,11 +1018,11 @@ function mountStage(frames, ST, signal) {
     visible = show;
     for (const j of show) {
       const { el, shot, caption } = rows[j];
-      el.hidden = false;
-      el.inert = j !== next;
+      if (el.hidden) el.hidden = false;
+      if (el.inert !== (j !== next)) el.inert = j !== next;
       el.style.zIndex = j === i ? "1" : "2";
-      caption.hidden = j !== next;
-      const shift = pair && j !== i ? (1 - mix) * 101 : 0;
+      if (caption.hidden !== (j !== next)) caption.hidden = j !== next;
+      const shift = pair && j !== i ? (1 - mix) * 100 : 0;
       shot.style.clipPath = shift
         ? innerWidth <= 700
           ? `inset(${shift}% 0 0)`
@@ -955,14 +1031,13 @@ function mountStage(frames, ST, signal) {
       if (j === next) {
         const distance = pair ? (j === i ? -mix : 1 - mix) : 0;
         caption.style.transform = `translateY(${distance * 18}px)`;
-        caption.style.opacity = 1 - Math.abs(distance) * 0.35;
+        caption.style.opacity = 1 - Math.abs(distance) * 0.85;
       }
     }
     if (active !== next) {
       active = next;
       rows[next].el.parentNode.dataset.active = rows[next].el.dataset.id;
     }
-    if (progress > 0) prepare(i + 1);
   }
   rows.forEach(({ el }, i) => {
     el.hidden = el.inert = i !== 0;
@@ -970,11 +1045,11 @@ function mountStage(frames, ST, signal) {
   const near = new IntersectionObserver(
     (entries) => {
       if (entries.some((entry) => entry.isIntersecting)) {
-        prepare(1);
+        prime(0);
         near.disconnect();
       }
     },
-    { rootMargin: "65% 0px" },
+    { rootMargin: "90% 0px" },
   );
   near.observe(rows[0].el.parentNode);
   signal.addEventListener("abort", () => near.disconnect());
@@ -985,6 +1060,7 @@ function mountStage(frames, ST, signal) {
     start: () => "top " + $("header").offsetHeight,
     end: "bottom bottom",
     onUpdate: (self) => {
+      backwards = self.direction < 0;
       progress = self.progress * (rows.length - 1);
       render();
     },
@@ -1080,7 +1156,7 @@ async function refresh() {
         ),
         defaults: { ease: "none" },
       });
-      tl.to(rack, { "--lift": "6deg", "--recede": "9%", duration: 0.65 }, 0)
+      tl.to(rack, { rotationX: -5, duration: 0.65 }, 0)
         .to(".type h1", { xPercent: -10, scale: 0.92, duration: 0.5 }, 0)
         .to(".type", { yPercent: -24, opacity: 0, duration: 0.32 }, 0.15)
         .to(
@@ -1093,8 +1169,7 @@ async function refresh() {
           },
           0.1,
         )
-        .to(".rail", { yPercent: 100, opacity: 0, duration: 0.18 }, 0.82)
-        .to(".panel small", { y: 18, duration: 0.25 }, 0.5);
+        .to(".rail", { yPercent: 100, opacity: 0, duration: 0.18 }, 0.82);
     }
     if ($(".rows.capabilities"))
       g.fromTo(
