@@ -19,7 +19,7 @@ const { chromium } = require("playwright"),
     await p.goto(
       (process.env.FOLIO_BASE_URL || "http://localhost:3288") + "/id",
     );
-    await p.waitForSelector(".frames[data-active]");
+    await p.waitForSelector(".frames");
     await p.waitForFunction(
       () => document.fonts.status === "loaded" && performance.now() > 2100,
     );
@@ -52,52 +52,42 @@ const { chromium } = require("playwright"),
           .some((a) => a.playState === "running"),
     );
     await shot("second");
+    await swipe(100, r.y + r.height * 0.52, 175, 2, 4);
+    await p.waitForSelector('.panel[data-depth="0"][data-id="project-konser"]');
     await p.evaluate(() => {
-      let st = ScrollTrigger.getAll().find((x) =>
-        x.trigger?.matches(".runway"),
-      );
-      scrollTo(0, st.start);
+      const grid = document.querySelector(".frames");
+      grid.scrollIntoView();
       window.samples = [];
+      const items = [...grid.children];
+      const origin = grid.getBoundingClientRect().top + scrollY;
+      window.finish = origin + grid.offsetHeight - innerHeight;
       let last;
       function tick(t) {
-        if (last) {
-          const f = document.querySelector(".frames"),
-            a = f.querySelector("article:not([inert])");
-          samples.push([
-            t - last,
-            st.progress * 13,
-            [...f.children].indexOf(a),
-            f.querySelectorAll("article:not([hidden])").length,
-          ]);
-        }
+        if (last) samples.push([t - last, scrollY - origin]);
         last = t;
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
     });
-    for (let i = 0; i < 14; i++) {
-      await swipe(195, 695, 0, -370, 16);
-      if (await p.evaluate(() => samples.at(-1)?.[1] === 13)) break;
+    for (let i = 0; i < 28; i++) {
+      await swipe(195, 695, 0, -390, i % 3 === 0 ? 26 : 7);
+      if (await p.evaluate(() => scrollY >= finish)) break;
     }
-    for (let i = 0; i < 3; i++) await swipe(195, 180, 0, 480, 11);
+    assert.ok(await p.evaluate(() => scrollY >= finish));
+    for (let i = 0; i < 4; i++) await swipe(195, 155, 0, 420, i % 2 ? 24 : 6);
     const data = await p.evaluate(() => samples);
     fs.writeFileSync(dir + "/touch.json", JSON.stringify(data));
     const t = data.map((x) => x[0]).sort((a, b) => a - b);
     console.log(
+      "samples, p95, max, above 33ms",
       t.length,
       t[Math.floor(t.length * 0.95)],
-      Math.max(...t),
-      data.filter((x) => Math.abs(x[1] - x[2]) > 0.6).length,
-      [...new Set(data.map((x) => x[2]))],
+      t.at(-1),
+      t.filter((v) => v > 33).length,
     );
+    assert.equal(await p.locator(".frames article:visible").count(), 14);
     await ctx.close();
-    assert.equal(new Set(data.map((x) => x[2])).size, 14);
-    assert.ok(data.every((x) => x[3] <= 2));
     assert.ok(t[Math.floor(t.length * 0.95)] <= 33);
-    assert.ok(
-      data.filter((x) => Math.abs(x[1] - x[2]) > 0.6).length / data.length <
-        0.05,
-    );
   } finally {
     await b.close();
   }
