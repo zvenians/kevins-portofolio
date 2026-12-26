@@ -408,12 +408,15 @@ function mount() {
   return refresh();
 }
 function swipe(el, on, fn) {
-  let dragFrame,
+  let drag = 0,
+    limit = 120,
+    dragFrame,
     x,
     y,
     block = false;
   on(el, "pointerdown", (e) => {
     if (e.isPrimary) {
+      if (el.matches(".hero .rack")) limit = el.clientWidth * 0.13;
       if (el.matches(".deck,.hero .rack")) el.classList.add("pulling");
       x = e.clientX;
       y = e.clientY;
@@ -423,6 +426,7 @@ function swipe(el, on, fn) {
   on(el, "dragstart", (e) => e.preventDefault());
   function release() {
     cancelAnimationFrame(dragFrame);
+    dragFrame = 0;
     el.classList.remove("pulling");
     el.style.removeProperty("--drag");
   }
@@ -440,13 +444,13 @@ function swipe(el, on, fn) {
       x = null;
       return;
     }
-    cancelAnimationFrame(dragFrame);
-    dragFrame = requestAnimationFrame(() =>
-      el.style.setProperty(
-        "--drag",
-        Math.max(-120, Math.min(120, dx * 0.46)) + "px",
-      ),
-    );
+    if (Math.abs(dx) < 5) return;
+    drag = Math.max(-limit, Math.min(limit, dx * 0.46));
+    if (!dragFrame)
+      dragFrame = requestAnimationFrame(() => {
+        dragFrame = 0;
+        el.style.setProperty("--drag", drag + "px");
+      });
   });
   scope.signal.addEventListener("abort", release);
   on(window, "pointercancel", () => {
@@ -725,45 +729,22 @@ function interact(on) {
       $("span", label).textContent = panels[i].getAttribute("aria-label");
       $("b", label).textContent = String(i + 1).padStart(2, "0") + " / 04";
       if (current !== panels[i] && profile()) {
-        const sheet = $("div", panels[i]);
         const title = $("span", label);
         cancelTurns();
-        if (current) {
-          // Fold the outgoing sheet into the pocket before releasing its stacking level.
-          turn(current, [{ zIndex: 5 }, { zIndex: 5 }], { duration: 310 });
-          turn(
-            $("div", current),
-            [
-              {
-                transform: "perspective(950px) rotateX(0)",
-                transformOrigin: "bottom",
-              },
-              {
-                transform: "perspective(950px) rotateX(-89deg)",
-                transformOrigin: "bottom",
-              },
-            ],
-            { duration: 310, easing: "cubic-bezier(.45,0,.38,1)" },
-          );
-        }
+        const direction =
+          current && (panels.indexOf(current) + 1) % panels.length === i
+            ? 1
+            : -1;
+        // Keep hit targets stationary. Only the artwork inside the pocket moves.
         turn(
-          sheet,
+          $("img", panels[i]),
           [
             {
-              transform: "translate3d(0,9%,0) rotateX(-12deg)",
-              transformOrigin: "bottom",
+              transform: `translate3d(${direction * 5}%,6%,0) rotate(${direction * 1.5}deg)`,
             },
-            {
-              transform: "translate3d(0,-3%,0) rotateX(2deg)",
-              offset: 0.62,
-              transformOrigin: "bottom",
-            },
-            { transform: "none", transformOrigin: "bottom" },
+            { transform: "translate3d(0,0,0)" },
           ],
-          {
-            duration: current ? 510 : 630,
-            easing: "cubic-bezier(.2,.66,.3,1)",
-          },
+          { duration: 360, easing: "cubic-bezier(.18,.78,.24,1)" },
         );
         turn(title, [{ transform: "translateY(30%)", opacity: 0.3 }, {}], {
           duration: 260,
@@ -967,117 +948,6 @@ function interact(on) {
   });
 }
 let libs;
-// Scroll owns geometry. An undecoded request may never displace the committed frame.
-function mountStage(frames, ST, signal) {
-  const rows = frames.map((el) => ({
-    el,
-    shot: $(".shot", el),
-    img: $(".shot img", el),
-    caption: $(".caption", el),
-  }));
-  let progress = 0,
-    visible = [],
-    active = -1;
-  // Start fetching while the preceding projects are still visible.
-  let anchor = -1,
-    backwards = false;
-  function prime(i) {
-    if (anchor === i) return;
-    anchor = i;
-    const step = backwards ? -1 : 1;
-    for (const n of [i, i + 1, i - 1, i + 2 * step, i + 3 * step]) prepare(n);
-  }
-  const ready = new Set(),
-    queue = new Set();
-  function prepare(i) {
-    if (!rows[i] || ready.has(i) || queue.has(i)) return;
-    queue.add(i);
-    decoded(rows[i].img).then((ok) => {
-      if (signal.aborted) return;
-      if (ok) {
-        ready.add(i);
-        render();
-      }
-    });
-  }
-  function render() {
-    const i = Math.floor(progress),
-      t = progress - i;
-    const amount = Math.max(0, Math.min(1, (t - 0.06) / 0.88));
-    const mix = amount * amount * (3 - 2 * amount);
-    const next = i + Number(mix >= 0.5);
-    if (progress > 0) prime(i);
-    if (!ready.has(next)) return;
-    const pair = mix > 0 && mix < 1 && ready.has(i) && ready.has(i + 1);
-    const show = pair ? [i, i + 1] : [next];
-    for (const j of visible) {
-      if (show.includes(j)) continue;
-      rows[j].el.hidden = true;
-      rows[j].el.inert = true;
-    }
-    visible = show;
-    for (const j of show) {
-      const { el, shot, caption } = rows[j];
-      if (el.hidden) el.hidden = false;
-      if (el.inert !== (j !== next)) el.inert = j !== next;
-      el.style.zIndex = j === i ? "1" : "2";
-      if (caption.hidden !== (j !== next)) caption.hidden = j !== next;
-      const shift = pair && j !== i ? (1 - mix) * 100 : 0;
-      shot.style.clipPath = shift
-        ? innerWidth <= 700
-          ? `inset(${shift}% 0 0)`
-          : `inset(0 0 0 ${shift}%)`
-        : "";
-      if (j === next) {
-        const distance = pair ? (j === i ? -mix : 1 - mix) : 0;
-        caption.style.transform = `translateY(${distance * 18}px)`;
-        caption.style.opacity = 1 - Math.abs(distance) * 0.85;
-      }
-    }
-    if (active !== next) {
-      active = next;
-      rows[next].el.parentNode.dataset.active = rows[next].el.dataset.id;
-    }
-  }
-  rows.forEach(({ el }, i) => {
-    el.hidden = el.inert = i !== 0;
-  });
-  const near = new IntersectionObserver(
-    (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
-        prime(0);
-        near.disconnect();
-      }
-    },
-    { rootMargin: "90% 0px" },
-  );
-  near.observe(rows[0].el.parentNode);
-  signal.addEventListener("abort", () => near.disconnect());
-  ready.add(0);
-  render();
-  ST.create({
-    trigger: ".runway",
-    start: () => "top " + $("header").offsetHeight,
-    end: "bottom bottom",
-    onUpdate: (self) => {
-      backwards = self.direction < 0;
-      progress = self.progress * (rows.length - 1);
-      render();
-    },
-  });
-  signal.addEventListener("abort", () => {
-    delete rows[0].el.parentNode.dataset.active;
-    rows.forEach(({ el, caption, shot }) => {
-      el.hidden = el.inert = caption.hidden = false;
-      el.style.zIndex =
-        shot.style.clipPath =
-        caption.style.transform =
-        caption.style.opacity =
-          "";
-    });
-  });
-}
-
 async function refresh() {
   stopScenes();
   const id = refreshID;
@@ -1094,9 +964,6 @@ async function refresh() {
     }
   }
   if (signal.aborted || id !== refreshID) return;
-  const first = $(".frames .shot img");
-  if (first && !(await decoded(first))) return;
-  if (signal.aborted) return;
   root.dataset.motionReady = "";
   const { gsap: g, ScrollTrigger: ST } = window;
   g.registerPlugin(ST);
@@ -1145,48 +1012,19 @@ async function refresh() {
       ease: "none",
       scrollTrigger: { start: 0, end: "max", scrub: true },
     });
-    const rack = $(".hero .rack");
-    const mobile = innerWidth <= 700;
-    if (rack) {
-      const tl = g.timeline({
-        scrollTrigger: scrub(
-          ".reel",
-          "top " + $("header").offsetHeight,
-          "bottom bottom",
-        ),
-        defaults: { ease: "none" },
-      });
-      tl.to(rack, { rotationX: -5, duration: 0.65 }, 0)
-        .to(".type h1", { xPercent: -10, scale: 0.92, duration: 0.5 }, 0)
-        .to(".type", { yPercent: -24, opacity: 0, duration: 0.32 }, 0.15)
-        .to(
-          rack,
-          {
-            xPercent: mobile ? 0 : -50,
-            yPercent: mobile ? -51 : 4,
-            scale: mobile ? 1.12 : 1.36,
-            duration: 0.62,
-          },
-          0.1,
-        )
-        .to(".rail", { yPercent: 100, opacity: 0, duration: 0.18 }, 0.82);
-    }
     if ($(".rows.capabilities"))
       g.fromTo(
         ".rows.capabilities",
         { "--network": 0 },
         { "--network": 1, scrollTrigger: scrub(".rows.capabilities") },
       );
-    const frames = all(".frames article");
-    if (frames.length) {
-      mountStage(frames, ST, signal);
-    }
-    all(".chapter h2,footer h2,.next h3").forEach((el) =>
-      g.from(el, {
-        clipPath: "inset(0 100% 0 0)",
-        xPercent: -6,
-        scrollTrigger: scrub(el, "top 98%", "top 67%"),
-      }),
+    all(".chapter:not(.showhead .chapter) h2,footer h2,.next h3").forEach(
+      (el) =>
+        g.from(el, {
+          clipPath: "inset(0 100% 0 0)",
+          xPercent: -6,
+          scrollTrigger: scrub(el, "top 98%", "top 67%"),
+        }),
     );
     all(".intro p").forEach((el) =>
       g.from(el, {

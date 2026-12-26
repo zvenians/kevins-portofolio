@@ -15,79 +15,63 @@ fs.mkdirSync(out, { recursive: true });
           hasTouch: phone,
         };
       const p = await browser.newPage(options);
-      p.setDefaultTimeout(5500);
+      p.setDefaultTimeout(15000);
       const errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
       await p.goto(base + "/id");
-      await p.waitForSelector(".frames[data-active]");
+      await p.waitForSelector(".frames");
       const ids = await p
         .locator(".frames article")
         .evaluateAll((a) => a.map((e) => e.dataset.id));
       assert.equal(new Set(ids).size, 14);
-      const samples = Array.from({ length: 53 }, (_, i) => i / 4);
-      for (const [n, t] of [
-        ...samples,
-        ...samples.reverse(),
-        12,
-        2,
-        10,
+      const list = p.locator(".frames article");
+      assert.equal(await p.locator(".frames article:visible").count(), 14);
+      assert.equal(
+        await p.locator(".frames [inert],.frames [hidden]").count(),
         0,
-      ].entries()) {
-        await p.evaluate((t) => {
-          const st = ScrollTrigger.getAll().find((x) =>
-            x.trigger?.matches(".runway"),
-          );
-          scrollTo(0, st.start + ((st.end - st.start) * t) / 13);
-          ScrollTrigger.update();
-        }, t);
-        await p.waitForFunction(
-          ({ ids, t }) => {
-            const a = document.querySelector(".frames article:not([inert])");
-            return (
-              a &&
-              Math.abs(ids.indexOf(a.dataset.id) - t) <= 0.505 &&
-              a.querySelector("img").naturalWidth > 0
-            );
-          },
-          { ids, t },
-        );
-        const state = await p.evaluate(() => {
-          const frames = document.querySelector(".frames"),
-            all = [...frames.querySelectorAll("article:not([hidden])")],
-            a = frames.querySelector("article:not([inert])");
+      );
+      const bounds = await list.evaluateAll((rows) =>
+        rows.map((row) => {
+          const { top, bottom, left, right } = row.getBoundingClientRect();
+          const a = row.querySelector(".shot");
           return {
-            count: all.length,
-            aligned: all.every(e=>{
-              const r=e.querySelector(".shot").getBoundingClientRect(), other=a.querySelector(".shot").getBoundingClientRect();
-              return Math.abs(r.y-other.y)<1 && Math.abs(r.height-other.height)<1 && (innerWidth>700 || r.bottom<=a.querySelector("h3").getBoundingClientRect().top);
-            }),
-            opaque: all.every(
-              (e) =>
-                getComputedStyle(e).opacity === "1" &&
-                getComputedStyle(e.querySelector("img")).opacity === "1",
-            ),
-            captions: all.filter((e) => !e.querySelector(".caption").hidden)
-              .length,
+            top,
+            bottom,
+            left,
+            right,
             valid:
-              a.dataset.id === frames.dataset.active &&
-              a.querySelector(".shot").pathname.endsWith("/" + a.dataset.id) &&
-              a.querySelector(".caption h3 a").pathname ===
-                a.querySelector(".shot").pathname,
-            overflow: document.documentElement.scrollWidth - innerWidth,
+              a.pathname.endsWith("/" + row.dataset.id) &&
+              a.href === row.querySelector("h3 a").href,
           };
-        });
-        assert.ok(
-          state.count <= 2 && state.aligned &&
-            state.opaque &&
-            state.captions === 1 &&
-            state.valid &&
-            state.overflow <= 1,
-          JSON.stringify({ t, width, state }),
-        );
-        if (n < 53 && t % 1)
-          await p.screenshot({ path: out + "/" + width + "-" + n + ".jpg" });
+        }),
+      );
+      for (const [i, r] of bounds.entries()) {
+        assert.ok(r.valid && r.left >= 0 && r.right <= width + 1);
+        const prior = bounds[i - (phone ? 1 : 2)];
+        if (prior) assert.ok(prior.bottom <= r.top);
+        if (!phone && i % 2) assert.ok(bounds[i - 1].right <= r.left);
       }
-      console.log(width, "110 stage samples passed");
+      assert.equal(
+        await p
+          .locator(".frames")
+          .evaluate((e) => getComputedStyle(e).position),
+        "static",
+      );
+      for (const i of [...ids.keys(), ...Array.from(ids.keys()).reverse()]) {
+        const item = list.nth(i);
+        await item.scrollIntoViewIfNeeded();
+        await item.locator("img").evaluate((img) => img.decode());
+        assert.ok(
+          await item.evaluate(
+            (el) =>
+              el.getBoundingClientRect().top < innerHeight &&
+              el.getBoundingClientRect().bottom > 0,
+          ),
+        );
+        if ([0, 6, 13].includes(i))
+          await p.screenshot({ path: out + "/" + width + "-" + i + ".jpg" });
+      }
+      console.log(width, "14 in-flow projects passed in both directions");
       await p.goto(base + "/id/work/ypab-academic");
       await p.locator(".study .shot").click();
       await p.waitForSelector("dialog[open] img");

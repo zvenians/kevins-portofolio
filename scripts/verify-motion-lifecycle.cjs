@@ -20,7 +20,7 @@ fs.mkdirSync(dir, { recursive: true });
     });
     await p.goto(base + "/id");
     await p.waitForFunction(
-      () => window.Lenis && document.querySelector(".frames[data-active]"),
+      () => window.Lenis && document.querySelector(".frames"),
     );
     console.log(
       "motion and vendor transfer",
