@@ -221,5 +221,16 @@
       "HTML"
     ],
     "liveUrl": "https://rsa-palangkaraya.vercel.app"
+  },
+  {
+    "slug": "baraflow",
+    "name": "Baraflow",
+    "technologies": [
+      "JavaScript",
+      "WebAssembly",
+      "C",
+      "CSS"
+    ],
+    "liveUrl": "https://baraflow.vercel.app"
   }
 ]

@@ -28,6 +28,13 @@ export const genres = [
 ];
 // Audience and problem / interface decision / verified interaction
 const notes: Record<string, [number, string, string, string, string]> = {
+  baraflow: [
+    3,
+    "#f6c557",
+    "A 3D demo catalogue of four mining pumps.|Demo katalog 3D untuk empat model pompa tambang.|Catalogue de démonstration de quatre pompes minières en 3D.|Catálogo de demostración de cuatro bombas mineras en 3D.",
+    "Scroll to take the pump apart, then select a component to see what it does.|Gulir untuk membongkar pompa, lalu pilih komponen untuk melihat fungsinya.|Faites défiler pour démonter la pompe, puis sélectionnez une pièce pour découvrir son rôle.|Desplázate para desmontar la bomba y selecciona una pieza para conocer su función.",
+    "Compare flow rate, head and motor power using fictional product data.|Bandingkan debit, tinggi angkat, dan daya motor dengan data produk fiktif.|Comparez débit, hauteur de refoulement et puissance du moteur sur des données fictives.|Compara caudal, altura de elevación y potencia del motor con datos ficticios.",
+  ],
   "ksyncode-jemput": [
     4,
     "#a6def9",
@@ -184,6 +191,7 @@ const notes: Record<string, [number, string, string, string, string]> = {
   ],
 };
 const technical:Record<string,string>={
+  baraflow: "JavaScript connects scroll position to the 3D view. A C renderer runs in the browser via WebAssembly.|JavaScript mengatur tampilan 3D sesuai posisi gulir. Mesin render berbasis C berjalan di browser lewat WebAssembly.|JavaScript relie le défilement à la vue 3D. Le moteur de rendu en C fonctionne dans le navigateur via WebAssembly.|JavaScript vincula el desplazamiento con la vista 3D. El motor en C se ejecuta en el navegador mediante WebAssembly.",
   "ksyncode-jemput": "The fare simulator uses two linked selectors.|Simulasi tarif memakai dua pilihan yang saling terkait.|Deux menus liés déterminent le tarif.|Dos menús vinculados determinan la tarifa.",
   "ksyncode-thrift": "Category filters and price sorting share one catalogue.|Filter kategori dan urutan harga memakai katalog yang sama.|Un catalogue commun pour filtrer et trier par prix.|Un catálogo con filtros y orden por precio.",
   "ksyncode-rental": "The search form combines location, service and rental period.|Form pencarian menggabungkan lokasi, layanan, dan masa sewa.|La recherche combine lieu, service et durée.|La búsqueda combina lugar, servicio y duración.",

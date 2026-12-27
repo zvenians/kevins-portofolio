@@ -20,8 +20,10 @@ const projects = require("../vercel-site/curated/edition/index.json");
       await p.screenshot({path:out+"/"+width+".jpg"});
       assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       const cards=p.locator(".frames article:visible");
-      assert.equal(await cards.count(),20);
-      for (const item of projects.slice(-6)){
+      assert.equal(await cards.count(),21);
+      assert.equal(await cards.nth(4).getAttribute("data-id"), "baraflow");
+      assert.equal(await cards.nth(4).getAttribute("data-genre"), "3");
+      for (const item of projects.slice(-7)){
         const card=p.locator('.frames [data-id="'+item.slug+'"]');
         assert.equal(await card.locator('h3').innerText().then(t=>t.toLowerCase()),item.name.toLowerCase());
       }
@@ -42,7 +44,7 @@ const projects = require("../vercel-site/curated/edition/index.json");
       console.log(width,path,"filters passed");
       await p.close();
     }
-    for(const item of projects.slice(-6)){
+    for(const item of projects.slice(-7)){
       const res=await browser.newPage();
       await res.goto(base+'/id/work/'+item.slug);
       await res.waitForSelector('.study');
