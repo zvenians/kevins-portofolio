@@ -206,10 +206,11 @@ export function render(lang: string, path: string) {
   const featured = [...new Set([...priority, ...selection.map((p) => p.slug)])]
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is Entry => !!p);
-  const additions = projects.filter(p => [
+  const additions = [
+    "baraflow",
     "ksyncode-jemput", "ksyncode-thrift", "ksyncode-rental",
     "ksyncode-church", "konstruksiksyn", "rsa-palangkaraya",
-  ].includes(p.slug));
+  ].map(slug => projects.find(p => p.slug === slug)).filter((p): p is Entry => !!p);
   featured.splice(4, 0, ...additions.filter(p => !featured.includes(p)));
   const categories = ["All|Semua|Tous|Todos", ...genres].map((label, i) => {
     const count = featured.filter(p => !i || p.genre === i - 1).length;

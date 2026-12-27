@@ -85,7 +85,7 @@ const { chromium } = require("playwright"),
       t.at(-1),
       t.filter((v) => v > 33).length,
     );
-    assert.equal(await p.locator(".frames article:visible").count(), 20);
+    assert.equal(await p.locator(".frames article:visible").count(), 21);
     await ctx.close();
     assert.ok(t[Math.floor(t.length * 0.95)] <= 33);
   } finally {

@@ -29,7 +29,7 @@ const out = process.env.EVIDENCE_DIR || "artifacts/edition";
       await p.waitForTimeout(900);
       await shot("stack");
       const ids = await p.locator(".frames article").evaluateAll(a=>a.map(el=>el.dataset.id));
-      assert.equal(new Set(ids).size,20);
+      assert.equal(new Set(ids).size,21);
       assert.deepEqual(ids.slice(0,3),["project-konser","galilea-web-portal","pokdakan-raharja-mandiri"]);
       for (const depth of [2,1]) {
         const rear = p.locator('.panel[data-depth="'+depth+'"]');

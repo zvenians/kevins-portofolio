@@ -4260,5 +4260,121 @@
         }
       ]
     }
+  ],
+  "baraflow": [
+    {
+      "label": "1440",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://baraflow.vercel.app/",
+      "capturedAt": "2026-12-27T15:48:31.681505Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "e6dd050c117d512c0a6d37f60cdbe529e19c4dbc27f6b1323edf3c984022b025",
+      "variants": [
+        {
+          "file": "baraflow-edea24dbb1671e11.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10350,
+          "sha256": "edea24dbb1671e114784d93a775cc60fd2b4867024315de5b5ab78c7da305c7f"
+        },
+        {
+          "file": "baraflow-e28ff29c438daabf.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 28544,
+          "sha256": "e28ff29c438daabf275022e69ca35e375f68a96dbe1a81685b9555e537787d3c"
+        },
+        {
+          "file": "baraflow-9ad531723b5bdcf3.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 51948,
+          "sha256": "9ad531723b5bdcf3a255c23e4a3b84d5fd00abe432daae0b6d5f0159e48ccc80"
+        },
+        {
+          "file": "baraflow-5d50e299fd2f9bcf.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 92832,
+          "sha256": "5d50e299fd2f9bcf7d0df7fdaccc008024c6f6c4bb641ef116ca812cd5a0db42"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://baraflow.vercel.app/",
+      "capturedAt": "2026-12-27T15:48:28.863312Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "861cc025568caccb6d699fcf38a58b456e722ba9f9774e384939bb20c86a06c6",
+      "variants": [
+        {
+          "file": "baraflow-eaad56fcafefd593.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 25316,
+          "sha256": "eaad56fcafefd593416a92a92f8a445678ee79443367c5b84008e218baeb55e9"
+        },
+        {
+          "file": "baraflow-5e31eeba2b67b559.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 32768,
+          "sha256": "5e31eeba2b67b559996ff1393fde2effcf7ff5ef53023b25adcca422cff04503"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://baraflow.vercel.app/",
+      "capturedAt": "2026-12-27T15:48:28.212601Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "8083150d89b9ab95306ab52387c59f0a39a54b46fe1a8dfdeeff727c39e98279",
+      "variants": [
+        {
+          "file": "baraflow-2d15f985252cb555.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 15646,
+          "sha256": "2d15f985252cb555a443f9cc61695de6184e108ea6c3d63291099a9fd1a5ee55"
+        },
+        {
+          "file": "baraflow-5e8220fee71e2320.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 41876,
+          "sha256": "5e8220fee71e232091d6d09ea20c1417e6181d9ef86bd74771872ad6b7dce69e"
+        },
+        {
+          "file": "baraflow-eac7231c3e02e47f.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 53408,
+          "sha256": "eac7231c3e02e47f2058479ec6c6df7c80cf6f9847e9f6dc2eb2d6ea61eaadaa"
+        }
+      ]
+    }
   ]
 }
