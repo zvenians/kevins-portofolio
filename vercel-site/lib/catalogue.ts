@@ -21,9 +21,55 @@ export const genres = [
   "Education|Pendidikan|Éducation|Educación",
   "Operations|Operasional|Opérations|Operaciones",
   "Commerce|Niaga|Commerce|Comercio",
+  "Transport|Transportasi|Transport|Transporte",
+  "Healthcare|Kesehatan|Santé|Salud",
+  "Community|Komunitas|Communauté|Comunidad",
+  "Architecture|Arsitektur|Architecture|Arquitectura",
 ];
 // Audience and problem / interface decision / verified interaction
 const notes: Record<string, [number, string, string, string, string]> = {
+  "ksyncode-jemput": [
+    4,
+    "#a6def9",
+    "School pickups in Balikpapan.|Antar jemput sekolah di Balikpapan.|Trajets scolaires à Balikpapan.|Transporte escolar en Balikpapan.",
+    "Pair each pickup area with a school.|Pasangkan area jemput dengan sekolah tujuan.|Associer quartier et école.|Combinar barrio y escuela.",
+    "Check the estimated fare before booking.|Cek perkiraan tarif sebelum memesan.|Estimer le tarif avant de réserver.|Consultar la tarifa antes de reservar.",
+  ],
+  "ksyncode-thrift": [
+    3,
+    "#f2c5af",
+    "Vintage streetwear sold by the piece.|Koleksi streetwear vintage satuan.|Sélection de streetwear vintage à la pièce.|Moda urbana vintage por pieza.",
+    "Show size and condition beside each price.|Tampilkan ukuran dan kondisi di dekat harga.|Afficher taille et état près du prix.|Mostrar talla y estado junto al precio.",
+    "Browse a look and find each item.|Lihat satu gaya dan telusuri tiap itemnya.|Retrouver les pièces de chaque tenue.|Encontrar las prendas de cada conjunto.",
+  ],
+  "ksyncode-rental": [
+    4,
+    "#e9b990",
+    "Car rental with or without a driver.|Sewa mobil dengan sopir atau lepas kunci.|Location de voitures avec ou sans chauffeur.|Alquiler de coches con o sin conductor.",
+    "Put pickup location and dates next to the car.|Letakkan lokasi dan tanggal sewa di samping mobil.|Réunir lieu et dates près du véhicule.|Mostrar lugar y fechas junto al coche.",
+    "Compare seats, transmission and daily rates.|Bandingkan kapasitas, transmisi, dan tarif harian.|Comparer places, boîte et tarif journalier.|Comparar plazas, cambio y tarifa diaria.",
+  ],
+  "ksyncode-church": [
+    6,
+    "#ebd5bc",
+    "A guide for first-time visitors.|Panduan untuk yang baru pertama kali ke gereja.|Guide pour une première visite.|Guía para la primera visita.",
+    "Lead with the next service and location.|Tampilkan jadwal ibadah terdekat dan lokasinya.|Afficher le prochain culte et son adresse.|Mostrar el próximo culto y su ubicación.",
+    "Plan a visit or find the online service.|Rencanakan kunjungan atau cari ibadah daring.|Préparer une visite ou suivre le culte en ligne.|Planificar la visita o ver el culto en línea.",
+  ],
+  "konstruksiksyn": [
+    7,
+    "#d9c6ae",
+    "Residential design and construction in East Kalimantan.|Desain dan pembangunan rumah di Kalimantan Timur.|Conception et construction à Kalimantan Est.|Diseño y construcción en Kalimantan Oriental.",
+    "Pair each house with its floor area and style.|Sandingkan foto rumah dengan luas dan gaya desainnya.|Associer surface et style à chaque maison.|Mostrar superficie y estilo de cada casa.",
+    "Explore a project or open the 3D studio.|Jelajahi proyek atau buka studio 3D.|Explorer un projet ou ouvrir le studio 3D.|Explorar un proyecto o abrir el estudio 3D.",
+  ],
+  "rsa-palangkaraya": [
+    5,
+    "#b9dce3",
+    "Hospital visit planner with sample schedules.|Simulasi kunjungan rumah sakit dengan jadwal contoh.|Simulation de visite avec horaires fictifs.|Simulación de visita con horarios ficticios.",
+    "Connect doctor search with clinic schedules.|Hubungkan pencarian dokter dengan jadwal poli.|Relier recherche de médecins et horaires.|Vincular la búsqueda médica con los horarios.",
+    "Find a clinic and plan a sample visit.|Cari poli dan susun contoh rencana kunjungan.|Trouver un service et simuler une visite.|Buscar una especialidad y simular una visita.",
+  ],
   "project-konser": [
     0,
     "#eeddb0",
@@ -53,7 +99,7 @@ const notes: Record<string, [number, string, string, string, string]> = {
     "Compare both campuses and open admissions in two languages.|Bandingkan kedua kampus dan buka informasi pendaftaran dalam dua bahasa.|Comparer deux écoles et consulter les admissions en deux langues.|Comparar dos centros y consultar admisiones en dos idiomas.",
   ],
   "home-care": [
-    2,
+    5,
     "#f0b9bc",
     "Families looking for care at home.|Keluarga mencari perawatan di rumah.|Trouver des soins à domicile.|Buscar atención domiciliaria.",
     "Connect service information to a booking flow.|Hubungkan informasi layanan ke alur pemesanan.|Relier les soins à la réservation.|Vincular servicios y reservas.",
@@ -102,7 +148,7 @@ const notes: Record<string, [number, string, string, string, string]> = {
     "Review primary and secondary programmes alongside fees.|Tinjau program SD hingga SMA beserta biaya.|Consulter les cycles et les frais de scolarité.|Consultar programas y costes escolares.",
   ],
   "galilea-web-portal": [
-    0,
+    6,
     "#acd5a7",
     "Worshippers need songs and schedules.|Jemaat memerlukan lagu dan jadwal ibadah.|Retrouver chants et horaires.|Encontrar cantos y horarios.",
     "Put a hymn reader next to worship information.|Tempatkan pembaca lagu di dekat informasi ibadah.|Relier recueil de chants et programme.|Vincular himnario y programa.",
@@ -138,6 +184,12 @@ const notes: Record<string, [number, string, string, string, string]> = {
   ],
 };
 const technical:Record<string,string>={
+  "ksyncode-jemput": "The fare simulator uses two linked selectors.|Simulasi tarif memakai dua pilihan yang saling terkait.|Deux menus liés déterminent le tarif.|Dos menús vinculados determinan la tarifa.",
+  "ksyncode-thrift": "Category filters and price sorting share one catalogue.|Filter kategori dan urutan harga memakai katalog yang sama.|Un catalogue commun pour filtrer et trier par prix.|Un catálogo con filtros y orden por precio.",
+  "ksyncode-rental": "The search form combines location, service and rental period.|Form pencarian menggabungkan lokasi, layanan, dan masa sewa.|La recherche combine lieu, service et durée.|La búsqueda combina lugar, servicio y duración.",
+  "ksyncode-church": "The weekly agenda groups events by activity.|Agenda mingguan mengelompokkan acara berdasarkan jenis kegiatan.|Le calendrier classe les rendez-vous par activité.|La agenda semanal agrupa eventos por actividad.",
+  "konstruksiksyn": "The 3D studio uses Three.js.|Studio 3D menggunakan Three.js.|Le studio 3D utilise Three.js.|El estudio 3D usa Three.js.",
+  "rsa-palangkaraya": "A persistent notice identifies the simulation.|Penanda simulasi membedakan data contoh dari jadwal resmi.|Un bandeau identifie les données fictives.|Un aviso identifica los datos de ejemplo.",
   "project-konser": "PostgreSQL isolates demo orders. Stock checks precede finance review and ticket issuance.|PostgreSQL memisahkan pesanan demo. Pemeriksaan stok mendahului tinjauan keuangan dan penerbitan tiket.|PostgreSQL isole les commandes de démonstration. Le contrôle du stock précède la validation et l’émission.|PostgreSQL aísla pedidos de prueba. Se verifica el stock antes de validar y emitir entradas.",
   "naomi-rouli": "IntersectionObserver tracks chapters. Pointer capture keeps the photo rail responsive during a drag.|IntersectionObserver melacak bab. Pointer capture menjaga respons galeri saat digeser.|IntersectionObserver suit les chapitres. La capture du pointeur maintient le défilement des photos.|IntersectionObserver sigue capítulos. La captura del puntero mantiene el arrastre de fotos.",
   "digital-wedding-invitation": "React and Motion sequence the invitation. Verification and RSVP use simulated data.|React dan Motion mengatur adegan undangan. Verifikasi dan konfirmasi kehadiran memakai data simulasi.|React et Motion orchestrent l’invitation. Vérification et réponse sont simulées.|React y Motion coordinan la invitación. Verificación y confirmación son simuladas.",

@@ -163,5 +163,63 @@
       "JavaScript"
     ],
     "liveUrl": "https://sekolahadventbalikpapan.vercel.app/spmb/"
+  },
+  {
+    "slug": "ksyncode-jemput",
+    "name": "ksyncode Antar Jemput",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-jemput.vercel.app"
+  },
+  {
+    "slug": "ksyncode-thrift",
+    "name": "ksyncode Thrift",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-thrift.vercel.app"
+  },
+  {
+    "slug": "ksyncode-rental",
+    "name": "ksyncode Rental",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-rental.vercel.app"
+  },
+  {
+    "slug": "ksyncode-church",
+    "name": "ksyncode Church",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-church.vercel.app"
+  },
+  {
+    "slug": "konstruksiksyn",
+    "name": "ksyncode Design & Build",
+    "technologies": [
+      "Three.js",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://konstruksiksyn.vercel.app"
+  },
+  {
+    "slug": "rsa-palangkaraya",
+    "name": "RSA Palangka Raya",
+    "technologies": [
+      "HTML"
+    ],
+    "liveUrl": "https://rsa-palangkaraya.vercel.app"
   }
 ]
