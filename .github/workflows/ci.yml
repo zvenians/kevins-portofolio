@@ -105,6 +105,7 @@ jobs:
           node scripts/verify-edition.cjs
           node scripts/verify-project-bridge.cjs
           node scripts/verify-journey.cjs
+          node scripts/verify-site-categories.cjs
           node scripts/verify-hero-lock.cjs
           node scripts/verify-studio.cjs
           FOLIO_BASE_URL=http://localhost:3000 node scripts/verify-data-lab.cjs

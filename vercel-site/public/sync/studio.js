@@ -143,6 +143,7 @@ function swap(fn, image) {
 }
 const snap = () => ({
   y: scrollY,
+  category: $("[data-category][aria-pressed=true]")?.dataset.category,
   active: read("active"),
   view: read("view"),
   query: $(".tools input")?.value,
@@ -403,6 +404,21 @@ function mount() {
       btn.disabled = false;
     }
   });
+  const filters = $(".site-filters");
+  if (filters) {
+    const buttons = all("[data-category]", filters);
+    const cards = all(".frames article");
+    const select = (category) => {
+      for (const button of buttons)
+        button.setAttribute("aria-pressed", String(button.dataset.category === category));
+      for (const card of cards)
+        card.hidden = !!category && category !== card.dataset.genre;
+    };
+    for (const button of buttons)
+      on(button, "click", () => select(button.dataset.category));
+    if (returnState?.category) select(returnState.category);
+    filters.hidden = false;
+  }
   if ($(".collection")) collection(on);
   if ($("dialog")) gallery(on);
   return refresh();

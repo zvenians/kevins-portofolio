@@ -3564,5 +3564,701 @@
         }
       ]
     }
+  ],
+  "ksyncode-jemput": [
+    {
+      "label": "1440",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-jemput.vercel.app/",
+      "capturedAt": "2026-12-27T12:07:47.850188Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "758c6554d18e91fff008909b07e19d3d9e29ce22630fb46a60db14122bc6a961",
+      "variants": [
+        {
+          "file": "ksyncode-jemput-d173c8364ecc07f0.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 17090,
+          "sha256": "d173c8364ecc07f07abad5da126c19fbfc1c029b8ad1b95b8736bdb2452a888e"
+        },
+        {
+          "file": "ksyncode-jemput-e58fa1853a54f67d.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 53654,
+          "sha256": "e58fa1853a54f67df54098257d4f399902d67f6438537cf996d9262cc95aafa1"
+        },
+        {
+          "file": "ksyncode-jemput-61d61df79294e868.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 97292,
+          "sha256": "61d61df79294e868690bc3dc9d7266ad8ffc81808e9db38c39221bd46f07e705"
+        },
+        {
+          "file": "ksyncode-jemput-aa93f3e747e89266.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 170612,
+          "sha256": "aa93f3e747e89266e879a9303444e9f4e943ea8828e4cb2777157579e6982715"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-jemput.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:02.696972Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "2db31a65746e6ad7dfd46f6ae5b531b2b7941a5973e35d2f41847fbc938282db",
+      "variants": [
+        {
+          "file": "ksyncode-jemput-2829ac6af3eb2f53.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 38432,
+          "sha256": "2829ac6af3eb2f53ce41686d5098b9af7e36eeed7180a096e39a3a799bd5bf29"
+        },
+        {
+          "file": "ksyncode-jemput-fd2b10704ee6fbc3.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 51754,
+          "sha256": "fd2b10704ee6fbc39a9abf92e934635b79ae4ab6d9e8adafd79e85fc85ed4c43"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-jemput.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:17.080371Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "57ea4ee628d6f4427fbd5f442c70789756bbde068ac852b34f097358d7373600",
+      "variants": [
+        {
+          "file": "ksyncode-jemput-b3005c91d0b28a1b.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 26868,
+          "sha256": "b3005c91d0b28a1b5edfcbeef26c79189c1f04b340b13dfb0ce9b4703979379f"
+        },
+        {
+          "file": "ksyncode-jemput-172bba1d82201f16.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 77670,
+          "sha256": "172bba1d82201f164492441347909049f0e2fd813fb1692e2d32132426429681"
+        },
+        {
+          "file": "ksyncode-jemput-c534a3bb706a2c63.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 101088,
+          "sha256": "c534a3bb706a2c63dbf993658ffa0ccfa734f75b151c655ff15d124798822d97"
+        }
+      ]
+    }
+  ],
+  "ksyncode-thrift": [
+    {
+      "label": "1440",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-thrift.vercel.app/",
+      "capturedAt": "2026-12-27T12:07:47.232264Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "cd51249bc4987d8adcb03ccef46f876f6342685852196257b71e3008c6bae99b",
+      "variants": [
+        {
+          "file": "ksyncode-thrift-4fd528f77d1e4780.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 12314,
+          "sha256": "4fd528f77d1e478003cc7c8c8a4c1ee7de05282e80d97ce9c9c7da71995e0dee"
+        },
+        {
+          "file": "ksyncode-thrift-14d495d9e78e9ffa.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 32114,
+          "sha256": "14d495d9e78e9ffa81ecc0d0ffc5c81e5f03653f6f8e2e5b677800b81355a5e8"
+        },
+        {
+          "file": "ksyncode-thrift-58a13ff1080acabd.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 57756,
+          "sha256": "58a13ff1080acabd77d3d418de8cfe422b5f5971438fa808067944c8c50d172f"
+        },
+        {
+          "file": "ksyncode-thrift-cdfe2e18ab86ac45.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 103572,
+          "sha256": "cdfe2e18ab86ac4584d729d40a75c563faad759511c4eb312d2d5d090de25318"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-thrift.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:02.346628Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "999b7674dedf0f49b93fceac1b2a2007ef3547c185f3ff0e4aa8dcc382c4fc80",
+      "variants": [
+        {
+          "file": "ksyncode-thrift-f1d8745fcd9cd5ca.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 35350,
+          "sha256": "f1d8745fcd9cd5ca19a97d3c570f910cfb4d7358233859ac5da304c030306f72"
+        },
+        {
+          "file": "ksyncode-thrift-9d33a22d80833b11.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 48294,
+          "sha256": "9d33a22d80833b11be27645b492352cbc7ae79569c6fc8faead1d70ba91cf03c"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-thrift.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:15.232454Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "b74d2d29d6ef150746410a084e40379e0487f89ba4df96130a8e40a9aecd1788",
+      "variants": [
+        {
+          "file": "ksyncode-thrift-ca4bab1d04178e30.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 23942,
+          "sha256": "ca4bab1d04178e30688bb566dcfe0bd65f3d3c9527e4db51590e37fd204cf452"
+        },
+        {
+          "file": "ksyncode-thrift-bdb08d5209ec5fc4.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 68516,
+          "sha256": "bdb08d5209ec5fc4c9636118b67869f206e4f6a5b45a18afca4fd95378eeb177"
+        },
+        {
+          "file": "ksyncode-thrift-5d0e5384efa707c0.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 89362,
+          "sha256": "5d0e5384efa707c062857f728fed7d80a0956c6ce13c068afc1c77b4f990b609"
+        }
+      ]
+    }
+  ],
+  "ksyncode-rental": [
+    {
+      "label": "1440",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-rental.vercel.app/",
+      "capturedAt": "2026-12-27T12:07:47.093822Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "69de95657d48a8e7b3dfed1df7a070568addb34a4ff73a220e1d1bf06b8f908f",
+      "variants": [
+        {
+          "file": "ksyncode-rental-bc07e6a6bae54050.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 9296,
+          "sha256": "bc07e6a6bae540504d8f9731188739224ef2ddce3b9178f42269d419b28e63ec"
+        },
+        {
+          "file": "ksyncode-rental-0ce6a767f5dfbbc5.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 25244,
+          "sha256": "0ce6a767f5dfbbc5deb8013eb3b36387cf808b853dffa687b66df38d9329131f"
+        },
+        {
+          "file": "ksyncode-rental-8a0998be0e7b2371.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 46158,
+          "sha256": "8a0998be0e7b2371761c9716d4f475a7e00a66de5d2bfb727a57d7b8f8e67514"
+        },
+        {
+          "file": "ksyncode-rental-6ddcaed5dcf6feb3.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 83854,
+          "sha256": "6ddcaed5dcf6feb3bee05403fdc751576a257d1b4e69556fc5e0d1a96e9bda78"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-rental.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:02.441194Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "fd0922b8f8281b88ccb4b7516b1aa5caf57c320d7659dff193b3d11725312907",
+      "variants": [
+        {
+          "file": "ksyncode-rental-78539ad45bb348c0.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 24428,
+          "sha256": "78539ad45bb348c0d0450d1a41d223c5abd6bb77572a8e956f720f79929d8dd7"
+        },
+        {
+          "file": "ksyncode-rental-9b7e5edab4671906.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 31340,
+          "sha256": "9b7e5edab4671906ddbcb4e539f090e1d1b7a9f543d93a2439f3eb0892d2a614"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-rental.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:25.307511Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "7484de4262b8838e379d2082de94bfa3be7247274f9ac444155d9368dfa48f7b",
+      "variants": [
+        {
+          "file": "ksyncode-rental-8b2d2fb6b4b452da.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 15912,
+          "sha256": "8b2d2fb6b4b452dabb07afa4c4df062f8e5f082e27672b0ae3f34dc445f5a540"
+        },
+        {
+          "file": "ksyncode-rental-c95f99c43961d2e1.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 41380,
+          "sha256": "c95f99c43961d2e13ceb4f6ce8653c00c36a58925ef18c3650c0c4506fb0e0d9"
+        },
+        {
+          "file": "ksyncode-rental-0afcc080c16e68e7.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 52772,
+          "sha256": "0afcc080c16e68e7cff45be2fa2bb3162a30ce9ad019f688205022b40c55757f"
+        }
+      ]
+    }
+  ],
+  "ksyncode-church": [
+    {
+      "label": "1440",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-church.vercel.app/",
+      "capturedAt": "2026-12-27T12:07:55.134748Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "b6f6fd70e2537e2a80326d9ed286c59f5121231e49a4ac1c712b3cd6ae26f3c0",
+      "variants": [
+        {
+          "file": "ksyncode-church-b4d57817d37f5dc0.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8350,
+          "sha256": "b4d57817d37f5dc03e23106673db21d88d359d3945cd3c68a8d39fc95f6c4502"
+        },
+        {
+          "file": "ksyncode-church-e67a438e8c81492e.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 20344,
+          "sha256": "e67a438e8c81492e0d1a30dd714c15e728d4066be20b388a266b95c8af22e3a6"
+        },
+        {
+          "file": "ksyncode-church-a1da7a72d96fe241.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 34100,
+          "sha256": "a1da7a72d96fe24156f84e950dc0d752697d4ec3f137ccb420b169f1a9649455"
+        },
+        {
+          "file": "ksyncode-church-805058c80f8e092f.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 57194,
+          "sha256": "805058c80f8e092f4a855d460d11cfcc374c55a65d5cb97e0b981e7c79564912"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-church.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:07.702743Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "0dd03621844f5049052228a939adfca14e33e9c4041d3b1a3d23f8a16f9ae7ba",
+      "variants": [
+        {
+          "file": "ksyncode-church-4ad21f299a228ef9.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 21938,
+          "sha256": "4ad21f299a228ef91c6a8c591ad518b7a529b2ad65a6d45aea291ec75cfd4c81"
+        },
+        {
+          "file": "ksyncode-church-525835e32a133ebc.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 27888,
+          "sha256": "525835e32a133ebc848f3caa03b92033c63e2a51eb3034b45117bfa902a4a6c9"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-church.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:31.357830Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "c12d428d110e29ca75369c1d4ee5170671ad2efb576143c68190b5fb0a0afc8e",
+      "variants": [
+        {
+          "file": "ksyncode-church-132ac2b1302290a8.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 14230,
+          "sha256": "132ac2b1302290a8108d512a4044621169df9af26c0de26c956194dad3260df0"
+        },
+        {
+          "file": "ksyncode-church-9fb2afd8f71fa467.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 46184,
+          "sha256": "9fb2afd8f71fa467233cbe465fdea7d5b1b57ef85bf2f0bbfe9065be19768aa1"
+        },
+        {
+          "file": "ksyncode-church-8de158deb3df4ca7.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 70498,
+          "sha256": "8de158deb3df4ca7cebcbe0c27ecd00514ee6f3d581f5b84e494047f1c014832"
+        }
+      ]
+    }
+  ],
+  "konstruksiksyn": [
+    {
+      "label": "1440",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://konstruksiksyn.vercel.app/",
+      "capturedAt": "2026-12-27T12:07:53.430566Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "159f2ac548ca524e61346b635417302359cbfaca02da5e674ad1f9d333a6a762",
+      "variants": [
+        {
+          "file": "konstruksiksyn-506c21c1e0ebde5c.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 13856,
+          "sha256": "506c21c1e0ebde5c52f17e24b3aa25be615b8b9df76cda6ade8fc7cf98b7fdf2"
+        },
+        {
+          "file": "konstruksiksyn-255d5ca74a64c299.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 40876,
+          "sha256": "255d5ca74a64c29940e124ddfab56072871c34b947f7fbc8e7d54f442655a2dd"
+        },
+        {
+          "file": "konstruksiksyn-871d5d65d6d9e624.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 70984,
+          "sha256": "871d5d65d6d9e6242b8a1aa49c1710055ddc0fd320fbd078942df59b47ef3507"
+        },
+        {
+          "file": "konstruksiksyn-8ac421d1815cab9d.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 117216,
+          "sha256": "8ac421d1815cab9dcc0d6b7421707d797c3fb582a2d0d23bb77e976d9cdb9d53"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://konstruksiksyn.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:08.724344Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "23d86ba41a09725b7aeb375ba65deaee26212369e284029a8d0f3ef5ee6524a0",
+      "variants": [
+        {
+          "file": "konstruksiksyn-8c584a0daf5c4b44.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 22322,
+          "sha256": "8c584a0daf5c4b44a89494ba812391a5fabc58380cba98cc8f25d63bc6a309cd"
+        },
+        {
+          "file": "konstruksiksyn-42d3b8154cc60f44.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 28802,
+          "sha256": "42d3b8154cc60f44ebd643b1c197ff24ee50230cde803cc0703ad9c7f7dc456c"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://konstruksiksyn.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:30.474684Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "ea87e50185177b3519a78572f14ebe7969cb0993b27821b6523fc6c02c1bfed3",
+      "variants": [
+        {
+          "file": "konstruksiksyn-e10ecfc9e65a932c.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 20394,
+          "sha256": "e10ecfc9e65a932c3dd2e659736556d5e9074788ed4aaa0a2bf6c221f030d7d7"
+        },
+        {
+          "file": "konstruksiksyn-806ae5df6ed9b92a.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 50132,
+          "sha256": "806ae5df6ed9b92af816000cd7dcdad1c7d6efd03e18e744fa8f8bb688f93145"
+        },
+        {
+          "file": "konstruksiksyn-9cf979a56e1b1b9d.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 62672,
+          "sha256": "9cf979a56e1b1b9dc5f21620ac628e3b37b553e172f0e421234a1c55525b48cb"
+        }
+      ]
+    }
+  ],
+  "rsa-palangkaraya": [
+    {
+      "label": "1440",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://rsa-palangkaraya.vercel.app/",
+      "capturedAt": "2026-12-27T12:07:57.229824Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "3b3cbdd1bb2a1c6ec4d3f814c1a57f8aad4d9595db20110055a78c26d22c0daa",
+      "variants": [
+        {
+          "file": "rsa-palangkaraya-df290101d8783512.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 9640,
+          "sha256": "df290101d8783512f84258bf274f49f5002a3ce6c123d144c231b7c2dfbda458"
+        },
+        {
+          "file": "rsa-palangkaraya-c97237b08426c826.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 28026,
+          "sha256": "c97237b08426c82642048adfa75ad1ea9bacc25ec6d65967d9dd466bc17a445c"
+        },
+        {
+          "file": "rsa-palangkaraya-be8cdfcda7a8f5d0.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 50422,
+          "sha256": "be8cdfcda7a8f5d07b9d67e86b3c53f51280d92bfc8940f55800976631301a7d"
+        },
+        {
+          "file": "rsa-palangkaraya-b6e415a2c5db897e.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 85618,
+          "sha256": "b6e415a2c5db897e07bcc1a68f8f7342a2edb9e1e842eb2683b9e9621bef9654"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://rsa-palangkaraya.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:10.145262Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "3273f2949efc74ad5b17906ecfda11205f94a35f12bb42091a678a4c3b666bac",
+      "variants": [
+        {
+          "file": "rsa-palangkaraya-aeb7d5d994586d56.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 32434,
+          "sha256": "aeb7d5d994586d56b23b6ab91a4e0febfa567a27493b48f5c2b921aba5a230a0"
+        },
+        {
+          "file": "rsa-palangkaraya-f605ba261d93bae0.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 41242,
+          "sha256": "f605ba261d93bae0d2c45bd761672de88a9ae631dc6d26a7432aceecac5a50e4"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-27",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://rsa-palangkaraya.vercel.app/",
+      "capturedAt": "2026-12-27T12:08:30.628659Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "f9021cbeb82b38121f46577730d265b0b3b8050a3c2f26c5b16f05081eb990b9",
+      "variants": [
+        {
+          "file": "rsa-palangkaraya-8408f050fce38cba.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 20016,
+          "sha256": "8408f050fce38cbadd2e5dc2cb74d8e456b65a2b332905ddd8084144c4960897"
+        },
+        {
+          "file": "rsa-palangkaraya-614553b33891f282.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 53610,
+          "sha256": "614553b33891f28276f2e97117ee39eb4c4757dbe6111aa36da9856ce936baef"
+        },
+        {
+          "file": "rsa-palangkaraya-ab640de0abc8cc16.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 67426,
+          "sha256": "ab640de0abc8cc16b723b0358e6261635012791da6f1c320a84f5817f05d3a74"
+        }
+      ]
+    }
   ]
 }

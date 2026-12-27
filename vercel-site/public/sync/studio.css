@@ -2241,3 +2241,27 @@ body:has(.directory:not([hidden])) .menu:after {
 @media(prefers-reduced-motion:reduce){
   .frames .shot img,.hero .rack .panel img {transition:none;transform:none!important}
 }
+
+.site-filters:not([hidden]) {
+  display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+  border-block:1px solid #8da69c44;padding-block:12px;margin-bottom:clamp(26px,3vw,54px);
+}
+.site-filters button {
+  display:inline-flex;align-items:center;gap:7px;min-height:44px;
+  padding:0 12px;border-radius:24px;color:inherit;font-size:clamp(14px,1vw,18px);
+  transition:background-color .18s,color .18s;
+}
+.site-filters span {font: .76em monospace;opacity:.78}
+.site-filters button:focus-visible {outline:2px solid var(--lime);outline-offset:2px}
+@media (hover:hover) {
+  .site-filters button:hover {background:#88aa9926}
+}
+.site-filters button[aria-pressed=true] {background:var(--lime);color:#081710}
+.frames article[hidden] {display:none}
+@media(max-width:760px) {
+  .site-filters:not([hidden]) {gap:2px 3px}
+  .site-filters button {padding:0 8px;gap:5px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-filters button {transition:none}
+}
