@@ -6,5 +6,5 @@ export function canonicalOrigin() {
       if (url.protocol==='https:' && !url.username && !url.password) return url.origin;
     } catch { /* Fall back to the project's public URL. */ }
   }
-  return 'https://kevins-porfolio.my.id';
+  return 'https://ksyncode.site';
 }

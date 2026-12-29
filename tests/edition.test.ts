@@ -5,13 +5,32 @@ import { languages, projects, routes } from "../vercel-site/lib/catalogue";
 import { render } from "../vercel-site/lib/edition";
 
 describe("ksyncode publication", () => {
+  it("shares the homepage screenshot in all languages and preserves project previews", () => {
+    for (const lang of languages) {
+      const html = render(lang, "home");
+      const image = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+      expect(image).toMatch(/^https:\/\/.+\/sync\/home-[a-f0-9]{16}\.png$/);
+      expect(html).toContain(`<meta name="twitter:image" content="${image}">`);
+      const path = new URL(image!).pathname;
+      const bytes = readFileSync("vercel-site/public" + path);
+      expect(path).toContain(createHash("sha256").update(bytes).digest("hex").slice(0, 16));
+      expect(bytes.toString("ascii", 1, 4)).toBe("PNG");
+      expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
+      expect(html).toContain('property="og:image:width" content="1200"');
+      expect(html).toContain('property="og:image:height" content="630"');
+      const project = projects[0];
+      const detail = render(lang, "work/" + project.slug);
+      expect(detail).toContain("/project-shots/" + project.gallery[0].variants.at(-1)!.file);
+      expect(detail).not.toContain(path);
+    }
+  });
   it("ships independent localized HTML without owner payloads", () => {
     for (const lang of languages)
       for (const route of routes) {
         const html = render(lang, route);
         expect(html).toContain('<html lang="' + lang + '">');
         expect(html).toContain("ksyncode");
-        expect(html.replaceAll("kevins-porfolio.my.id", "")).not.toMatch(
+        expect(html).not.toMatch(
           /kevin|simatupang|github\.com|script\.google|\/resume|undefined|@type":"Person/i,
         );
         expect(html.match(/<h1>/g)).toHaveLength(1);
