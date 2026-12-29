@@ -3,6 +3,7 @@ import { projects, languages, genres, demos, type Entry } from "./catalogue";
 import { services, stack, processSteps } from "./chapters";
 import { escapeHtml as e } from "./content";
 import { canonicalOrigin } from "./site-origin";
+import { homeShareImage } from "./share-image";
 
 const labels: Record<string, string> = {
   home: "ksyncode",
@@ -42,7 +43,14 @@ export function render(lang: string, path: string) {
   const canonical = canonicalOrigin() + u(path);
   const social =
     canonicalOrigin() +
-    (item ? "/project-shots/" + item.gallery[0].variants.at(-1)!.file : "/og");
+    (item ? "/project-shots/" + item.gallery[0].variants.at(-1)!.file : homeShareImage);
+  const imageAlt = item
+    ? e(item.name)
+    : t("ksyncode homepage|Beranda ksyncode|Accueil de ksyncode|Inicio de ksyncode") +
+      " — Beyond the Interface, Symphony of Faith";
+  const imageMeta = item
+    ? ""
+    : '<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">';
   const org = {
     "@type": "Organization",
     name: "ksyncode",
@@ -262,5 +270,5 @@ export function render(lang: string, path: string) {
               } as Record<string, string>
             )[page]
           }`;
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">${languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${canonicalOrigin() + url(l, path)}">`).join("")}<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:image" content="${social}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${social}"><meta name="theme-color" content="#f2f1e9"><link rel="icon" href="/sync/emerald-64.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sync/studio.css?v=8"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="module" src="/sync/studio.js?v=8"></script></head><body><a class="skip" href="#content">${t("Skip to content|Ke konten|Aller au contenu|Ir al contenido")}</a><div id="progress"></div><header><a class="brand" href="${u("home")}">${logo}</a><nav>${nav()}<a href="${u("contact")}">${t(labels.contact)} ↗</a></nav><select aria-label="${t("Language|Bahasa|Langue|Idioma")}">${languages.map((l) => `<option value="${url(l, path)}" ${lang === l ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button class="menu" aria-expanded="false">Menu</button></header><aside hidden class="directory"><nav>${nav(true)}</nav><figure></figure></aside><div id="bridge" aria-hidden="true"></div><main tabindex="-1" id="content" class="${page}${item ? " case" : ""}">${body}</main><footer>${page === "contact" ? "" : `<h2>${t("Have something in mind?|Punya ide?|Un projet en tête ?|¿Tienes una idea?")}</h2>${cta("contact", start)}`}<nav>${nav(true)}<a href="https://wa.me/6287810933977" rel="noopener noreferrer">WhatsApp ↗</a><button data-motion>${t("Motion|Gerak|Mouvement|Movimiento")}</button></nav><a class="brand" href="${u("home")}">${logo.replace("52px", "20vw")}</a></footer></body></html>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">${languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${canonicalOrigin() + url(l, path)}">`).join("")}<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="ksyncode"><meta property="og:image" content="${social}">${imageMeta}<meta property="og:image:alt" content="${imageAlt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${social}"><meta name="twitter:image:alt" content="${imageAlt}"><meta name="theme-color" content="#f2f1e9"><link rel="icon" href="/sync/emerald-64.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sync/studio.css?v=8"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="module" src="/sync/studio.js?v=8"></script></head><body><a class="skip" href="#content">${t("Skip to content|Ke konten|Aller au contenu|Ir al contenido")}</a><div id="progress"></div><header><a class="brand" href="${u("home")}">${logo}</a><nav>${nav()}<a href="${u("contact")}">${t(labels.contact)} ↗</a></nav><select aria-label="${t("Language|Bahasa|Langue|Idioma")}">${languages.map((l) => `<option value="${url(l, path)}" ${lang === l ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button class="menu" aria-expanded="false">Menu</button></header><aside hidden class="directory"><nav>${nav(true)}</nav><figure></figure></aside><div id="bridge" aria-hidden="true"></div><main tabindex="-1" id="content" class="${page}${item ? " case" : ""}">${body}</main><footer>${page === "contact" ? "" : `<h2>${t("Have something in mind?|Punya ide?|Un projet en tête ?|¿Tienes una idea?")}</h2>${cta("contact", start)}`}<nav>${nav(true)}<a href="https://wa.me/6287810933977" rel="noopener noreferrer">WhatsApp ↗</a><button data-motion>${t("Motion|Gerak|Mouvement|Movimiento")}</button></nav><a class="brand" href="${u("home")}">${logo.replace("52px", "20vw")}</a></footer></body></html>`;
 }
