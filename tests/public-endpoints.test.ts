@@ -103,9 +103,10 @@ it('uses the verified public domain for canonical URLs, Open Graph and the sitem
   vi.stubGlobal('fetch',vi.fn(async()=>Response.json({projects:[],settings:{},resume:null})));
   const response=await page(new NextRequest(origin+'/about'),{params:Promise.resolve({segments:['en','about']})});
   const html=await response.text();
-  expect(html).toContain('<link rel="canonical" href="https://kevins-porfolio.my.id/about">');
-  expect(html).toContain('<meta property="og:url" content="https://kevins-porfolio.my.id/about">');
-  expect((await sitemap()).find(entry=>entry.url.endsWith('/about'))?.url).toBe('https://kevins-porfolio.my.id/about');
+  expect(html).toContain('<link rel="canonical" href="https://ksyncode.site/about">');
+  expect(html).toContain('<meta property="og:url" content="https://ksyncode.site/about">');
+  expect(html).toContain('<meta property="og:image" content="https://ksyncode.site/sync/home-');
+  expect((await sitemap()).find(entry=>entry.url.endsWith('/about'))?.url).toBe('https://ksyncode.site/about');
 });
 
 it('keeps the curated real projects available when the publication feed is offline',async()=>{

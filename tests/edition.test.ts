@@ -30,7 +30,7 @@ describe("ksyncode publication", () => {
         const html = render(lang, route);
         expect(html).toContain('<html lang="' + lang + '">');
         expect(html).toContain("ksyncode");
-        expect(html.replaceAll("kevins-porfolio.my.id", "")).not.toMatch(
+        expect(html).not.toMatch(
           /kevin|simatupang|github\.com|script\.google|\/resume|undefined|@type":"Person/i,
         );
         expect(html.match(/<h1>/g)).toHaveLength(1);
