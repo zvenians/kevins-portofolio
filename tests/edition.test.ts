@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { languages, projects, routes } from "../vercel-site/lib/catalogue";
 import { render } from "../vercel-site/lib/edition";
+import sitemap from "../vercel-site/app/sitemap";
 
 describe("ksyncode publication", () => {
   it("shares the homepage screenshot in all languages and preserves project previews", () => {
@@ -24,17 +25,43 @@ describe("ksyncode publication", () => {
       expect(detail).not.toContain(path);
     }
   });
-  it("ships independent localized HTML without owner payloads", () => {
-    for (const lang of languages)
+  it("connects the public developer profile to ksyncode and keeps private data out", () => {
+    const urls = new Set(sitemap().map((entry) => entry.url));
+    expect(urls.size).toBe(routes.length * languages.length);
+    for (const lang of languages) {
+      const titles = new Set<string>();
+      const descriptions = new Set<string>();
       for (const route of routes) {
         const html = render(lang, route);
         expect(html).toContain('<html lang="' + lang + '">');
         expect(html).toContain("ksyncode");
         expect(html).not.toMatch(
-          /kevin|simatupang|github\.com|script\.google|\/resume|undefined|@type":"Person/i,
+          /@gmail\.com|github\.com|script\.google|\/resume|undefined/i,
         );
         expect(html.match(/<h1>/g)).toHaveLength(1);
+        const title = html.match(/<title>([^<]+)<\/title>/)![1];
+        const description = html.match(/<meta name="description" content="([^"]+)"/)![1];
+        titles.add(title);
+        descriptions.add(description);
+        const canonical = html.match(/rel="canonical" href="([^"]+)"/)![1];
+        expect(urls.has(canonical)).toBe(true);
+        expect(html).toContain('hreflang="x-default"');
+        const schema = JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)![1]);
+        const graph = schema["@graph"] as Record<string, string>[];
+        expect(graph.some((node) => node["@type"] === "WebSite" && node.name === "ksyncode")).toBe(true);
+        const person = graph.find((node) => node["@type"] === "Person");
+        if (route === "home" || route === "about") {
+          expect(person?.name).toBe("Kevin Simatupang");
+          expect(title).toContain("Kevin Simatupang");
+          expect(html.split("<body>")[1]).toContain("Kevin Simatupang");
+        } else {
+          expect(person).toBeUndefined();
+          expect(html).not.toMatch(/Kevin Simatupang/i);
+        }
       }
+      expect(titles.size).toBe(routes.length);
+      expect(descriptions.size).toBe(routes.length);
+    }
   });
   it("binds gallery assets to content hashes and responsive dimensions", () => {
     for (const p of projects)

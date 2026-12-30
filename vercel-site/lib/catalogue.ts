@@ -253,3 +253,8 @@ export const projects = index.flatMap((p, i) => {
 });
 export type Entry = (typeof projects)[number];
 export const routes = [...pages, ...projects.map((p) => "work/" + p.slug)];
+
+export function localizedPath(lang: string, path: string) {
+  const prefix = lang === "en" ? "" : "/" + lang;
+  return path === "home" ? prefix || "/" : prefix + "/" + path;
+}
