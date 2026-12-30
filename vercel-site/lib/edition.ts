@@ -1,8 +1,9 @@
 import selection from "../curated/featured-projects.json";
-import { projects, languages, genres, demos, type Entry } from "./catalogue";
+import { projects, languages, genres, demos, localizedPath as url, type Entry } from "./catalogue";
 import { services, stack, processSteps } from "./chapters";
 import { escapeHtml as e } from "./content";
 import { canonicalOrigin } from "./site-origin";
+import { searchCopy } from "./search";
 import { homeShareImage } from "./share-image";
 
 const labels: Record<string, string> = {
@@ -19,9 +20,6 @@ const labels: Record<string, string> = {
 const number = (n: number) => String(n).padStart(2, "0");
 const logo =
   '<img src="/sync/emerald-128.png" srcset="/sync/emerald-128.png 128w, /sync/emerald-512.png 512w" sizes="52px" width="48" height="48" alt=""><span>ksyncode</span>';
-const url = (lang: string, path: string) =>
-  (lang === "en" ? "" : "/" + lang) + (path === "home" ? "" : "/" + path) ||
-  "/";
 export function render(lang: string, path: string) {
   const t = (key: string) => {
     const a = key.split("|");
@@ -31,18 +29,16 @@ export function render(lang: string, path: string) {
   const page = path.split("/")[0];
   const item = projects.find((p) => "work/" + p.slug === path);
   const name = item?.name || t(labels[page]);
-  const title = e(
-    page === "home" ? "ksyncode — Beyond the Interface" : name + " — ksyncode",
-  );
+  const copy = searchCopy(page, item, t);
+  const title = e(copy.title);
+  const description = e(copy.description);
   const intro = t(
-    "We build websites, information systems and digital products. Our work connects expressive interfaces to the data and automation behind them.|Kami membangun situs web, sistem informasi dan produk digital. Kami menyatukan antarmuka ekspresif dengan pengolahan data dan otomatisasi di baliknya.|Nous créons des sites, des systèmes d’information et des produits numériques. Nous relions les interfaces aux données et aux processus automatisés.|Creamos sitios, sistemas de información y productos digitales. Conectamos interfaces expresivas con datos y procesos automatizados.",
+    "Kevin Simatupang is the web developer behind ksyncode in Balikpapan, Indonesia. He builds websites and information systems for schools, businesses and communities.|Kevin Simatupang adalah web developer di balik ksyncode di Balikpapan. Ia merancang antarmuka dan membangun website serta sistem informasi untuk sekolah, bisnis, dan komunitas.|Kevin Simatupang est le développeur web de ksyncode à Balikpapan, en Indonésie. Il crée des sites et des systèmes d’information pour les écoles, les entreprises et les associations.|Kevin Simatupang es el desarrollador web de ksyncode en Balikpapan, Indonesia. Crea sitios web y sistemas de información para escuelas, empresas y comunidades.",
   );
-  const description = e(
-    item ? t(item.problem) + " " + t(item.outcome) : name + ". " + intro,
-  );
-  const canonical = canonicalOrigin() + u(path);
+  const origin = canonicalOrigin();
+  const canonical = origin + u(path);
   const social =
-    canonicalOrigin() +
+    origin +
     (item ? "/project-shots/" + item.gallery[0].variants.at(-1)!.file : homeShareImage);
   const imageAlt = item
     ? e(item.name)
@@ -53,21 +49,49 @@ export function render(lang: string, path: string) {
     : '<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">';
   const org = {
     "@type": "Organization",
+    "@id": origin + "/#ksyncode",
     name: "ksyncode",
-    url: canonicalOrigin() + "/",
-    logo: canonicalOrigin() + "/sync/emerald-512.png",
+    url: origin + "/",
+    logo: origin + "/sync/emerald-512.png",
+  };
+  const site = {
+    "@type": "WebSite",
+    "@id": origin + "/#website",
+    name: "ksyncode",
+    url: origin + "/",
+    inLanguage: languages,
+    publisher: { "@id": org["@id"] },
+  };
+  const profile = page === "home" || page === "about";
+  const developer = {
+    "@type": "Person",
+    "@id": origin + "/about#kevin-simatupang",
+    name: "Kevin Simatupang",
+    jobTitle: t("Web developer|Pengembang web|Développeur web|Desarrollador web"),
+    url: origin + u("about"),
+    worksFor: { "@id": org["@id"] },
   };
   const schema = {
     "@context": "https://schema.org",
-    ...(item
-      ? {
-          "@type": "CreativeWork",
-          name: item.name,
-          creator: org,
-          url: canonical,
-          image: social,
-        }
-      : org),
+    "@graph": [
+      org,
+      site,
+      ...(profile ? [developer] : []),
+      {
+        "@type": page === "about" ? "AboutPage" : page === "contact" ? "ContactPage" : "WebPage",
+        "@id": canonical + "#page",
+        name: copy.title,
+        description: copy.description,
+        url: canonical,
+        image: social,
+        isPartOf: { "@id": site["@id"] },
+        inLanguage: lang,
+        ...(page === "home" && { mentions: { "@id": developer["@id"] } }),
+        mainEntity: item
+          ? { "@type": "CreativeWork", name: item.name, creator: { "@id": org["@id"] }, url: canonical, image: social }
+          : { "@id": page === "about" ? developer["@id"] : org["@id"] },
+      },
+    ],
   };
   const nav = (full = false) =>
     [
@@ -209,7 +233,7 @@ export function render(lang: string, path: string) {
     .join(
       "",
     )}<datalist id="categories">${["Company profile|Profil perusahaan|Profil d’entreprise|Perfil de empresa", "School website|Situs sekolah|Site scolaire|Sitio escolar", "Information system|Sistem informasi|Système d’information|Sistema de información", "Dashboard|Dasbor|Tableau de bord|Panel", "E-commerce", "Automation|Otomatisasi|Automatisation|Automatización", "Creative website|Situs kreatif|Site créatif|Sitio creativo", "Other|Lainnya|Autre|Otro"].map((x) => `<option value="${t(x)}"></option>`).join("")}</datalist><details><summary>${t("Budget & timing (optional)|Biaya dan jadwal (opsional)|Budget et délai (facultatif)|Presupuesto y plazo (opcional)")}</summary><label>${t("Budget range|Kisaran anggaran|Budget|Presupuesto")}<input name="budget" maxlength="160"></label><label>${t("Target date|Tanggal target|Date cible|Fecha prevista")}<input name="time" type="date"></label></details><p>${t("Used to answer your inquiry. Leave out passwords and private records.|Data digunakan untuk menjawab pertanyaan. Jangan sertakan sandi atau catatan pribadi.|Pour répondre à votre demande. Évitez mots de passe et données privées.|Para responder a tu consulta. Omite claves y datos privados.")}</p><button class="cta">${t("Send inquiry|Kirim permintaan|Envoyer|Enviar")} ↗</button><output data-ok="${t("Sent|Terkirim|Envoyé|Enviado")}" data-error="${t("Not sent. Retry or contact us on WhatsApp.|Belum terkirim. Coba lagi atau hubungi melalui WhatsApp.|Échec. Réessayez ou utilisez WhatsApp.|No enviado. Reintenta o usa WhatsApp.")}"></output></form>`;
-  const about = `<section class="intro"><small>ksyncode / Indonesia</small><p>${intro}</p></section>`;
+  const about = `<section class="intro"><small>${page === "home" ? `<a href="${u("about")}">ksyncode / ${t(labels.about)} ↗</a>` : "ksyncode / Balikpapan, Indonesia"}</small><p>${intro}</p></section>`;
   const priority = ["project-konser", "galilea-web-portal", "pokdakan-raharja-mandiri"];
   const featured = [...new Set([...priority, ...selection.map((p) => p.slug)])]
     .map((slug) => projects.find((p) => p.slug === slug))
@@ -270,5 +294,5 @@ export function render(lang: string, path: string) {
               } as Record<string, string>
             )[page]
           }`;
-  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">${languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${canonicalOrigin() + url(l, path)}">`).join("")}<meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="ksyncode"><meta property="og:image" content="${social}">${imageMeta}<meta property="og:image:alt" content="${imageAlt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${social}"><meta name="twitter:image:alt" content="${imageAlt}"><meta name="theme-color" content="#f2f1e9"><link rel="icon" href="/sync/emerald-64.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sync/studio.css?v=8"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="module" src="/sync/studio.js?v=8"></script></head><body><a class="skip" href="#content">${t("Skip to content|Ke konten|Aller au contenu|Ir al contenido")}</a><div id="progress"></div><header><a class="brand" href="${u("home")}">${logo}</a><nav>${nav()}<a href="${u("contact")}">${t(labels.contact)} ↗</a></nav><select aria-label="${t("Language|Bahasa|Langue|Idioma")}">${languages.map((l) => `<option value="${url(l, path)}" ${lang === l ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button class="menu" aria-expanded="false">Menu</button></header><aside hidden class="directory"><nav>${nav(true)}</nav><figure></figure></aside><div id="bridge" aria-hidden="true"></div><main tabindex="-1" id="content" class="${page}${item ? " case" : ""}">${body}</main><footer>${page === "contact" ? "" : `<h2>${t("Have something in mind?|Punya ide?|Un projet en tête ?|¿Tienes una idea?")}</h2>${cta("contact", start)}`}<nav>${nav(true)}<a href="https://wa.me/6287810933977" rel="noopener noreferrer">WhatsApp ↗</a><button data-motion>${t("Motion|Gerak|Mouvement|Movimiento")}</button></nav><a class="brand" href="${u("home")}">${logo.replace("52px", "20vw")}</a></footer></body></html>`;
+  return `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">${languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${origin + url(l, path)}">`).join("")}<link rel="alternate" hreflang="x-default" href="${origin + url("en", path)}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website"><meta property="og:site_name" content="ksyncode"><meta property="og:image" content="${social}">${imageMeta}<meta property="og:image:alt" content="${imageAlt}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${social}"><meta name="twitter:image:alt" content="${imageAlt}"><meta name="theme-color" content="#f2f1e9"><link rel="icon" href="/sync/emerald-64.png" type="image/png" sizes="64x64"><link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/sync/studio.css?v=8"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script><script type="module" src="/sync/studio.js?v=8"></script></head><body><a class="skip" href="#content">${t("Skip to content|Ke konten|Aller au contenu|Ir al contenido")}</a><div id="progress"></div><header><a class="brand" href="${u("home")}">${logo}</a><nav>${nav()}<a href="${u("contact")}">${t(labels.contact)} ↗</a></nav><select aria-label="${t("Language|Bahasa|Langue|Idioma")}">${languages.map((l) => `<option value="${url(l, path)}" ${lang === l ? "selected" : ""}>${l.toUpperCase()}</option>`).join("")}</select><button class="menu" aria-expanded="false">Menu</button></header><aside hidden class="directory"><nav>${nav(true)}</nav><figure></figure></aside><div id="bridge" aria-hidden="true"></div><main tabindex="-1" id="content" class="${page}${item ? " case" : ""}">${body}</main><footer>${page === "contact" ? "" : `<h2>${t("Have something in mind?|Punya ide?|Un projet en tête ?|¿Tienes una idea?")}</h2>${cta("contact", start)}`}<nav>${nav(true)}<a href="https://wa.me/6287810933977" rel="noopener noreferrer">WhatsApp ↗</a><button data-motion>${t("Motion|Gerak|Mouvement|Movimiento")}</button></nav><a class="brand" href="${u("home")}">${logo.replace("52px", "20vw")}</a></footer></body></html>`;
 }

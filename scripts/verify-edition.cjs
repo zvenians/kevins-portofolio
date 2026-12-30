@@ -33,10 +33,14 @@ const out = process.env.EVIDENCE_DIR || "artifacts/edition";
     const at = async (route) => {
       assert.equal((await page.goto(base + route)).status(), 200, route);
       await page.locator("html[data-profile]").waitFor();
-      assert.doesNotMatch(
-        await page.locator("body").innerText(),
-        /kevin|simatupang|github|download cv/i,
-      );
+      const text = await page.locator("body").innerText();
+      assert.doesNotMatch(text, /github|download cv|@gmail\.com/i);
+      if (/^\/(?:id|fr|es)?(?:\/?about)?$/.test(route)) {
+        assert.match(text, /Kevin Simatupang/);
+        assert.match(await page.title(), /Kevin Simatupang/);
+      } else {
+        assert.doesNotMatch(text, /Kevin Simatupang/i);
+      }
     };
     const shot = async (name) => {
       await page.waitForFunction(()=>{
