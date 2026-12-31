@@ -1,3 +1,4 @@
+const { showcase } = require("./showcase-catalogue.cjs");
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const base = process.env.FOLIO_BASE_URL || "http://localhost:3000";
@@ -29,7 +30,7 @@ const out = process.env.EVIDENCE_DIR || "artifacts/edition";
       await p.waitForTimeout(900);
       await shot("stack");
       const ids = await p.locator(".frames article").evaluateAll(a=>a.map(el=>el.dataset.id));
-      assert.equal(new Set(ids).size,21);
+      assert.deepEqual([...ids].sort(), [...showcase].sort());
       assert.deepEqual(ids.slice(0,3),["project-konser","galilea-web-portal","pokdakan-raharja-mandiri"]);
       for (const depth of [2,1]) {
         const rear = p.locator('.panel[data-depth="'+depth+'"]');

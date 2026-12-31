@@ -1,3 +1,4 @@
+import additions from "../curated/edition/additions.json";
 import selection from "../curated/featured-projects.json";
 import { projects, languages, genres, demos, localizedPath as url, type Entry } from "./catalogue";
 import { services, stack, processSteps } from "./chapters";
@@ -238,12 +239,8 @@ export function render(lang: string, path: string) {
   const featured = [...new Set([...priority, ...selection.map((p) => p.slug)])]
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is Entry => !!p);
-  const additions = [
-    "baraflow",
-    "ksyncode-jemput", "ksyncode-thrift", "ksyncode-rental",
-    "ksyncode-church", "konstruksiksyn", "rsa-palangkaraya",
-  ].map(slug => projects.find(p => p.slug === slug)).filter((p): p is Entry => !!p);
-  featured.splice(4, 0, ...additions.filter(p => !featured.includes(p)));
+  const recent = additions.map(slug => projects.find(p => p.slug === slug)).filter((p): p is Entry => !!p);
+  featured.splice(4, 0, ...recent.filter(p => !featured.includes(p)));
   const categories = ["All|Semua|Tous|Todos", ...genres].map((label, i) => {
     const count = featured.filter(p => !i || p.genre === i - 1).length;
     return count ? `<button type="button" data-category="${i ? i - 1 : ""}" aria-pressed="${!i}" aria-controls="selected-sites">${t(label)} <span>${count}</span></button>` : "";

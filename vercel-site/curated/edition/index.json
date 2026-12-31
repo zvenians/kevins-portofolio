@@ -232,5 +232,194 @@
       "CSS"
     ],
     "liveUrl": "https://baraflow.vercel.app"
+  },
+  {
+    "slug": "ksyncode-manga",
+    "name": "KOMA \u2014 Manga & Anime",
+    "technologies": [
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ],
+    "liveUrl": "https://ksyncode-manga.vercel.app"
+  },
+  {
+    "slug": "klikara-studio",
+    "name": "Klikara Studio",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "MediaPipe",
+      "IndexedDB"
+    ],
+    "liveUrl": "https://klikara-studio.vercel.app"
+  },
+  {
+    "slug": "ksyncode-rumah-makan-padang",
+    "name": "Rumah Makan Padang",
+    "technologies": [
+      "TypeScript",
+      "JavaScript",
+      "CSS"
+    ],
+    "liveUrl": "https://ksyncode-rumah-makan-padang.vercel.app"
+  },
+  {
+    "slug": "ksyncode-topup",
+    "name": "ksyncode Top Up",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-topup.vercel.app"
+  },
+  {
+    "slug": "ksyncode-loundry",
+    "name": "Loundry",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-loundry.vercel.app"
+  },
+  {
+    "slug": "ksyncode-tambang",
+    "name": "ksyncode Alat Berat",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-tambang.vercel.app"
+  },
+  {
+    "slug": "ksyncode-travel",
+    "name": "ksyncode Travel",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-travel.vercel.app"
+  },
+  {
+    "slug": "ksyncode-dental",
+    "name": "ksyncode Dental Studio",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-dental.vercel.app"
+  },
+  {
+    "slug": "ksyncode-guest-house",
+    "name": "ksyncode Guest House",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-guest-house.vercel.app"
+  },
+  {
+    "slug": "ksyncode-kost",
+    "name": "ksyncode Kost",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-kost.vercel.app"
+  },
+  {
+    "slug": "ksyncode-market-ipo",
+    "name": "Full Stride",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-market-ipo.vercel.app"
+  },
+  {
+    "slug": "ksyncode-kpop",
+    "name": "K-Pop Fan Zone",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-kpop.vercel.app"
+  },
+  {
+    "slug": "ksyncode-material",
+    "name": "ksyncode Material",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-material.vercel.app"
+  },
+  {
+    "slug": "ksyncode-maritime",
+    "name": "ksyncode Maritime",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-maritime.vercel.app"
+  },
+  {
+    "slug": "ksyncode-brownies",
+    "name": "Brownies & Cakes",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-brownies.vercel.app"
+  },
+  {
+    "slug": "ksyncode-restaurant",
+    "name": "Bakaran Pesisir",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://ksyncode-restaurant.vercel.app"
+  },
+  {
+    "slug": "dreamcomestrue",
+    "name": "DreamComesTrue Team",
+    "technologies": [
+      "Next.js",
+      "TypeScript"
+    ],
+    "liveUrl": "https://dreamcomestrue-roan.vercel.app"
+  },
+  {
+    "slug": "rs-ksyncode",
+    "name": "RS ksyncode Balikpapan",
+    "technologies": [
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+    "liveUrl": "https://rs-ksyncode.vercel.app"
+  },
+  {
+    "slug": "28-coffee",
+    "name": "28 Coffee Balikpapan",
+    "technologies": [
+      "Next.js",
+      "TypeScript"
+    ],
+    "liveUrl": "https://28-coffee-psi.vercel.app"
   }
 ]

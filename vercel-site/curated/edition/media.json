@@ -4376,5 +4376,2209 @@
         }
       ]
     }
+  ],
+  "ksyncode-manga": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-manga.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:14.470Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "ebb57467af43b81585e75056e26031f25a48f73113de3917a6ab108fa0f6981d",
+      "variants": [
+        {
+          "file": "ksyncode-manga-aecb5840ea38ca8f.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 19176,
+          "sha256": "aecb5840ea38ca8ff178c9ddfbffb986615cfea7b2bdfcbea8cf1ed851b95118"
+        },
+        {
+          "file": "ksyncode-manga-c55166c0dd522eea.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 61564,
+          "sha256": "c55166c0dd522eea8cbe6b9b60740cadcadb72534a2d8390decd39329fab7008"
+        },
+        {
+          "file": "ksyncode-manga-b32d0a50ff8538db.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 124790,
+          "sha256": "b32d0a50ff8538db1278fd27211d9c49942dcc21d595f646b369363fc8472d8b"
+        },
+        {
+          "file": "ksyncode-manga-11628203cf605e94.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 252340,
+          "sha256": "11628203cf605e94391680d5fef2e75ff993395806c3ceb4fba4cdb7d14ab515"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-manga.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:23.209Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "a153ab0fce2e31335cf33663efc858fc87ce6849d57741686291a34f5cf8c44a",
+      "variants": [
+        {
+          "file": "ksyncode-manga-d1899519fade78d6.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 43892,
+          "sha256": "d1899519fade78d602ba8e5876f7a565573d5640be693bdc0125b83f150ddc2b"
+        },
+        {
+          "file": "ksyncode-manga-c087aa8eac96cc1a.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 62576,
+          "sha256": "c087aa8eac96cc1af7131584cc347e45711e6555d744bc970843a7e5d0cb48bd"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-manga.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:38.730Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "4791523e03f4d76978613cda061d13d551acabcf41014ad50b55a296768bc6b9",
+      "variants": [
+        {
+          "file": "ksyncode-manga-94dfaa54b4a9fc8f.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 37934,
+          "sha256": "94dfaa54b4a9fc8faa73a63d67a98ed46949f96750d19bf28e65b97b0a104f75"
+        },
+        {
+          "file": "ksyncode-manga-00a3ef24fee6adbd.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 127210,
+          "sha256": "00a3ef24fee6adbda69bbfff75f0340c37456459aa7f16c44adf1d77708af5f5"
+        },
+        {
+          "file": "ksyncode-manga-f3c6876561406d65.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 184204,
+          "sha256": "f3c6876561406d65e9e8661702e6e8e34e60c81cbfaa56ced6cfe99189c22bb9"
+        }
+      ]
+    }
+  ],
+  "klikara-studio": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://klikara-studio.vercel.app/",
+      "capturedAt": "2026-12-31T04:45:58.245Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "a001e31f0d8c65b81ab76291ab15f204ffb9c375c178ca74fd8f71902bb8b98c",
+      "variants": [
+        {
+          "file": "klikara-studio-311936a395c1aa93.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10912,
+          "sha256": "311936a395c1aa932cee819e4252825058982f5e97fad00d5f32f8eb8c8c65ca"
+        },
+        {
+          "file": "klikara-studio-6fd645e08ec128e8.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 28250,
+          "sha256": "6fd645e08ec128e8a7c068120e5967c03177bebab1aee92436ccc21398d2b41f"
+        },
+        {
+          "file": "klikara-studio-2ee04e1bbb1e21d1.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 48418,
+          "sha256": "2ee04e1bbb1e21d189ede0e7050bf46ecfaaedb12f1bc95020fe38949a36c553"
+        },
+        {
+          "file": "klikara-studio-66cd6e2679529944.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 79340,
+          "sha256": "66cd6e26795299445028228256e3ef17efec6f5db713467d4e19782538bdfce7"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://klikara-studio.vercel.app/",
+      "capturedAt": "2026-12-31T04:49:11.822Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "d7c85a40bdc39043f31b9592502052c90a3ad46f1e02b645925a95088d178059",
+      "variants": [
+        {
+          "file": "klikara-studio-263554df79027d4d.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 22890,
+          "sha256": "263554df79027d4d1b8c42f39caff9350074bdf54316825d3ca993b927b566d2"
+        },
+        {
+          "file": "klikara-studio-e8552e6f7a1049c6.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 29566,
+          "sha256": "e8552e6f7a1049c6c5ee766956214626e562d69ff27ec4c1a2200cffcb65dd21"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://klikara-studio.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:19.377Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "e0493123b410845c8f4b6c51d0b6eb3ef9bee1fb48ae669c8fa980ad72ff32b6",
+      "variants": [
+        {
+          "file": "klikara-studio-a11c77a1fba50f30.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 17208,
+          "sha256": "a11c77a1fba50f301747749718d4309c4817a1fb7caef1ee23306d179db74fbc"
+        },
+        {
+          "file": "klikara-studio-b52489a1ac5fe8f3.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 45306,
+          "sha256": "b52489a1ac5fe8f3ec1423d2199ec86f65fc69041a410e48254a29b912e8944f"
+        },
+        {
+          "file": "klikara-studio-b05d760d7a3220f5.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 58084,
+          "sha256": "b05d760d7a3220f59ec3c1e5f690bbee41936bd331d93cc613e4174025809a74"
+        }
+      ]
+    }
+  ],
+  "ksyncode-rumah-makan-padang": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-rumah-makan-padang.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:04.275Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "034ff404eb022452be369aae94feb37f9c64dc85e598d44f63acaa876e221a5a",
+      "variants": [
+        {
+          "file": "ksyncode-rumah-makan-padang-6027078189987175.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10934,
+          "sha256": "602707818998717512f3216582e429c81405b8eb1613c419d0618fe94e1a6db7"
+        },
+        {
+          "file": "ksyncode-rumah-makan-padang-b6e60ebca932d702.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 30814,
+          "sha256": "b6e60ebca932d7024231a7068cd7bbef0e5e115bab333ef2141351e386b632de"
+        },
+        {
+          "file": "ksyncode-rumah-makan-padang-459297a540f29d41.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 56590,
+          "sha256": "459297a540f29d4183e1cbfe10cdbe33b81a2c756e1b54f6c7a03be888825a40"
+        },
+        {
+          "file": "ksyncode-rumah-makan-padang-77e275570c437d18.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 104956,
+          "sha256": "77e275570c437d18cd3a10dcd89c65ed4044884551613ce4d6d0c9c61fad7524"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-rumah-makan-padang.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:02.932Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "c6305bcb174f0a74b49bbc51f6497885045a0d05f53c5b99a85cf895b9962701",
+      "variants": [
+        {
+          "file": "ksyncode-rumah-makan-padang-f343e458aa366543.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 36178,
+          "sha256": "f343e458aa366543f122cc9689929ca71fdcabd8cb30bf4cc36d733e51623067"
+        },
+        {
+          "file": "ksyncode-rumah-makan-padang-646a9dcbd75b3e24.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 48378,
+          "sha256": "646a9dcbd75b3e24529f3213261979b69e3d463c26a4a585dda1eeeb063088fd"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-rumah-makan-padang.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:19.560Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "bf55672afe6fd4e3694aaaf9f31601cd54ed23b0ac8a30556472d23f8d5a9d74",
+      "variants": [
+        {
+          "file": "ksyncode-rumah-makan-padang-673b741d73890ad8.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 19258,
+          "sha256": "673b741d73890ad8a6e1bb292420dae152e308b9a4d6379696175dd917d3ffd5"
+        },
+        {
+          "file": "ksyncode-rumah-makan-padang-b0473464ac1502be.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 51766,
+          "sha256": "b0473464ac1502be83e4e8e32af6e0fc89d5ce4afbbdbf69350a1bda422499e3"
+        },
+        {
+          "file": "ksyncode-rumah-makan-padang-2b1fffe3cf392cf3.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 64474,
+          "sha256": "2b1fffe3cf392cf3f32b5a4701da62963a08b7cf0456a66709b401cf3d8365d1"
+        }
+      ]
+    }
+  ],
+  "ksyncode-topup": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-topup.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:24.166Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "d5bb88b8700fa36e752a59c7c5519383c3d651292ce2e9c5a66339353209ab5f",
+      "variants": [
+        {
+          "file": "ksyncode-topup-033302c52c8f7f02.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 21320,
+          "sha256": "033302c52c8f7f02097fb1ac6688def68b7b28193c823208b91281ffeaa99b5e"
+        },
+        {
+          "file": "ksyncode-topup-5ca7534d2c4b74d4.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 62976,
+          "sha256": "5ca7534d2c4b74d4e82f8f700dc8b4031cd2eb1ff44cc8c9313cc8ac9a6eca73"
+        },
+        {
+          "file": "ksyncode-topup-e652cd281d8f18cf.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 116994,
+          "sha256": "e652cd281d8f18cfd2c2e8dde61a35e8b8b71c9d3786a8facb699d2db0ecbc13"
+        },
+        {
+          "file": "ksyncode-topup-2dbe8becfa6b188b.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 211988,
+          "sha256": "2dbe8becfa6b188b0293ed5caa2c838fd7b8772043b727f7fee8ac068a573d41"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-topup.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:27.897Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "e47589c29aaa8568bbd2c90b14d878b0e7b31129b7a36d27a4a8044c5682a6a2",
+      "variants": [
+        {
+          "file": "ksyncode-topup-5cceeb04844a813a.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 47464,
+          "sha256": "5cceeb04844a813a1562959912f9dcb5ac86d178285aa9d3be0147e2dd2ccd8f"
+        },
+        {
+          "file": "ksyncode-topup-932a54c1509c16e9.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 63764,
+          "sha256": "932a54c1509c16e9fab7fca9ff6f7d0b6941a03a416761bf57a2313f43a12c18"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-topup.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:31.448Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "0d0a654047b9d836dfa6f35f82c962c4773027482577d60a5543bd973a0f44bb",
+      "variants": [
+        {
+          "file": "ksyncode-topup-0333e0c968ff5dd8.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 34760,
+          "sha256": "0333e0c968ff5dd87cf5d85bfd2c66c8327b88099440b1c70b366babd38aac7b"
+        },
+        {
+          "file": "ksyncode-topup-bcf7f1ae48a25907.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 99172,
+          "sha256": "bcf7f1ae48a259079f5b4967213f7bd03b1f54777ccd1d701820fb53b30147a0"
+        },
+        {
+          "file": "ksyncode-topup-9a8a33079f6c5c43.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 129534,
+          "sha256": "9a8a33079f6c5c43729c324ea8282181259e2d7a43ff29738ffe90296accd70c"
+        }
+      ]
+    }
+  ],
+  "ksyncode-loundry": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-loundry.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:22.980Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "b3a5c5c2e364c94e9d5008cf9216e77e3bfa35a829c680268ebc75cb929cb5c9",
+      "variants": [
+        {
+          "file": "ksyncode-loundry-547d9fd7b67a507e.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 12022,
+          "sha256": "547d9fd7b67a507e975d925667aa1db86c622ef9892fcd0ba50059fac112f74c"
+        },
+        {
+          "file": "ksyncode-loundry-b26239520c1098c2.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 30712,
+          "sha256": "b26239520c1098c2f8a9777eb7e369d8acfb5ecaefb773087ebf09e81e88dc36"
+        },
+        {
+          "file": "ksyncode-loundry-09bcc483b6efcc74.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 50760,
+          "sha256": "09bcc483b6efcc7492e71954ee91319708b8b4cde82bb798e385d844d32754f5"
+        },
+        {
+          "file": "ksyncode-loundry-41dd44216f471cc1.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 84566,
+          "sha256": "41dd44216f471cc1bd47431232b0030dc97264347b888d8493c2df82d2ba3bca"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-loundry.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:26.817Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "622f7b83248adc34376eeb0112be8a54279b7bd5ebf3de78fcb1231862e2481e",
+      "variants": [
+        {
+          "file": "ksyncode-loundry-3114499a52d0fdc2.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 22486,
+          "sha256": "3114499a52d0fdc2fd792e4db278bec68576235e136aeece8ecde694101ac72b"
+        },
+        {
+          "file": "ksyncode-loundry-2682d94d766a90af.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 29242,
+          "sha256": "2682d94d766a90afbdb03f69bfde64acf6bcd8da0a75ad01c39c8ea42282ba69"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-loundry.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:29.331Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "98f4e2d0668a5921286e55c1a98ddf67990328f2828d78d3ae6bcffb87a85872",
+      "variants": [
+        {
+          "file": "ksyncode-loundry-beb8951b59b88a98.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 18496,
+          "sha256": "beb8951b59b88a988994849f1b992e91e774abaa5ae821092ab3524100157bb2"
+        },
+        {
+          "file": "ksyncode-loundry-6399448cd68b92ef.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 45562,
+          "sha256": "6399448cd68b92ef00da8b8541bc748c22c4e590d3716aba7ff9df046e6d560b"
+        },
+        {
+          "file": "ksyncode-loundry-3b6023d90002e7fb.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 58632,
+          "sha256": "3b6023d90002e7fb4c11508a997b3d639ea5397aa8e41e9e7f5485458b846f63"
+        }
+      ]
+    }
+  ],
+  "ksyncode-tambang": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-tambang.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:33.641Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "8a292ea74d86ed2f09be1608ef4d2e3ce9deb21d5be108a3ffbbd95bf47b1487",
+      "variants": [
+        {
+          "file": "ksyncode-tambang-c845886e291a79ee.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 13206,
+          "sha256": "c845886e291a79ee1b44d03a3de2beba5bc7cfd9664adc9ad55985ec0109a616"
+        },
+        {
+          "file": "ksyncode-tambang-b4812dc70a2a7ff7.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 41194,
+          "sha256": "b4812dc70a2a7ff7b2f1c309743e1dd806539bbba1358a0b41f8abe6c130e774"
+        },
+        {
+          "file": "ksyncode-tambang-ae959b8b533e7696.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 78430,
+          "sha256": "ae959b8b533e7696fac6cdfd73bd49ac693ed3a8beccb75942ac2634fd90003b"
+        },
+        {
+          "file": "ksyncode-tambang-007a2ba2affec0fa.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 140890,
+          "sha256": "007a2ba2affec0faef8a5b2a92e73d94f8cc726369bfe613d0fcee994fdc6eed"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-tambang.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:38.724Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "19d35b1b878be6bb2c898e4de212df087164036a1edb12c9c1014c2f4d36a206",
+      "variants": [
+        {
+          "file": "ksyncode-tambang-c1da5f735bcb7c2f.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 37024,
+          "sha256": "c1da5f735bcb7c2f1d6e7c5e063adc630f4008833f59ef013be599b555e907d9"
+        },
+        {
+          "file": "ksyncode-tambang-7bf2e683318adf49.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 51778,
+          "sha256": "7bf2e683318adf491d1b957086d0cbdee0097afbc5630f1edf02c434a865d31c"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-tambang.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:42.743Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "02c0a2ae61aea9d99e03cbf3723f3d39a2cbed4a1e8cf1259aed7e83b26ad35b",
+      "variants": [
+        {
+          "file": "ksyncode-tambang-79853f8b2e6c96fc.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 21308,
+          "sha256": "79853f8b2e6c96fc06d32d2513952fc5c79ca9e1a3d6c79ff0099572e22cf498"
+        },
+        {
+          "file": "ksyncode-tambang-3562019725704519.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 60932,
+          "sha256": "3562019725704519c1053046987c742a95869590ec7ce13ca8720930d01ec53d"
+        },
+        {
+          "file": "ksyncode-tambang-08ed42a642860509.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 77326,
+          "sha256": "08ed42a64286050990bab207dcc998c28da821bab37a3aa5177205e45b9596bf"
+        }
+      ]
+    }
+  ],
+  "ksyncode-travel": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-travel.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:35.609Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "e6efc329f190d6a1a4ddae0fd9cb48ae070f55c93415d1ccf2fe5f9a94e69b58",
+      "variants": [
+        {
+          "file": "ksyncode-travel-35d89a48cb7373f1.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8118,
+          "sha256": "35d89a48cb7373f11baa04ac912865d0cb193497dad70ed6784b9fb3cb72b5e9"
+        },
+        {
+          "file": "ksyncode-travel-e0b3c2875adc6b17.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 22836,
+          "sha256": "e0b3c2875adc6b17b7757961560b45f1adca4441ce24895ce5e807c36a2efded"
+        },
+        {
+          "file": "ksyncode-travel-186e4efa0270dc1b.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 43662,
+          "sha256": "186e4efa0270dc1bbcebd261fbac28717f0fcb07af040bcae2115519d8cde57b"
+        },
+        {
+          "file": "ksyncode-travel-d57570f5c5143e9f.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 84880,
+          "sha256": "d57570f5c5143e9f51267c8959ea685cbd25faba63ab24295a52efcefeef1b64"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-travel.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:43.468Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "41c91b126f4f3a22cd39e9a5750dbafddaa3b5ff8e58f07444e959b0d64f96c7",
+      "variants": [
+        {
+          "file": "ksyncode-travel-d857c7c44cce6b92.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 27172,
+          "sha256": "d857c7c44cce6b9264cfa005c8997cdd6803c5204c1933aadc4d19606d53f903"
+        },
+        {
+          "file": "ksyncode-travel-1f94eddbd90252f5.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 37474,
+          "sha256": "1f94eddbd90252f53b62fa9e7f54599f80fc680a0aa94abd091f434b4d92340c"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-travel.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:51.199Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "da4bd84678efcb4e9f881532963f510a888765134b043213bc561995a7814a5d",
+      "variants": [
+        {
+          "file": "ksyncode-travel-f54c23b237c8977c.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 14702,
+          "sha256": "f54c23b237c8977c312364fb62a64e0f15dca48bdbb7538484fdda9eb1eae245"
+        },
+        {
+          "file": "ksyncode-travel-2abc1dceebefa819.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 42334,
+          "sha256": "2abc1dceebefa81915343f9a346d29c5a44cfd2a02d26c0dbee4b1fa297924d6"
+        },
+        {
+          "file": "ksyncode-travel-8b33e9660bcc06b6.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 57826,
+          "sha256": "8b33e9660bcc06b60d7996be4e0481e273bceae843d880c7e2acce6b5e9c869d"
+        }
+      ]
+    }
+  ],
+  "ksyncode-dental": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-dental.vercel.app/",
+      "capturedAt": "2026-12-31T04:41:48.534Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "0bd1f0f042afc29d38f8116c5dde3782e3b91578a727d1fa3af13dc4f703f606",
+      "variants": [
+        {
+          "file": "ksyncode-dental-c3fe3b8dcd517b6d.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10340,
+          "sha256": "c3fe3b8dcd517b6d102f67871cf6b569d233e9b6b6d88b0e13d5b61ec1e3b228"
+        },
+        {
+          "file": "ksyncode-dental-cea77e7c658b6916.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 26334,
+          "sha256": "cea77e7c658b6916fe84057be872914b76b551fb24e8fa8c3bd8132b6d1b5a3d"
+        },
+        {
+          "file": "ksyncode-dental-ebf6b2b2a0b4fa1a.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 45396,
+          "sha256": "ebf6b2b2a0b4fa1a0bdf92ea0af4a4fff01678a08c2858ff3e9ef7f1eccbdc34"
+        },
+        {
+          "file": "ksyncode-dental-cc0fba88fda72883.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 78442,
+          "sha256": "cc0fba88fda72883ffbe24293216e1a31974d4da6a0824be1743ca9a1a41dabb"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-dental.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:08.102Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "70fe4c3171ee47cefddc8ac5e2d84c26ac710cc5aaca26560fcbca4b9c42924a",
+      "variants": [
+        {
+          "file": "ksyncode-dental-dcacb736d3bd98ab.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 24234,
+          "sha256": "dcacb736d3bd98abf5a8408354e1ea89e5eda1341cfb8f9e03820c25811bb55f"
+        },
+        {
+          "file": "ksyncode-dental-ff65ac2b55709ce2.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 30676,
+          "sha256": "ff65ac2b55709ce2854adb14fe88dbe680f59de9836b74443f1bae921e48763c"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-dental.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:20.941Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "0404f61ec528573080ce94af4610c7efa140d883cf004a4ad733344109ca7a09",
+      "variants": [
+        {
+          "file": "ksyncode-dental-b4b040c226cf490c.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 13008,
+          "sha256": "b4b040c226cf490c318a2139f2a477332ca9ca79289de11fd5509748db7b4517"
+        },
+        {
+          "file": "ksyncode-dental-ee8aad2d800fa80b.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 34392,
+          "sha256": "ee8aad2d800fa80b2f9169f51a414739e4f8dd6eed54aade481c0fa884f9623f"
+        },
+        {
+          "file": "ksyncode-dental-f52c94ab67937879.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 42534,
+          "sha256": "f52c94ab67937879ef3136517c793133589875ecbd371c2f6e285c2598ee2da1"
+        }
+      ]
+    }
+  ],
+  "ksyncode-guest-house": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-guest-house.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:35.460Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "5746893964e2ceb7d333cb847badcb03901d0987f1de972ca1df7a08cc8b1e7e",
+      "variants": [
+        {
+          "file": "ksyncode-guest-house-0b7053bb434fe014.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 15920,
+          "sha256": "0b7053bb434fe01498da5f3f2dd955514b4884e98f8e0e5be36e59890b3fc9cd"
+        },
+        {
+          "file": "ksyncode-guest-house-0a03be419656cd03.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 50984,
+          "sha256": "0a03be419656cd03e33dfb6f38cc2e1522838d4a8f9ef09f40f66c7889a5c03e"
+        },
+        {
+          "file": "ksyncode-guest-house-dc214cfc096a7e98.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 97366,
+          "sha256": "dc214cfc096a7e98118fd3f35e93fda8ad7039854335117fc03e10332ab2c227"
+        },
+        {
+          "file": "ksyncode-guest-house-8b5b1d5b65e9da10.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 181120,
+          "sha256": "8b5b1d5b65e9da1086ce89b6f8368c66f8b825e94e11afbc3e1bea3258c93f78"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-guest-house.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:40.936Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "4719a9f9c28237a2ab6c8f2d736ead5430d3ac412268dc27cf66dbb91def98ae",
+      "variants": [
+        {
+          "file": "ksyncode-guest-house-d4d6ae4d8395bf4c.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 38610,
+          "sha256": "d4d6ae4d8395bf4cd5f32bffb59ac1f5d42b98cacab785b21600d014d0111968"
+        },
+        {
+          "file": "ksyncode-guest-house-c2c3433ef112ea00.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 54394,
+          "sha256": "c2c3433ef112ea00ed25ffbbe1b6958bfd512a4cbb7de581e310509368cbe28d"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-guest-house.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:50.445Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "d2dbf7a7719c0347b4770803d5c4c70d2b6f8fd746c25cdacdf5c45a25464609",
+      "variants": [
+        {
+          "file": "ksyncode-guest-house-54154b8c1609b4f3.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 25134,
+          "sha256": "54154b8c1609b4f3b2e307c64fc79265c0f835e6321f4553cbfb0b8459341fe2"
+        },
+        {
+          "file": "ksyncode-guest-house-d84788dc853eb717.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 76052,
+          "sha256": "d84788dc853eb717c84766837ecedb6059a61148ab7bef76611c37772fcc633e"
+        },
+        {
+          "file": "ksyncode-guest-house-b92dad06d59354cb.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 102050,
+          "sha256": "b92dad06d59354cbf998e1e7456329d967b84b828647cea30d8a5e6fae3bdf45"
+        }
+      ]
+    }
+  ],
+  "ksyncode-kost": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-kost.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:53.394Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "f34fac99eabc4d146d5dfd95d87c9a0696362ed8d4116885ec9f7a6235799a5e",
+      "variants": [
+        {
+          "file": "ksyncode-kost-062aeba2d305c455.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 12762,
+          "sha256": "062aeba2d305c455438a92ad71a7f986ee16d08ff1fd1ae59191e0c0dc235280"
+        },
+        {
+          "file": "ksyncode-kost-42267bea1d21a9d6.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 35436,
+          "sha256": "42267bea1d21a9d68d9428e22b65fde4a05be78f4f8dc7ef57eb559e9976ad36"
+        },
+        {
+          "file": "ksyncode-kost-052b3b93b5aa302f.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 63656,
+          "sha256": "052b3b93b5aa302ff9b429734f22f5752535ce9ea278e9ebc0a881e312af79fe"
+        },
+        {
+          "file": "ksyncode-kost-66d0de49d7a28178.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 107420,
+          "sha256": "66d0de49d7a28178c406f8fb3210deb8fa469f4cc0ee34b428738fcd49778b6f"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-kost.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:16.110Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "588f779f4cb09901c9303cfdf6d67661420eb6eba9600273aecd35287b65a629",
+      "variants": [
+        {
+          "file": "ksyncode-kost-7a405149d246e411.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 31104,
+          "sha256": "7a405149d246e4110ebff098bd98dd52bf5cfa5dd1d03b89fd43ff79407269de"
+        },
+        {
+          "file": "ksyncode-kost-27b0d09bc7e0eae6.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 40098,
+          "sha256": "27b0d09bc7e0eae63adef2235794656288116ec24ee45398b451db4f86532767"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-kost.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:20.589Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "0e402abf469572e7124d0b9f71f4bbe3e623294bda82505344984445d802e8ed",
+      "variants": [
+        {
+          "file": "ksyncode-kost-0a2d450fe5c836d6.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 20278,
+          "sha256": "0a2d450fe5c836d688d5884fc9a363d4fef6b3560671831656121b39f3f45a70"
+        },
+        {
+          "file": "ksyncode-kost-c88f69214c06df2e.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 51630,
+          "sha256": "c88f69214c06df2efe9eb80444eddb5abbacfc4212ef7552a27e7bfa24dedd01"
+        },
+        {
+          "file": "ksyncode-kost-4388d928e855d5a5.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 66122,
+          "sha256": "4388d928e855d5a51d523edbeeebf13678a8b72c9a7a1010318e3128c10ea092"
+        }
+      ]
+    }
+  ],
+  "ksyncode-market-ipo": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-market-ipo.vercel.app/",
+      "capturedAt": "2026-12-31T04:42:55.078Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "3f9abab0db4a38ac34d1abcd5fc5457e78306a5d2b949ad7e0f6230f92ec7d99",
+      "variants": [
+        {
+          "file": "ksyncode-market-ipo-8529dca172424f4d.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 11932,
+          "sha256": "8529dca172424f4d9c99dd94cd0ea05cfb45f9e9e141eacb0eba59f38e5b10ab"
+        },
+        {
+          "file": "ksyncode-market-ipo-8a9ae9ba2424550b.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 31986,
+          "sha256": "8a9ae9ba2424550b274c1912d3ebca7695f68bca8abef7b22171a8734fd61f6f"
+        },
+        {
+          "file": "ksyncode-market-ipo-e815cabe9c905bf8.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 54936,
+          "sha256": "e815cabe9c905bf89479146300bf9ed7d8d6798c78bed00368cc1603e9255179"
+        },
+        {
+          "file": "ksyncode-market-ipo-0646aeefd51bf8d8.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 91062,
+          "sha256": "0646aeefd51bf8d8ac9568f86d8eff9b1e9f90be174b1a6be99b57f8a6377f3d"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-market-ipo.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:14.497Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "d9151be0b0d38974d8661f877ab59c47f17ac103b7245c7c8cd18c6afb67493a",
+      "variants": [
+        {
+          "file": "ksyncode-market-ipo-2b87714621f208f7.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 31604,
+          "sha256": "2b87714621f208f7070ccfe614bf10c97241b36f8184b81bdd2e1b235288f4b0"
+        },
+        {
+          "file": "ksyncode-market-ipo-f69b5c87e9587fe0.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 41816,
+          "sha256": "f69b5c87e9587fe051fea3c830ee16a425bc765643c8da992c522a36ddbb92b1"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-market-ipo.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:17.414Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "2933901712cff21d239ed0dcaa90ddcb672a9c20ffcdbcd06ee777465b914109",
+      "variants": [
+        {
+          "file": "ksyncode-market-ipo-cd9fc0a5ba920b29.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 22892,
+          "sha256": "cd9fc0a5ba920b29919766b80791e5150267399d36f935e2ac158be830905974"
+        },
+        {
+          "file": "ksyncode-market-ipo-5a9a202c06722c79.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 61728,
+          "sha256": "5a9a202c06722c799424b1f81437fb9cb3685469fe4658e3337ac0d642bc75e7"
+        },
+        {
+          "file": "ksyncode-market-ipo-e3ca1151a2328e70.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 80004,
+          "sha256": "e3ca1151a2328e704519f0dc2495af0ab60acecda1b41af85eda682690cd0269"
+        }
+      ]
+    }
+  ],
+  "ksyncode-kpop": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-kpop.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:23.847Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "1a8f842ee2e0b0ec12ad3e5c22042a6888c3472d645918a3c0e9870eb2dbf7d9",
+      "variants": [
+        {
+          "file": "ksyncode-kpop-053e1056f6a3a99f.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 13082,
+          "sha256": "053e1056f6a3a99fa308d8639773176516310a1345086ed1e10b70d016eeb2c3"
+        },
+        {
+          "file": "ksyncode-kpop-dd4e365445438017.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 34908,
+          "sha256": "dd4e365445438017dfb487f91814ff20f32fa5c5f0a6da8da6ed420385daa5f4"
+        },
+        {
+          "file": "ksyncode-kpop-659e335d9e8b6c8c.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 60830,
+          "sha256": "659e335d9e8b6c8cfbeafe80a90890c2508808178bef0186bfa984252f4b0edf"
+        },
+        {
+          "file": "ksyncode-kpop-bf080fc14935bb67.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 104102,
+          "sha256": "bf080fc14935bb67d524e0dabf9456f6d2453f9719cad58d898f15e85d043c1b"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-kpop.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:31.475Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "8effe07c54e8fc7e44bf01e5d8bc2febc60b737d2f3ed80ed0dded31aa47feb9",
+      "variants": [
+        {
+          "file": "ksyncode-kpop-8f4a66e276f99050.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 26876,
+          "sha256": "8f4a66e276f99050df05032512be2fc42634c7be5da573fb770ee17b740d7f7f"
+        },
+        {
+          "file": "ksyncode-kpop-34a05d3989e12b67.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 34784,
+          "sha256": "34a05d3989e12b6753b5fb5a30d89b1c4d13c3cd5a96c1bc98d67ca868866f65"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-kpop.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:34.701Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "d41b58109a8a79c693d7057cd019332cda66624d9f8e3bfcdd735f8a088eda86",
+      "variants": [
+        {
+          "file": "ksyncode-kpop-715dd2eea786dd46.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 18524,
+          "sha256": "715dd2eea786dd4616c6a05e49091072fc758f67190508c90a9b560f44151033"
+        },
+        {
+          "file": "ksyncode-kpop-f33edb0ee95f42e3.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 50698,
+          "sha256": "f33edb0ee95f42e3e8077f332e95cb45945de7b3cb31ebf70c523b513bf1af54"
+        },
+        {
+          "file": "ksyncode-kpop-daf104f1a7cb6c93.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 65998,
+          "sha256": "daf104f1a7cb6c93ad5281ba4e72ec3af1376efd852b12416ac14a05de160824"
+        }
+      ]
+    }
+  ],
+  "ksyncode-material": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-material.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:25.643Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "0609177d677244a3db684a67aa5adfbac29ce482c61a4ab639c44978cf8e3060",
+      "variants": [
+        {
+          "file": "ksyncode-material-835db0f8817a507d.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 10166,
+          "sha256": "835db0f8817a507d608032d71eb417bdd7d98b9a8ba73f3af81b47752980e878"
+        },
+        {
+          "file": "ksyncode-material-58dfdb2e212329f6.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 29858,
+          "sha256": "58dfdb2e212329f601ec2d603c9e2d360b4d485cedcfe7db8fddf0ec28eaaef2"
+        },
+        {
+          "file": "ksyncode-material-89c247fdd8d3a732.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 55080,
+          "sha256": "89c247fdd8d3a7321a7998fdc28be6bbb1bb9ec4325c93ae085fe1b8663edde1"
+        },
+        {
+          "file": "ksyncode-material-767668683a1a8893.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 112442,
+          "sha256": "767668683a1a889379319dc56724ea6377dba9a3da7479ea84306e36decd7186"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-material.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:31.395Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "0e9ae62e086c2f196ea38b3f0b3d3ed4a57aff946c162785b3a4e38a13ce3bab",
+      "variants": [
+        {
+          "file": "ksyncode-material-1705b062acafcf01.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 20900,
+          "sha256": "1705b062acafcf01a105944e682e8454f727f745c94be7472e97f361ed02904c"
+        },
+        {
+          "file": "ksyncode-material-09aca65fc778abe1.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 26134,
+          "sha256": "09aca65fc778abe17723d0af75299bb8102ef5b7c3d01f2f826f77e1367adf47"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-material.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:36.998Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "62f07470272a8488b7c026eb23ac5a3251f9b67dc8ade921a8d913bf276ad668",
+      "variants": [
+        {
+          "file": "ksyncode-material-ce174024fd20a23c.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 15212,
+          "sha256": "ce174024fd20a23cdcc47f6edc95058838171fe55225dbc747d99ef75263efd1"
+        },
+        {
+          "file": "ksyncode-material-2267ba311cb6efa6.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 41944,
+          "sha256": "2267ba311cb6efa69e0194209eac3191a52d1cf1b40e96ed43b8978d44140997"
+        },
+        {
+          "file": "ksyncode-material-ecf880c390a045b4.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 57746,
+          "sha256": "ecf880c390a045b4a84e8f530dec0699816a9f5ecfa8f8367be665915ce1bb96"
+        }
+      ]
+    }
+  ],
+  "ksyncode-maritime": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-maritime.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:38.543Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "51d750f1d914ed21afdca8b8c1f63050573c1be99517032f32eef3faf1cfdc5e",
+      "variants": [
+        {
+          "file": "ksyncode-maritime-223f8c1c56253868.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 15486,
+          "sha256": "223f8c1c56253868222a4f89046ee4f8ae378577caf49fabf87c996f8e72ee00"
+        },
+        {
+          "file": "ksyncode-maritime-72a664511ef501e2.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 49194,
+          "sha256": "72a664511ef501e2051c979106fca50d79a28cc00a1860b6c9883edb35e88109"
+        },
+        {
+          "file": "ksyncode-maritime-1a91de734a075417.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 92522,
+          "sha256": "1a91de734a07541774909102afc4f9090d959b6ae85160960646e9b4d325ff5e"
+        },
+        {
+          "file": "ksyncode-maritime-da4e42534e542615.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 162262,
+          "sha256": "da4e42534e542615a8cbba8d86f268e26c5d5461e45e5543f2614f54e07f0e7a"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-maritime.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:46.954Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "22ead7435682aea1aa93bf8bd427ec798d0766549a460aa2f45286fd7f2d626b",
+      "variants": [
+        {
+          "file": "ksyncode-maritime-1bf212a3691927de.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 24754,
+          "sha256": "1bf212a3691927de123f0da2bd90ad82b29254ae6069ce17fd3785c6e320ce66"
+        },
+        {
+          "file": "ksyncode-maritime-f7f9837c90fd76fd.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 31082,
+          "sha256": "f7f9837c90fd76fd7012a589e387d80a2be1a11e34daf76521aedb75280fcefb"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-maritime.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:53.059Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "27dbdfa477b1937e28e7294b7e548998ff65fe49ab9863ca3f5aeb603bf8e179",
+      "variants": [
+        {
+          "file": "ksyncode-maritime-e36b6309fc28b7ce.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 19622,
+          "sha256": "e36b6309fc28b7ce26c5c42d1edc8627db4b28fd6a25ced266089f7a8ea150fe"
+        },
+        {
+          "file": "ksyncode-maritime-8071003d44d56208.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 51616,
+          "sha256": "8071003d44d5620840caca1a41eae0cdb4c4d0a097e574d9f456845b60ad0147"
+        },
+        {
+          "file": "ksyncode-maritime-b7910daf072bff42.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 65960,
+          "sha256": "b7910daf072bff42ab7d87b6951d883f7c41154114dbce44162b93456dee1427"
+        }
+      ]
+    }
+  ],
+  "ksyncode-brownies": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-brownies.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:47.903Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "7d0a8c1ae57a576e5462bf4a1dabbb7b6dd0d3d5d8a4a2ff6b4f53709d6a4b04",
+      "variants": [
+        {
+          "file": "ksyncode-brownies-52632227491211c8.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 13214,
+          "sha256": "52632227491211c8c731fd186871e5cbc54033e5333fe27b4d214ba0f6ce5e3d"
+        },
+        {
+          "file": "ksyncode-brownies-fab9207e630437c0.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 39416,
+          "sha256": "fab9207e630437c07f35490fe5e0a362836df72f944894ddda85bb7d5e774938"
+        },
+        {
+          "file": "ksyncode-brownies-ed071c550a464de0.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 72422,
+          "sha256": "ed071c550a464de067c385a0d03aa86c014d2e78cad1168fc2447fa72062d234"
+        },
+        {
+          "file": "ksyncode-brownies-3a792110f8e0085e.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 137670,
+          "sha256": "3a792110f8e0085e81b167bbf4ca317bd39d84d2755193cd7bd85126a508e520"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-brownies.vercel.app/",
+      "capturedAt": "2026-12-31T04:43:53.731Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "51f99396bbb0200aa3a1b3a5a3e79913cd9b2a0899278be67d377f31cdc4ec27",
+      "variants": [
+        {
+          "file": "ksyncode-brownies-48937ebc380614bb.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 39722,
+          "sha256": "48937ebc380614bb964efa60fe6e8b6b8fd9214804b61c6862aae4ebbfaa7b52"
+        },
+        {
+          "file": "ksyncode-brownies-e580be05da612ecb.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 54754,
+          "sha256": "e580be05da612ecb01d521264c1e3db121d894900fb83581b308af0219262d33"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-brownies.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:21.485Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "73986621181455caefab29401c929308104ca7423c247926dcc813838df1b05c",
+      "variants": [
+        {
+          "file": "ksyncode-brownies-531072a12ec0ab80.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 26966,
+          "sha256": "531072a12ec0ab80f7fd85be50e2ed6f947147cbeaad7c6a42069901a8c9d3c4"
+        },
+        {
+          "file": "ksyncode-brownies-146bb3a4157acafb.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 77346,
+          "sha256": "146bb3a4157acafb8fd2b35ebfd6a5cef4a5605d4989d27e65e046a9198b8bdb"
+        },
+        {
+          "file": "ksyncode-brownies-dda7321fe5cbe497.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 104166,
+          "sha256": "dda7321fe5cbe4973c6abac7ced157200a1737783b83169108fa81dfbf651507"
+        }
+      ]
+    }
+  ],
+  "ksyncode-restaurant": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-restaurant.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:26.339Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "e8f306841789fd298e6dd32318b4c8b36ddaf75a1b09ce362360977ff1ac51d3",
+      "variants": [
+        {
+          "file": "ksyncode-restaurant-f9f9da1634808ae3.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 12632,
+          "sha256": "f9f9da1634808ae305155dd557bb844f677f30ab488d392c02f80186f3838a6b"
+        },
+        {
+          "file": "ksyncode-restaurant-3c310600fd5d5565.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 40516,
+          "sha256": "3c310600fd5d55651109f068c8b7e0c70b6ad06e7c6defaa0ecea7e2d084891a"
+        },
+        {
+          "file": "ksyncode-restaurant-fd7820a184013a21.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 72896,
+          "sha256": "fd7820a184013a212710b5f7a00615fa6abe97609a93f972c06549a5b8ba16d9"
+        },
+        {
+          "file": "ksyncode-restaurant-12eff1c27b525f30.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 127674,
+          "sha256": "12eff1c27b525f30773e806d66c31347e6e0a588a568b7d830967a43faf2cfd8"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-restaurant.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:34.300Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "582aeb1d2bc9a9a992e481172d293b39fc74b72713ac9714a0e422ab579e7ce8",
+      "variants": [
+        {
+          "file": "ksyncode-restaurant-264b2b5dace445e2.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 34768,
+          "sha256": "264b2b5dace445e2cd57d4a06f0b6845b12bfe5f3eaaa39f40eb1905c9fc2e0f"
+        },
+        {
+          "file": "ksyncode-restaurant-232263d67f20014b.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 45938,
+          "sha256": "232263d67f20014b2bf4a5e2f71e93f4a7ddd665cf57b1be8093c8301f722f34"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://ksyncode-restaurant.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:39.107Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "ed9923ad445e4e7b71e316848e9dd8cd0ef42fc306130249983ff2424b194e2c",
+      "variants": [
+        {
+          "file": "ksyncode-restaurant-d4bad52700e370e5.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 22386,
+          "sha256": "d4bad52700e370e5ebd69d31b0c30501cda8246657b70d940a70b59ec4bf5c84"
+        },
+        {
+          "file": "ksyncode-restaurant-e433214700ec8410.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 58004,
+          "sha256": "e433214700ec841084a7f0c90b4d0f37000dfae0ee467be00b4da896fd739019"
+        },
+        {
+          "file": "ksyncode-restaurant-263c29cb96edc0bf.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 73054,
+          "sha256": "263c29cb96edc0bf01ad8d96cd397e8c0a8847a687f060d0a55a6853b34fb4ce"
+        }
+      ]
+    }
+  ],
+  "dreamcomestrue": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://dreamcomestrue-roan.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:44.600Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "5462260aed1fbc03e7a831a06389a87fe3011ea2441de58c2876097cbc8268a1",
+      "variants": [
+        {
+          "file": "dreamcomestrue-072982c238428878.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 11078,
+          "sha256": "072982c238428878a96aafc83ce1a6cb5cfb17ef2c0e7dc895a3a90d1e01b7be"
+        },
+        {
+          "file": "dreamcomestrue-f0d6571bc72e32ac.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 30414,
+          "sha256": "f0d6571bc72e32ac05bb18390ca611bc1e98c006cc06d6c430ab976a02fc1602"
+        },
+        {
+          "file": "dreamcomestrue-b09abe9e347b8a3a.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 53382,
+          "sha256": "b09abe9e347b8a3ab8aed8b73aa63ae5d192a2443c0bdce610b00bbf2172d4b2"
+        },
+        {
+          "file": "dreamcomestrue-cd34e71a7b5bd74d.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 89428,
+          "sha256": "cd34e71a7b5bd74d54b7afdb169607d0fe55172fe2f3cfef26a8674bd44d9596"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://dreamcomestrue-roan.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:48.778Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "9fe67282831ca06a0d2fd6a5d069479fa6cecfb1b056a57aabd90aab39cb8d83",
+      "variants": [
+        {
+          "file": "dreamcomestrue-aea5ad80cf2692ac.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 31536,
+          "sha256": "aea5ad80cf2692aca0ef605ec0b4f8452d11816239d5a32980c588a6bc33258f"
+        },
+        {
+          "file": "dreamcomestrue-9fef7eed40923672.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 41068,
+          "sha256": "9fef7eed40923672c1bce3864f0e740440a6b1233cce6a8948b14f6bf51989c1"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://dreamcomestrue-roan.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:52.746Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "1f4207bc543b9d532e75a4ec4d28af336e9f635f4268a213300a829d7daee5bb",
+      "variants": [
+        {
+          "file": "dreamcomestrue-41763d143e1b0363.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 20196,
+          "sha256": "41763d143e1b036300199a380a4d6ceb2277c2e0302e89fdd76ae39ca5c7a0ac"
+        },
+        {
+          "file": "dreamcomestrue-cbec202e8be50053.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 56134,
+          "sha256": "cbec202e8be500532a2d151ec7301e43dc3c83a636532ccf1fca62e595c2dccd"
+        },
+        {
+          "file": "dreamcomestrue-5f77190670e2b437.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 72000,
+          "sha256": "5f77190670e2b437b80ece8bc2472f33fb089519aa403e110d24df7281f64ed6"
+        }
+      ]
+    }
+  ],
+  "rs-ksyncode": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://rs-ksyncode.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:57.021Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "1594c0129aee88b475fcbedd1d212f92862c1095a58e34e1fd97581fdb164ba0",
+      "variants": [
+        {
+          "file": "rs-ksyncode-79d5f20e2974c4c4.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 8746,
+          "sha256": "79d5f20e2974c4c46b0a2e952226ddd0b703f64eec04ad13e36bb65e1451d2c2"
+        },
+        {
+          "file": "rs-ksyncode-47e2a0af37fedd4b.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 23584,
+          "sha256": "47e2a0af37fedd4bc6a01ebce6531da3901d8b98245ebd74c94f4f48fe7e298c"
+        },
+        {
+          "file": "rs-ksyncode-3ac4ec7ad6664f08.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 41104,
+          "sha256": "3ac4ec7ad6664f083e28f0e8f23512878af0d521b20605a6ae63026adc30d624"
+        },
+        {
+          "file": "rs-ksyncode-efdb40fdd08d97e0.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 71828,
+          "sha256": "efdb40fdd08d97e0cf66b45a969cf050bd1df9017c1b1caf52c75f91a0a573e2"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://rs-ksyncode.vercel.app/",
+      "capturedAt": "2026-12-31T04:47:00.870Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "cab7a0b3ca2090f7f1685c07f896d7a89842911aaed00feeb1913adbfcea79cf",
+      "variants": [
+        {
+          "file": "rs-ksyncode-1d94996c16dd3ce3.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 26334,
+          "sha256": "1d94996c16dd3ce37a4fcdf0aa4bfc77600b74a2efd49cbab99cdb4722f7cd77"
+        },
+        {
+          "file": "rs-ksyncode-e1111c1d00959b24.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 35134,
+          "sha256": "e1111c1d00959b24514e1ada1d5e19b3c5ce9eeff93dfdcd4d83b4b6fcc6f209"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://rs-ksyncode.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:10.461Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "191ed32b8a564093f6c17a8dafa1c2dd5f1aded693dc0f1781d37b925b2c0c98",
+      "variants": [
+        {
+          "file": "rs-ksyncode-50d50fc2acb56dd1.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 16042,
+          "sha256": "50d50fc2acb56dd1287192a80d0346b4d412e9c5876a4cac63ed90190d0f5865"
+        },
+        {
+          "file": "rs-ksyncode-2c57df666a585a2f.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 42610,
+          "sha256": "2c57df666a585a2f4de755362a29b83c5573e3ac7859bd518139e4a337d1cd18"
+        },
+        {
+          "file": "rs-ksyncode-4859007a9dc4ca38.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 54066,
+          "sha256": "4859007a9dc4ca387d8f46b524d6fd41814fe36233edb2bbb626de5e43252e5d"
+        }
+      ]
+    }
+  ],
+  "28-coffee": [
+    {
+      "label": "1440",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://28-coffee-psi.vercel.app/",
+      "capturedAt": "2026-12-31T04:47:05.673Z",
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "originalSha256": "0db5dce8559680e5b10095d243fb1bc488f5ce72a2dab0deca0fd26610a5b6af",
+      "variants": [
+        {
+          "file": "28-coffee-e89760bfdf4c7bb7.webp",
+          "w": 320,
+          "h": 200,
+          "bytes": 5748,
+          "sha256": "e89760bfdf4c7bb7cb0c7a0d436ea58a52891f88dfd6fe08bc6a83321533eabc"
+        },
+        {
+          "file": "28-coffee-c3fd2cc6c63080a4.webp",
+          "w": 640,
+          "h": 400,
+          "bytes": 13028,
+          "sha256": "c3fd2cc6c63080a4142a7ae2ab17827fd7a291572ee54f404472768b99205cc6"
+        },
+        {
+          "file": "28-coffee-935333ae39393a23.webp",
+          "w": 960,
+          "h": 600,
+          "bytes": 21278,
+          "sha256": "935333ae39393a2304ec6bd79f452ab14be57f7e65decf71e5107a864e4612bc"
+        },
+        {
+          "file": "28-coffee-42069a6d41422ad4.webp",
+          "w": 1440,
+          "h": 900,
+          "bytes": 33206,
+          "sha256": "42069a6d41422ad43dd4ede31cb8000c59332700d8f40a3241e9d5574e928c5a"
+        }
+      ]
+    },
+    {
+      "label": "390",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://28-coffee-psi.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:11.207Z",
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "originalSha256": "99af3d58271bad38ead90a1fb5fd676c90be0b2f9b2051682f884f10784d1830",
+      "variants": [
+        {
+          "file": "28-coffee-10679adfec7c131c.webp",
+          "w": 320,
+          "h": 693,
+          "bytes": 14088,
+          "sha256": "10679adfec7c131c194832111493aa743684afb478b2ed495e40d44b74b987c1"
+        },
+        {
+          "file": "28-coffee-94a0f2188f332cca.webp",
+          "w": 390,
+          "h": 844,
+          "bytes": 17670,
+          "sha256": "94a0f2188f332ccad32fd409d6fc6d6cd13fa03f62c7932daa8b6fd924362515"
+        }
+      ]
+    },
+    {
+      "label": "768",
+      "date": "2026-12-31",
+      "route": "/",
+      "role": "public",
+      "captureRole": "public",
+      "source": "https://28-coffee-psi.vercel.app/",
+      "capturedAt": "2026-12-31T04:46:20.788Z",
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "originalSha256": "aec894ee779acedaa23481359f99fe98afd69440a65032eab724e43eb3e86c8c",
+      "variants": [
+        {
+          "file": "28-coffee-293dd30cfcdc05d4.webp",
+          "w": 320,
+          "h": 427,
+          "bytes": 12828,
+          "sha256": "293dd30cfcdc05d499d474886b22a95e5011df6da53533340b31f90a92d03cc5"
+        },
+        {
+          "file": "28-coffee-ba27b48f241a7995.webp",
+          "w": 640,
+          "h": 853,
+          "bytes": 27712,
+          "sha256": "ba27b48f241a7995bf34fc1186c449ff1163a934d36e9470c5fa0409d52b52fc"
+        },
+        {
+          "file": "28-coffee-3865f45acc6a4199.webp",
+          "w": 768,
+          "h": 1024,
+          "bytes": 32624,
+          "sha256": "3865f45acc6a41990c2defc0e18f77417a12593e38d534b739f53f63b16ab73b"
+        }
+      ]
+    }
   ]
 }

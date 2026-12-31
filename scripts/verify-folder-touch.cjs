@@ -1,3 +1,4 @@
+const { showcase } = require("./showcase-catalogue.cjs");
 const { chromium } = require("playwright"),
   fs = require("fs");
 (async () => {
@@ -85,7 +86,7 @@ const { chromium } = require("playwright"),
       t.at(-1),
       t.filter((v) => v > 33).length,
     );
-    assert.equal(await p.locator(".frames article:visible").count(), 21);
+    assert.equal(await p.locator(".frames article:visible").count(), showcase.length);
     await ctx.close();
     assert.ok(t[Math.floor(t.length * 0.95)] <= 33);
   } finally {

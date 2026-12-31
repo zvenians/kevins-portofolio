@@ -1,3 +1,4 @@
+const { showcase } = require("./showcase-catalogue.cjs");
 const { chromium } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("fs");
@@ -23,9 +24,9 @@ fs.mkdirSync(out, { recursive: true });
       const ids = await p
         .locator(".frames article")
         .evaluateAll((a) => a.map((e) => e.dataset.id));
-      assert.equal(new Set(ids).size, 21);
+      assert.deepEqual([...ids].sort(), [...showcase].sort());
       const list = p.locator(".frames article");
-      assert.equal(await p.locator(".frames article:visible").count(), 21);
+      assert.equal(await p.locator(".frames article:visible").count(), showcase.length);
       assert.equal(
         await p.locator(".frames [inert],.frames [hidden]").count(),
         0,
@@ -68,10 +69,10 @@ fs.mkdirSync(out, { recursive: true });
               el.getBoundingClientRect().bottom > 0,
           ),
         );
-        if ([0, 6, 20].includes(i))
+        if ([0, 5, ids.length - 1].includes(i))
           await p.screenshot({ path: out + "/" + width + "-" + i + ".jpg" });
       }
-      console.log(width, "21 in-flow projects passed in both directions");
+      console.log(width, showcase.length, "in-flow projects passed in both directions");
       await p.goto(base + "/id/work/ypab-academic");
       await p.locator(".study .shot").click();
       await p.waitForSelector("dialog[open] img");
@@ -101,7 +102,7 @@ fs.mkdirSync(out, { recursive: true });
             }),
           );
         await q.goto(base + "/id");
-        assert.equal(await q.locator(".frames article:visible").count(), 21);
+        assert.equal(await q.locator(".frames article:visible").count(), showcase.length);
         if (key !== "save")
           await q.screenshot({
             path: out + "/" + key + width + ".jpg",

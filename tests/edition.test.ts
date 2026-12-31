@@ -3,9 +3,29 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { languages, projects, routes } from "../vercel-site/lib/catalogue";
 import { render } from "../vercel-site/lib/edition";
+import additions from "../vercel-site/curated/edition/additions.json";
+import selection from "../vercel-site/curated/featured-projects.json";
 import sitemap from "../vercel-site/app/sitemap";
 
 describe("ksyncode publication", () => {
+  it("lists each selected site once and keeps the external KOMA separate from the Lab reader", () => {
+    const expected = [...selection.map(p => p.slug), ...additions];
+    expect(new Set(expected).size).toBe(expected.length);
+    expect(new Set(projects.map(p => new URL(p.liveUrl).href)).size).toBe(projects.length);
+    const manga = projects.find(p => p.slug === "ksyncode-manga");
+    expect(manga?.liveUrl).toBe("https://ksyncode-manga.vercel.app");
+    for (const slug of additions) {
+      const p = projects.find(p => p.slug === slug);
+      expect(p?.gallery.map(g => g.label)).toEqual(["1440", "390", "768"]);
+    }
+    for (const lang of languages) {
+      const home = render(lang, "home");
+      const ids = [...home.matchAll(/<article data-id="([^"]+)"/g)].map(m => m[1]);
+      expect(ids.sort()).toEqual([...expected].sort());
+      expect(render(lang, "work/ksyncode-manga")).toContain('href="/visit/ksyncode-manga"');
+      expect(render(lang, "lab")).toContain('href="/work/koma-manga-reader?launch=1"');
+    }
+  });
   it("shares the homepage screenshot in all languages and preserves project previews", () => {
     for (const lang of languages) {
       const html = render(lang, "home");
